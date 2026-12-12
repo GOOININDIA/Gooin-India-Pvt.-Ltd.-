@@ -1,0 +1,754 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GOOIN INDIA PVT. LTD. — Building Technology. Creating Possibilities.</title>
+  <meta name="description" content="GOOIN INDIA PVT. LTD. is an innovative technology company and the official developer of FAZA Player — a modern, powerful, and user-friendly media player application.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/png" href="../../uploads/company-167eed.png">
+  <script>
+    (function () {
+      try {
+        var mq = window.matchMedia('(prefers-color-scheme: dark)');
+        if (mq && mq.matches) {
+          document.documentElement.classList.add('dark');
+        }
+        if (mq && mq.addEventListener) {
+          mq.addEventListener('change', function (e) {
+            if (e.matches) {
+              document.documentElement.classList.add('dark');
+            } else {
+              document.documentElement.classList.remove('dark');
+            }
+          });
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-berry': '#7A0031',
+        'brand-crimson': '#9E1946',
+        'on-brand': '#FFFFFF',
+        'light-primary': '#7A0031',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9E1946',
+        'light-on-primary-container': '#FFE9EB',
+        'light-secondary': '#904858',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFD9DE',
+        'light-on-secondary-container': '#571B2B',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#25181A',
+        'light-surface': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0F1',
+        'light-surface-container': '#FFE9EB',
+        'light-surface-container-high': '#FAE2E5',
+        'light-on-surface': '#25181A',
+        'light-on-surface-variant': '#584144',
+        'light-outline': '#8B7074',
+        'light-outline-variant': '#DFBFC3',
+        'dark-primary': '#FFB2BF',
+        'dark-on-primary': '#660028',
+        'dark-primary-container': '#9E1946',
+        'dark-on-primary-container': '#FFE9EB',
+        'dark-secondary': '#FFB2BF',
+        'dark-on-secondary': '#571B2B',
+        'dark-secondary-container': '#733141',
+        'dark-on-secondary-container': '#FFD9DE',
+        'dark-background': '#1C1012',
+        'dark-on-background': '#F5DDDF',
+        'dark-surface': '#1C1012',
+        'dark-surface-container-lowest': '#160B0D',
+        'dark-surface-container-low': '#25181A',
+        'dark-surface-container': '#291C1E',
+        'dark-surface-container-high': '#342629',
+        'dark-on-surface': '#F5DDDF',
+        'dark-on-surface-variant': '#DFBFC3',
+        'dark-outline': '#A68A8E',
+        'dark-outline-variant': '#584144',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        '2xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=Spline+Sans+Mono:wght@400..600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .hero-glow {
+      background: radial-gradient(65% 55% at 50% 0%, rgba(158, 25, 70, 0.14) 0%, rgba(158, 25, 70, 0) 70%);
+    }
+    .dark .hero-glow {
+      background: radial-gradient(65% 55% at 50% 0%, rgba(158, 25, 70, 0.28) 0%, rgba(28, 16, 18, 0) 70%);
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-brand-crimson/25">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-light-surface/85 dark:bg-dark-surface/85 backdrop-blur-md border-b border-light-outline-variant/60 dark:border-dark-outline-variant/40">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="#home" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCi7pzkb3wA4nlDXpysMQ9lKHv-eZ90-fLj8djSz9RZjI-czGBDDvIPh_dRd4BFBS67lMxkoC8-sUte4Kd4tHOaLkELxhK4nU7ZEIk5oJfDFFxTq1LvCCNI-nVY0QyG16OB3cX1U68luH9fzW5QGu8AaVcQXhPRzmwoyz2aEnX7TqVn5CTEvT9m_gcUvVmH19vVCyOMIr_uPzXjrfLZI6PePODIdqLzxejqlSZvAZ4bEcbcjaGs9df6OLaq" alt="GOOIN INDIA PVT. LTD. Logo" class="block dark:hidden w-10 h-10 rounded-sm object-contain shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC8ZR3Ph81x032FqbZ9aocwjhgxqjTle4z9_C57k22US92M9xwZksYTvEH5AH7K5hg7VvZnSvu95js1M6e63R6d0vkwsCsBeZxoCwpDMGRNLlYHKsJZFT9uBPERY9xVVkgZhJYUbZBsOyf-vXMTfd8ZQ1G_slNv0PONMaIGOlGxYwxpavO-lw0PUuJZiXtGA_6EZetLAGP8Oyj1UchIHYtBDOBJDZ4mCU1DR5tjvRL8WSi8rQLS7Hinmkr5" alt="GOOIN INDIA PVT. LTD. Logo" class="hidden dark:block w-10 h-10 rounded-sm object-contain shrink-0">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface tracking-tight leading-none">GOOIN INDIA</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-none mt-1">PVT. LTD.</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#home" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">Home</a>
+          <a href="#product" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">Our Product</a>
+          <a href="#download" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">Download</a>
+          <a href="#about" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">About Us</a>
+          <a href="#contact" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- Theme Switcher Button -->
+          <button id="theme-toggle-btn" type="button" aria-label="Toggle light or dark theme" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant/70 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined block dark:hidden text-title-lg" aria-hidden="true">dark_mode</span>
+            <span class="material-symbols-outlined hidden dark:block text-title-lg" aria-hidden="true">light_mode</span>
+          </button>
+
+          <a href="#download" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-gradient-to-r from-brand-berry to-brand-crimson text-on-brand font-label transition-transform duration-state-change ease-state-change hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Get FAZA Player</span>
+          </a>
+
+          <!-- Mobile Hamburger Button -->
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant/70 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span id="mobile-menu-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-menu" aria-label="Mobile Navigation" hidden class="md:hidden border-t border-light-outline-variant/50 dark:border-dark-outline-variant/40 bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-lowest/95 backdrop-blur-md px-page-margin py-gutter-lg">
+        <div class="flex flex-col gap-gutter-md">
+          <a href="#home" class="mobile-nav-link font-label text-label-lg text-light-on-surface dark:text-dark-on-surface py-gutter-xs">Home</a>
+          <a href="#product" class="mobile-nav-link font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary py-gutter-xs">Our Product</a>
+          <a href="#download" class="mobile-nav-link font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary py-gutter-xs">Download</a>
+          <a href="#about" class="mobile-nav-link font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary py-gutter-xs">About Us</a>
+          <a href="#contact" class="mobile-nav-link font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary py-gutter-xs">Contact</a>
+          <a href="#download" class="mobile-nav-link inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-gradient-to-r from-brand-berry to-brand-crimson text-on-brand font-label mt-gutter-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Download FAZA Player</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 1. Hero Section -->
+      <section id="home" class="hero-glow relative overflow-hidden border-b border-light-outline-variant/50 dark:border-dark-outline-variant/30">
+        <div class="max-w-5xl mx-auto px-page-margin py-section-lg flex flex-col items-center text-center gap-gutter-lg">
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-sm px-4 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/70 dark:border-dark-outline-variant/50 text-light-primary dark:text-dark-primary">
+            <span class="w-2 h-2 rounded-full bg-brand-crimson" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">GOOIN INDIA PVT. LTD.</span>
+          </span>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+            Building Technology. Creating Possibilities.
+          </h1>
+
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
+            GOOIN INDIA PVT. LTD. is an innovative technology brand focused on developing useful digital applications and user-friendly experiences—crafted with precision engineering and thoughtful design.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-xs">
+            <a href="#product" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-gradient-to-r from-brand-berry to-brand-crimson text-on-brand font-label transition-transform duration-state-change ease-state-change hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Our Product</span>
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <a href="#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/80 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface font-label transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Contact Us</span>
+            </a>
+          </div>
+
+          <!-- Brand Highlights Strip -->
+          <div class="w-full max-w-3xl grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-gutter-lg">
+            <div class="p-gutter-md rounded-xl bg-light-surface-container-lowest/80 dark:bg-dark-surface-container-low/80 border border-light-outline-variant/50 dark:border-dark-outline-variant/40 flex items-center justify-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-title-lg" aria-hidden="true">play_circle</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">FAZA Player Official</span>
+            </div>
+            <div class="p-gutter-md rounded-xl bg-light-surface-container-lowest/80 dark:bg-dark-surface-container-low/80 border border-light-outline-variant/50 dark:border-dark-outline-variant/40 flex items-center justify-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-title-lg" aria-hidden="true">4k</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">HW-Accelerated 4K</span>
+            </div>
+            <div class="p-gutter-md rounded-xl bg-light-surface-container-lowest/80 dark:bg-dark-surface-container-low/80 border border-light-outline-variant/50 dark:border-dark-outline-variant/40 flex items-center justify-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-title-lg" aria-hidden="true">android</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Built for Android</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Official Product — FAZA Player -->
+      <section id="product" class="border-b border-light-outline-variant/50 dark:border-dark-outline-variant/30 bg-light-surface-container-low/50 dark:bg-dark-surface-container-lowest/40">
+        <div class="max-w-7xl mx-auto px-page-margin py-section-sm lg:py-section-lg flex flex-col gap-gutter-xl">
+          <!-- Product Header & Feature Highlights -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary uppercase tracking-wider">Official Application</span>
+              <div class="flex items-center gap-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBNDIu7mjiCX6AWsr0mrRFzmN8rW1TnTIy_bkyNJR-MEYCOjgWRIYDRgzcktUafMyKEC9fhzkqnHSOZIlzQ-4H3imk5hqB-pcVqH3UfQC0F7AP_p1Uff8j62pCgIQxS10-FObmRUBoZFbjKsUGNUZoIsAlcDWFEcOjk52nNYfBHU8qXhRn9fNw-Yw0uwp9cf80AldHhi1i4WUsxcMtymEoTNScbqybP8r49UkXRKJEmCPCoWNFiel7aywv6" alt="FAZA Player Logo" class="w-12 h-12 rounded-md object-contain bg-on-brand p-1 border border-light-outline-variant/50 dark:border-dark-outline-variant/40 shrink-0">
+                <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface dark:text-dark-on-surface">
+                  FAZA Player
+                </h2>
+              </div>
+              <p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary dark:text-dark-primary">
+                &#34;Your Media. Your Experience.&#34;
+              </p>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
+                FAZA Player is a modern media player application designed to deliver a smooth, powerful, and user-friendly video playback experience.
+              </p>
+            </div>
+
+            <!-- Feature Highlights Grid -->
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-sm">
+                <header class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-headline-sm" aria-hidden="true">speed</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Fluid 4K Playback</h3>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Hardware-accelerated video engine engineered for zero-stutter high-resolution playback.
+                </p>
+              </article>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-sm">
+                <header class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-headline-sm" aria-hidden="true">touch_app</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Intuitive Gestures</h3>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Effortless swipe controls for brightness, volume, and frame-accurate seeking.
+                </p>
+              </article>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-sm">
+                <header class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-headline-sm" aria-hidden="true">subtitles</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Multi-Format Ready</h3>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Supports modern video containers, dual audio tracks, and synchronized subtitles out of the box.
+                </p>
+              </article>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-sm">
+                <header class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-headline-sm" aria-hidden="true">battery_charging_full</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Lightweight &amp; Efficient</h3>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Minimalist footprint built for fast launch times and extended mobile battery life.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <!-- All 4 FAZA Player App Previews -->
+          <div class="flex flex-col gap-gutter-md pt-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary uppercase tracking-wider">App Previews</span>
+              <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+                Inside FAZA Player
+              </h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+              <figure class="rounded-2xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/40 p-gutter-sm flex flex-col gap-gutter-sm transition-transform duration-state-change hover:-translate-y-0.5 hover:border-light-primary/60 dark:hover:border-dark-primary/60">
+                <div class="rounded-xl overflow-hidden bg-light-surface-container dark:bg-dark-surface-container-lowest border border-light-outline-variant/40 dark:border-dark-outline-variant/30">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCgmFmsYxhh7FSpymwNdm4ccxILqTpSQQrfrSoqZT8ubFJDEuGmHlgr1s1yPkrT8R4tqVGc9JSBpEvQ-qIzuT1By3Kk-Tr4zHXVDFtZS-MbMRHpSJgM0frGyxvxcFounYiDt4SQQ6T3tnTcWMnYGN3I2jOUHyWOPlJHZhOSZ-ReZCPLaMGCtkYPm2KXRO_yR7MjA6lrXhhF-TqgHGoDMUcaNO7c9NhMWQxzIsMev3EvdrX9OBasoukd0t8" alt="FAZA Player Preview — Organize and Play Every Video" class="w-full h-auto object-contain">
+                </div>
+                <figcaption data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-center pb-gutter-xs">
+                  Video Folders &amp; Playback
+                </figcaption>
+              </figure>
+
+              <figure class="rounded-2xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/40 p-gutter-sm flex flex-col gap-gutter-sm transition-transform duration-state-change hover:-translate-y-0.5 hover:border-light-primary/60 dark:hover:border-dark-primary/60">
+                <div class="rounded-xl overflow-hidden bg-light-surface-container dark:bg-dark-surface-container-lowest border border-light-outline-variant/40 dark:border-dark-outline-variant/30">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAhugVoq_LfZrAoaZi9-4Kmn4TnuHm2y4S1dgPBf6LxYifhMNsLAZv2pxcxtwhdYgrZuu6YS3xK0gG9mIl3C5G2cyx0NuJZPLVQRzlShHFGY0M8XJVbiCMgBe6Qo-VLbAeIsl8OxhwmvGJZj06TQ94i_tf8Y0UEwc9HvJD-vAbHACFtLhQg4aC4QXOwkNBT6zD66BE6f_IY6ytcPOxo7J96rknfoIKxjwBc-c-dLJpzkAvFvLXMbdEKO38" alt="FAZA Player Preview — Custom Themes and HW Playback" class="w-full h-auto object-contain">
+                </div>
+                <figcaption data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-center pb-gutter-xs">
+                  Custom Themes &amp; HW Settings
+                </figcaption>
+              </figure>
+
+              <figure class="rounded-2xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/40 p-gutter-sm flex flex-col gap-gutter-sm transition-transform duration-state-change hover:-translate-y-0.5 hover:border-light-primary/60 dark:hover:border-dark-primary/60">
+                <div class="rounded-xl overflow-hidden bg-light-surface-container dark:bg-dark-surface-container-lowest border border-light-outline-variant/40 dark:border-dark-outline-variant/30">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHesmo0FM5yjEk_ECFkjsqApHkSLcquyOsNwv8ng5gJy8lAm5O60pCUgt8McBmAxI3nC0MIIMv6ADoEmB_OFxJh-PpoRQSyrH5hpNamCQi4kx4AAomzQqOwJCURL_p72HNcs5zk2P2i2fXxWzIHuCzoE3s03-MFxYpg56XDuzh2txT1CmxkR3-YSE6hA3QIYb7xsoZcvQhpOfut7T0RF_cdbSPYdlIOY5scZuABpRYiI2GYL3Ja23S_4C1" alt="FAZA Player Preview — Smart Utilities Built Right In" class="w-full h-auto object-contain">
+                </div>
+                <figcaption data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-center pb-gutter-xs">
+                  Smart Tools &amp; Utilities
+                </figcaption>
+              </figure>
+
+              <figure class="rounded-2xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/40 p-gutter-sm flex flex-col gap-gutter-sm transition-transform duration-state-change hover:-translate-y-0.5 hover:border-light-primary/60 dark:hover:border-dark-primary/60">
+                <div class="rounded-xl overflow-hidden bg-light-surface-container dark:bg-dark-surface-container-lowest border border-light-outline-variant/40 dark:border-dark-outline-variant/30">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBhz0DQ1XdFib1Lnvb7DtDVsA4jKLTfTQQ9zT4dcZm9dq_pXVzpCbbxkzCjVK7c8xC655c-mqw0dTUhJhcW_Sux0v-42fcz2OwLNRgGItrUYrj0gWXJ7tfTyDk-eIMshWXVZXwensN4mw1FOKz4GAYHo0KaBnatK6GEUJv568ERswS9_ia0CzbY6HjW7G95_Cu_UcK3aQQmSspO_ciEQNyvlV7rjEq2A0SZZWAxRY6JHvfAdsIcXHwL53w" alt="FAZA Player Preview — Stream Online or Play Local Music" class="w-full h-auto object-contain">
+                </div>
+                <figcaption data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-center pb-gutter-xs">
+                  Online &amp; Local Music
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <!-- 3. Download FAZA Player -->
+          <div id="download" class="pt-gutter-xl border-t border-light-outline-variant/50 dark:border-dark-outline-variant/30 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs max-w-prose">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary uppercase tracking-wider">Get Started</span>
+              <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+                Download FAZA Player
+              </h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Choose your preferred platform to download the official Android release of FAZA Player.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+              <!-- GitHub -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full p-gutter-lg rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/40 flex flex-col justify-between gap-gutter-lg transition-transform duration-state-change hover:-translate-y-0.5 hover:border-light-primary/60 dark:hover:border-dark-primary/60">
+                <div class="flex flex-col gap-gutter-sm">
+                  <header class="flex items-center justify-between gap-gutter-sm">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-headline-sm" aria-hidden="true">code</span>
+                      <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">GitHub</h4>
+                    </div>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary">Official Repo</span>
+                  </header>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    Access official source builds, release notes, and APK packages directly on GitHub.
+                  </p>
+                </div>
+                <footer>
+                  <a href="https://github.com/GOOININDIA/FAZA-Player.git" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm w-full px-gutter-lg py-3 rounded-full bg-gradient-to-r from-brand-berry to-brand-crimson text-on-brand font-label transition-transform duration-state-change hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">download</span>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Download on GitHub</span>
+                  </a>
+                </footer>
+              </article>
+
+              <!-- ORION STORE -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full p-gutter-lg rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/40 flex flex-col justify-between gap-gutter-lg transition-transform duration-state-change hover:-translate-y-0.5 hover:border-light-primary/60 dark:hover:border-dark-primary/60">
+                <div class="flex flex-col gap-gutter-sm">
+                  <header class="flex items-center justify-between gap-gutter-sm">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-headline-sm" aria-hidden="true">storefront</span>
+                      <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">ORION STORE</h4>
+                    </div>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary">Verified</span>
+                  </header>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    Get the latest verified FAZA Player Android package through the ORION STORE distribution channel.
+                  </p>
+                </div>
+                <footer>
+                  <a href="https://github.com/GOOININDIA/FAZA-Player.git" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm w-full px-gutter-lg py-3 rounded-full bg-gradient-to-r from-brand-berry to-brand-crimson text-on-brand font-label transition-transform duration-state-change hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">download</span>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Get on ORION STORE</span>
+                  </a>
+                </footer>
+              </article>
+
+              <!-- Google Play Store (Coming Soon) -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full p-gutter-lg rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/30 flex flex-col justify-between gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-sm">
+                  <header class="flex flex-col items-start gap-gutter-xs">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant text-headline-sm shrink-0" aria-hidden="true">shop</span>
+                      <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Google Play Store</h4>
+                    </div>
+                    <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Coming Soon</span>
+                    </span>
+                  </header>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    Official Google Play Store release is currently in preparation for effortless automatic updates.
+                  </p>
+                </div>
+                <footer>
+                  <div role="status" aria-label="Google Play Store Coming Soon" class="inline-flex items-center justify-center gap-gutter-sm w-full px-gutter-lg py-3 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant/60 dark:border-dark-outline-variant/40 text-light-on-surface-variant dark:text-dark-on-surface-variant font-label">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">schedule</span>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Coming Soon</span>
+                  </div>
+                </footer>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. About Our Company -->
+      <section id="about" class="border-b border-light-outline-variant/50 dark:border-dark-outline-variant/30">
+        <div class="max-w-7xl mx-auto px-page-margin py-section-sm lg:py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary uppercase tracking-wider">About Our Company</span>
+            <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface dark:text-dark-on-surface">
+              Who We Are
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
+              GOOIN INDIA PVT. LTD. is a technology-focused company dedicated to creating innovative digital products and applications. Our mission is to make technology more accessible, useful, and enjoyable through thoughtful design and continuous innovation.
+            </p>
+            <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+              <div class="p-gutter-md rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm pb-gutter-xs border-b border-light-outline-variant/40 dark:border-dark-outline-variant/30">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Our Official Location 📍</span>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Made in India 🇮🇳</span>
+                  </span>
+                </div>
+                <dl class="grid grid-cols-1 gap-gutter-xs pt-gutter-xs">
+                  <div class="flex items-baseline gap-gutter-xs">
+                    <dt data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary">HOME :</dt>
+                    <dd data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Garhbeta</dd>
+                  </div>
+                  <div class="flex items-baseline gap-gutter-xs">
+                    <dt data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary">DISTRICT :</dt>
+                    <dd data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Paschim Madinipur</dd>
+                  </div>
+                  <div class="flex items-baseline gap-gutter-xs">
+                    <dt data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary">STATE :</dt>
+                    <dd data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">West Bengal</dd>
+                  </div>
+                  <div class="flex items-baseline gap-gutter-xs">
+                    <dt data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary">COUNTRY :</dt>
+                    <dd data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">India</dd>
+                  </div>
+                  <div class="flex items-baseline gap-gutter-xs">
+                    <dt data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary">PIN :</dt>
+                    <dd data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">721121</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-headline-md" aria-hidden="true">lightbulb</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Innovation</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Exploring modern architectures to build forward-looking digital tools that solve everyday problems.
+              </p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-headline-md" aria-hidden="true">verified</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Quality</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Rigorous engineering standards that ensure reliability, speed, and stability across every device.
+              </p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-headline-md" aria-hidden="true">devices</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">User Experience</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Clean, intuitive interfaces designed around real human workflows without unnecessary clutter.
+              </p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-headline-md" aria-hidden="true">update</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Continuous Improvement</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Listening to our community and iterating rapidly to deliver meaningful updates and refinements.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Connect With Us -->
+      <section id="contact" class="border-b border-light-outline-variant/50 dark:border-dark-outline-variant/30 bg-light-surface-container-low/40 dark:bg-dark-surface-container-lowest/30">
+        <div class="max-w-7xl mx-auto px-page-margin py-section-sm lg:py-section-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-prose">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary uppercase tracking-wider">Community &amp; Support</span>
+            <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface dark:text-dark-on-surface">
+              Connect With Us
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Reach out directly for inquiries, partnerships, or join our growing FAZA Player community channels.
+            </p>
+          </div>
+
+          <!-- Direct Email Contact Bar -->
+          <a href="mailto:heyrajbir.me@gmail.com" data-component-id="card-contact-email" data-component-type="card" data-component-variant="interactive" class="p-gutter-lg rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/40 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md transition-transform duration-state-change hover:-translate-y-0.5 hover:border-light-primary/60 dark:hover:border-dark-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-12 h-12 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-light-on-secondary-container dark:text-dark-on-secondary-container text-headline-sm" aria-hidden="true">mail</span>
+              </div>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary">Direct Email</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">heyrajbir.me@gmail.com</span>
+              </div>
+            </div>
+            <div class="inline-flex items-center gap-gutter-xs text-light-primary dark:text-dark-primary shrink-0">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Send Email</span>
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_outward</span>
+            </div>
+          </a>
+
+          <!-- Social Channels Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+            <!-- Facebook -->
+            <a href="https://www.facebook.com/share/19FaM44r4D/" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full p-gutter-lg rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/40 flex flex-col justify-between gap-gutter-md transition-transform duration-state-change hover:-translate-y-0.5 hover:border-light-primary/60 dark:hover:border-dark-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <svg class="w-6 h-6 text-light-primary dark:text-dark-primary shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"></path>
+                  </svg>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Facebook</h3>
+                </div>
+                <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-title-lg" aria-hidden="true">arrow_outward</span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Follow GOOIN INDIA updates and company announcements.</p>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/gooin_india?hvrq=dnA0MDg0N2JuNWo=" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full p-gutter-lg rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/40 flex flex-col justify-between gap-gutter-md transition-transform duration-state-change hover:-translate-y-0.5 hover:border-light-primary/60 dark:hover:border-dark-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <svg class="w-6 h-6 text-light-primary dark:text-dark-primary shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5zm8.75 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"></path>
+                  </svg>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Instagram</h3>
+                </div>
+                <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-title-lg" aria-hidden="true">arrow_outward</span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">@gooin_india — Product previews and design highlights.</p>
+            </a>
+
+            <!-- Telegram Channel -->
+            <a href="https://telegram.me/fazaplayer" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full p-gutter-lg rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/40 flex flex-col justify-between gap-gutter-md transition-transform duration-state-change hover:-translate-y-0.5 hover:border-light-primary/60 dark:hover:border-dark-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <svg class="w-6 h-6 text-light-primary dark:text-dark-primary shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.03-1.99 1.27-5.62 3.72-.53.36-1.01.54-1.44.53-.47-.01-1.38-.27-2.06-.49-.83-.27-1.49-.42-1.43-.88.03-.24.37-.48 1.02-.73 3.99-1.74 6.65-2.89 7.99-3.44 3.81-1.58 4.6-1.85 5.12-1.86.11 0 .37.03.54.17.14.11.18.26.2.45-.01.07.01.18 0 .28z"></path>
+                  </svg>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Telegram Channel</h3>
+                </div>
+                <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-title-lg" aria-hidden="true">arrow_outward</span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Official FAZA Player release announcements and changelogs.</p>
+            </a>
+
+            <!-- Telegram Discussion Group -->
+            <a href="https://telegram.me/faza_player" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full p-gutter-lg rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/40 flex flex-col justify-between gap-gutter-md transition-transform duration-state-change hover:-translate-y-0.5 hover:border-light-primary/60 dark:hover:border-dark-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <svg class="w-6 h-6 text-light-primary dark:text-dark-primary shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.03-1.99 1.27-5.62 3.72-.53.36-1.01.54-1.44.53-.47-.01-1.38-.27-2.06-.49-.83-.27-1.49-.42-1.43-.88.03-.24.37-.48 1.02-.73 3.99-1.74 6.65-2.89 7.99-3.44 3.81-1.58 4.6-1.85 5.12-1.86.11 0 .37.03.54.17.14.11.18.26.2.45-.01.07.01.18 0 .28z"></path>
+                  </svg>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Discussion Group</h3>
+                </div>
+                <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-title-lg" aria-hidden="true">arrow_outward</span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Join the Telegram community chat to share feedback and connect with users.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 6. Footer Section -->
+    <footer class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-t border-light-outline-variant/50 dark:border-dark-outline-variant/30">
+      <div class="max-w-7xl mx-auto px-page-margin py-section-sm flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+          <!-- Brand Column -->
+          <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCi7pzkb3wA4nlDXpysMQ9lKHv-eZ90-fLj8djSz9RZjI-czGBDDvIPh_dRd4BFBS67lMxkoC8-sUte4Kd4tHOaLkELxhK4nU7ZEIk5oJfDFFxTq1LvCCNI-nVY0QyG16OB3cX1U68luH9fzW5QGu8AaVcQXhPRzmwoyz2aEnX7TqVn5CTEvT9m_gcUvVmH19vVCyOMIr_uPzXjrfLZI6PePODIdqLzxejqlSZvAZ4bEcbcjaGs9df6OLaq" alt="GOOIN INDIA PVT. LTD." class="block dark:hidden w-10 h-10 rounded-sm object-contain shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC8ZR3Ph81x032FqbZ9aocwjhgxqjTle4z9_C57k22US92M9xwZksYTvEH5AH7K5hg7VvZnSvu95js1M6e63R6d0vkwsCsBeZxoCwpDMGRNLlYHKsJZFT9uBPERY9xVVkgZhJYUbZBsOyf-vXMTfd8ZQ1G_slNv0PONMaIGOlGxYwxpavO-lw0PUuJZiXtGA_6EZetLAGP8Oyj1UchIHYtBDOBJDZ4mCU1DR5tjvRL8WSi8rQLS7Hinmkr5" alt="GOOIN INDIA PVT. LTD." class="hidden dark:block w-10 h-10 rounded-sm object-contain shrink-0">
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">GOOIN INDIA PVT. LTD.</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              &#34;Building Technology. Creating Possibilities.&#34;
+            </p>
+            <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Our Official Location 📍</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                HOME : Garhbeta<br>
+                DISTRICT : Paschim Madinipur<br>
+                STATE : West Bengal<br>
+                COUNTRY : India<br>
+                PIN : 721121
+              </p>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Quick Links</h3>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li><a href="#home" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors">Home</a></li>
+              <li><a href="#about" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors">About Us</a></li>
+              <li><a href="#product" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors">Our Product</a></li>
+              <li><a href="#download" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors">Download</a></li>
+              <li><a href="#contact" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors">Contact</a></li>
+            </ul>
+          </div>
+
+          <!-- Product -->
+          <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Product</h3>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li>
+                <a href="#product" data-design-text-token="body-md" class="inline-flex items-center gap-gutter-xs font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBNDIu7mjiCX6AWsr0mrRFzmN8rW1TnTIy_bkyNJR-MEYCOjgWRIYDRgzcktUafMyKEC9fhzkqnHSOZIlzQ-4H3imk5hqB-pcVqH3UfQC0F7AP_p1Uff8j62pCgIQxS10-FObmRUBoZFbjKsUGNUZoIsAlcDWFEcOjk52nNYfBHU8qXhRn9fNw-Yw0uwp9cf80AldHhi1i4WUsxcMtymEoTNScbqybP8r49UkXRKJEmCPCoWNFiel7aywv6" alt aria-hidden="true" class="w-5 h-5 rounded-sm object-contain bg-on-brand p-0.5 shrink-0">
+                  <span>FAZA Player</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Social Links -->
+          <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Social Links</h3>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li><a href="https://www.facebook.com/share/19FaM44r4D/" target="_blank" rel="noopener noreferrer" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors">Facebook</a></li>
+              <li><a href="https://www.instagram.com/gooin_india?hvrq=dnA0MDg0N2JuNWo=" target="_blank" rel="noopener noreferrer" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors">Instagram</a></li>
+              <li><a href="https://telegram.me/fazaplayer" target="_blank" rel="noopener noreferrer" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors">Telegram</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg border-t border-light-outline-variant/40 dark:border-dark-outline-variant/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            © 2026 GOOIN INDIA PVT. LTD. All Rights Reserved.
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Made in India 🇮🇳</span>
+            <a href="mailto:heyrajbir.me@gmail.com" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors">
+              heyrajbir.me@gmail.com
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var themeBtn = document.getElementById('theme-toggle-btn');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          document.documentElement.classList.toggle('dark');
+        });
+      }
+
+      var menuToggle = document.getElementById('mobile-menu-toggle');
+      var menuIcon = document.getElementById('mobile-menu-icon');
+      var mobileMenu = document.getElementById('mobile-menu');
+      var mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      if (menuToggle && mobileMenu && menuIcon) {
+        menuToggle.addEventListener('click', function () {
+          var isHidden = mobileMenu.hasAttribute('hidden');
+          if (isHidden) {
+            mobileMenu.removeAttribute('hidden');
+            menuToggle.setAttribute('aria-expanded', 'true');
+            menuIcon.textContent = 'close';
+          } else {
+            mobileMenu.setAttribute('hidden', '');
+            menuToggle.setAttribute('aria-expanded', 'false');
+            menuIcon.textContent = 'menu';
+          }
+        });
+
+        mobileLinks.forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.setAttribute('hidden', '');
+            menuToggle.setAttribute('aria-expanded', 'false');
+            menuIcon.textContent = 'menu';
+          });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

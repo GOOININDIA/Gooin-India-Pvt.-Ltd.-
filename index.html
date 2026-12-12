@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GOOIN INDIA PVT. LTD. — Building Technology. Creating Possibilities.</title>
+    <meta
+      name="description"
+      content="GOOIN INDIA PVT. LTD. is an innovative technology company and the official developer of FAZA Player — a modern, powerful, and user-friendly media player application."
+    />
+    <meta property="og:title" content="GOOIN INDIA PVT. LTD. — Building Technology. Creating Possibilities." />
+    <meta
+      property="og:description"
+      content="GOOIN INDIA PVT. LTD. is an innovative technology company and the official developer of FAZA Player — a modern, powerful, and user-friendly media player application."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="color-scheme" content="light dark" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="https://lh3.googleusercontent.com/aida/ALJJyrCi7pzkb3wA4nlDXpysMQ9lKHv-eZ90-fLj8djSz9RZjI-czGBDDvIPh_dRd4BFBS67lMxkoC8-sUte4Kd4tHOaLkELxhK4nU7ZEIk5oJfDFFxTq1LvCCNI-nVY0QyG16OB3cX1U68luH9fzW5QGu8AaVcQXhPRzmwoyz2aEnX7TqVn5CTEvT9m_gcUvVmH19vVCyOMIr_uPzXjrfLZI6PePODIdqLzxejqlSZvAZ4bEcbcjaGs9df6OLaq"
+    />
+    <script>
+      (function () {
+        try {
+          var stored = window.localStorage.getItem('gooin-theme');
+          var prefersDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (stored === 'dark' || (!stored && prefersDark)) {
+            document.documentElement.classList.add('dark');
+            document.documentElement.style.colorScheme = 'dark';
+          } else {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.style.colorScheme = 'light';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400..800&family=Instrument+Sans:wght@400..700&family=Spline+Sans+Mono:wght@400..600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      rel="stylesheet"
+    />
+  </head>
+  <body
+    class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-brand-crimson/25"
+  >
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
