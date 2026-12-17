@@ -19,11 +19,7 @@
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="color-scheme" content="light dark" />
-    <link
-      rel="icon"
-      type="image/jpeg"
-      href="./Company.jpg"
-    />
+    <link rel="icon" type="image/jpeg" href="./Company.jpg" />
     <script>
       (function () {
         try {
@@ -43,92 +39,89 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400..800&family=Instrument+Sans:wght@400..700&family=Spline+Sans+Mono:wght@400..600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&display=block"
       rel="stylesheet"
     />
     <style>
       :root {
-        --brand-berry: #7a0031;
-        --brand-crimson: #9e1946;
-        --on-brand: #ffffff;
+        /* Brand & Expressive Palette — Light */
+        --primary: #6c1f8c;
+        --primary-strong: #581475;
+        --primary-soft: #efe3fa;
+        --on-primary: #ffffff;
+        --on-primary-soft: #4e1469;
 
-        --primary: #7a0031;
-        --secondary-container: #ffd9de;
-        --on-secondary-container: #571b2b;
-
-        --surface: #fff8f7;
-        --surface-lowest: #ffffff;
-        --surface-low: #fff0f1;
-        --surface-container: #ffe9eb;
-        --surface-high: #fae2e5;
-        --on-surface: #25181a;
-        --on-surface-variant: #584144;
-
-        --surface-header: rgba(255, 248, 247, 0.85);
-        --surface-drawer: rgba(255, 255, 255, 0.96);
+        --canvas: #faf7fc;
+        --surface-band: #f4eef8;
         --surface-card: #ffffff;
-        --surface-card-soft: rgba(255, 255, 255, 0.82);
-        --surface-download-card: #ffffff;
-        --surface-product-band: rgba(255, 240, 241, 0.5);
-        --surface-contact-band: rgba(255, 240, 241, 0.4);
-        --surface-preview-well: #ffe9eb;
-        --surface-footer: #ffffff;
+        --surface-card-muted: #f7f2fb;
+        --surface-well: #f1eaf7;
+        --surface-header: rgba(250, 247, 252, 0.86);
+        --surface-drawer: rgba(255, 255, 255, 0.98);
 
-        --border-subtle: rgba(223, 191, 195, 0.6);
-        --border-faint: rgba(223, 191, 195, 0.45);
-        --border-strong: rgba(223, 191, 195, 0.8);
-        --border-hover: rgba(122, 0, 49, 0.55);
+        --ink: #1b1720;
+        --ink-muted: #5b5466;
+        --ink-subtle: #787085;
 
+        --border-subtle: rgba(108, 31, 140, 0.12);
+        --border-strong: rgba(108, 31, 140, 0.22);
+        --border-hover: rgba(108, 31, 140, 0.42);
+        --divider: rgba(27, 23, 32, 0.08);
+
+        --hero-arc: rgba(224, 198, 247, 0.48);
         --hero-glow: radial-gradient(
-          65% 55% at 50% 0%,
-          rgba(158, 25, 70, 0.14) 0%,
-          rgba(158, 25, 70, 0) 70%
+          60% 50% at 50% 0%,
+          rgba(108, 31, 140, 0.08) 0%,
+          rgba(108, 31, 140, 0) 75%
         );
 
-        --font-display: 'Afacad Flux', sans-serif;
-        --font-body: 'Instrument Sans', sans-serif;
-        --font-mono: 'Spline Sans Mono', monospace;
+        --shadow-card: 0 1px 2px rgba(27, 23, 32, 0.03), 0 8px 24px -12px rgba(108, 31, 140, 0.08);
+        --shadow-cta: 0 6px 18px -6px rgba(108, 31, 140, 0.42);
 
-        --ease-state: cubic-bezier(0.2, 0, 0, 1);
+        --font-display: 'Plus Jakarta Sans', sans-serif;
+        --font-body: 'DM Sans', sans-serif;
+
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
       }
 
       html.dark {
-        --primary: #ffb2bf;
-        --secondary-container: #733141;
-        --on-secondary-container: #ffd9de;
+        /* Brand & Expressive Palette — Dark */
+        --primary: #d9b0f7;
+        --primary-strong: #c58ef0;
+        --primary-soft: #311d42;
+        --on-primary: #250836;
+        --on-primary-soft: #eedbfa;
 
-        --surface: #1c1012;
-        --surface-lowest: #160b0d;
-        --surface-low: #25181a;
-        --surface-container: #291c1e;
-        --surface-high: #342629;
-        --on-surface: #f5dddf;
-        --on-surface-variant: #dfbfc3;
+        --canvas: #100d14;
+        --surface-band: #15111b;
+        --surface-card: #1b1622;
+        --surface-card-muted: #17121d;
+        --surface-well: #231c2c;
+        --surface-header: rgba(16, 13, 20, 0.86);
+        --surface-drawer: rgba(22, 18, 28, 0.98);
 
-        --surface-header: rgba(28, 16, 18, 0.85);
-        --surface-drawer: rgba(22, 11, 13, 0.96);
-        --surface-card: #25181a;
-        --surface-card-soft: rgba(37, 24, 26, 0.82);
-        --surface-download-card: #291c1e;
-        --surface-product-band: rgba(22, 11, 13, 0.4);
-        --surface-contact-band: rgba(22, 11, 13, 0.3);
-        --surface-preview-well: #160b0d;
-        --surface-footer: #160b0d;
+        --ink: #f4eff8;
+        --ink-muted: #bfb6ca;
+        --ink-subtle: #968ca3;
 
-        --border-subtle: rgba(88, 65, 68, 0.45);
-        --border-faint: rgba(88, 65, 68, 0.3);
-        --border-strong: rgba(88, 65, 68, 0.65);
-        --border-hover: rgba(255, 178, 191, 0.6);
+        --border-subtle: rgba(217, 176, 247, 0.14);
+        --border-strong: rgba(217, 176, 247, 0.24);
+        --border-hover: rgba(217, 176, 247, 0.48);
+        --divider: rgba(244, 239, 248, 0.08);
 
+        --hero-arc: rgba(108, 31, 140, 0.24);
         --hero-glow: radial-gradient(
-          65% 55% at 50% 0%,
-          rgba(158, 25, 70, 0.28) 0%,
-          rgba(28, 16, 18, 0) 70%
+          60% 50% at 50% 0%,
+          rgba(217, 176, 247, 0.11) 0%,
+          rgba(16, 13, 20, 0) 75%
         );
+
+        --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.24), 0 10px 28px -14px rgba(0, 0, 0, 0.45);
+        --shadow-cta: 0 6px 20px -6px rgba(217, 176, 247, 0.35);
       }
 
       *,
@@ -141,26 +134,27 @@
         scroll-behavior: smooth;
       }
 
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-      }
-
       body {
         margin: 0;
         min-height: 100vh;
         display: flex;
         flex-direction: column;
-        background-color: var(--surface);
-        color: var(--on-surface);
+        background-color: var(--canvas);
+        color: var(--ink);
         font-family: var(--font-body);
+        font-size: 16px;
+        line-height: 1.6;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
+        transition: background-color 220ms var(--ease-out), color 220ms var(--ease-out);
       }
 
       ::selection {
-        background: rgba(158, 25, 70, 0.25);
+        background: rgba(108, 31, 140, 0.2);
+      }
+
+      html.dark ::selection {
+        background: rgba(217, 176, 247, 0.25);
       }
 
       a {
@@ -218,6 +212,11 @@
         direction: ltr;
         vertical-align: middle;
         user-select: none;
+        font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+      }
+
+      .icon-filled {
+        font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
       }
 
       .icon-sm {
@@ -233,30 +232,13 @@
       }
 
       .icon-xl {
-        font-size: 28px;
+        font-size: 26px;
       }
 
-      /* Adaptive Brand Logo */
-      .logo-light {
-        display: block;
-      }
-
-      .logo-dark {
-        display: none;
-      }
-
-      html.dark .logo-light {
-        display: none;
-      }
-
-      html.dark .logo-dark {
-        display: block;
-      }
-
-      /* Layout Helpers */
+      /* Containers & Rhythm */
       .container {
         width: 100%;
-        max-width: 1280px;
+        max-width: 1200px;
         margin: 0 auto;
         padding-left: 24px;
         padding-right: 24px;
@@ -264,7 +246,7 @@
 
       .container-narrow {
         width: 100%;
-        max-width: 1024px;
+        max-width: 920px;
         margin: 0 auto;
         padding-left: 24px;
         padding-right: 24px;
@@ -275,107 +257,103 @@
       }
 
       .section-border {
-        border-bottom: 1px solid var(--border-faint);
+        border-bottom: 1px solid var(--divider);
+      }
+
+      .section-pad {
+        padding-top: 64px;
+        padding-bottom: 64px;
+      }
+
+      .section-band {
+        background-color: var(--surface-band);
       }
 
       /* Typography */
-      .kicker {
-        font-size: 13px;
-        line-height: 18px;
-        letter-spacing: 0.08em;
-        font-weight: 500;
-        text-transform: uppercase;
+      .section-kicker {
+        font-family: var(--font-display);
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 600;
         color: var(--primary);
+        letter-spacing: -0.01em;
       }
 
-      .display-lg {
+      .display-hero {
         font-family: var(--font-display);
-        font-size: 32px;
-        line-height: 38px;
-        letter-spacing: -0.5px;
-        font-weight: 700;
+        font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        font-weight: 800;
+        color: var(--ink);
         text-wrap: balance;
       }
 
-      .display-md {
+      .display-section {
         font-family: var(--font-display);
-        font-size: 30px;
-        line-height: 36px;
-        letter-spacing: -0.4px;
+        font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+        line-height: 1.15;
+        letter-spacing: -0.025em;
         font-weight: 700;
+        color: var(--ink);
         text-wrap: balance;
       }
 
-      .headline-lg {
+      .headline-sub {
         font-family: var(--font-display);
-        font-size: 28px;
-        line-height: 34px;
-        letter-spacing: -0.25px;
-        font-weight: 600;
-      }
-
-      .headline-sm {
-        font-family: var(--font-display);
-        font-size: 22px;
-        line-height: 28px;
-        font-weight: 600;
+        font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+        font-weight: 700;
+        color: var(--ink);
       }
 
       .title-lg {
-        font-size: 20px;
-        line-height: 28px;
-        font-weight: 600;
+        font-family: var(--font-display);
+        font-size: 19px;
+        line-height: 26px;
+        letter-spacing: -0.01em;
+        font-weight: 700;
+        color: var(--ink);
       }
 
       .title-md {
+        font-family: var(--font-display);
         font-size: 16px;
-        line-height: 24px;
-        letter-spacing: 0.1px;
+        line-height: 22px;
         font-weight: 600;
+        color: var(--ink);
       }
 
       .body-lg {
-        font-size: 18px;
-        line-height: 28px;
-        font-weight: 400;
-        color: var(--on-surface-variant);
-        max-width: 65ch;
+        font-size: 17px;
+        line-height: 1.65;
+        color: var(--ink-muted);
+        max-width: 62ch;
         text-wrap: pretty;
       }
 
       .body-md {
         font-size: 15px;
-        line-height: 24px;
-        letter-spacing: 0.1px;
-        font-weight: 400;
-        color: var(--on-surface-variant);
+        line-height: 1.6;
+        color: var(--ink-muted);
       }
 
       .body-sm {
         font-size: 13px;
-        line-height: 20px;
-        letter-spacing: 0.15px;
-        font-weight: 400;
-      }
-
-      .label-lg {
-        font-size: 15px;
-        line-height: 20px;
-        letter-spacing: 0.1px;
-        font-weight: 600;
+        line-height: 1.5;
+        color: var(--ink-muted);
       }
 
       .label-md {
-        font-size: 13px;
-        line-height: 18px;
-        letter-spacing: 0.2px;
-        font-weight: 500;
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 600;
       }
 
       .label-sm {
-        font-size: 12px;
-        line-height: 16px;
-        letter-spacing: 0.5px;
+        font-size: 13px;
+        line-height: 18px;
         font-weight: 500;
       }
 
@@ -383,300 +361,11 @@
         font-variant-numeric: tabular-nums;
       }
 
-      /* Buttons */
-      .btn-primary {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        padding: 14px 32px;
-        border-radius: 9999px;
-        background: linear-gradient(90deg, var(--brand-berry), var(--brand-crimson));
-        color: var(--on-brand);
-        font-size: 15px;
-        line-height: 20px;
-        font-weight: 600;
-        white-space: nowrap;
-        flex-shrink: 0;
-        cursor: pointer;
-        transition: transform 150ms var(--ease-state);
-      }
-
-      .btn-primary:hover {
-        transform: scale(1.02);
-      }
-
-      .btn-primary:active {
-        transform: scale(0.98);
-      }
-
-      .btn-primary-sm {
-        padding: 10px 24px;
-        font-size: 13px;
-        line-height: 18px;
-      }
-
-      .btn-secondary {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        padding: 14px 32px;
-        border-radius: 9999px;
-        background-color: var(--surface-download-card);
-        border: 1px solid var(--border-strong);
-        color: var(--on-surface);
-        font-size: 15px;
-        line-height: 20px;
-        font-weight: 600;
-        white-space: nowrap;
-        flex-shrink: 0;
-        cursor: pointer;
-        transition: background-color 150ms var(--ease-state);
-      }
-
-      .btn-secondary:hover {
-        background-color: var(--surface-container);
-      }
-
-      html.dark .btn-secondary:hover {
-        background-color: var(--surface-high);
-      }
-
-      .icon-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 40px;
-        height: 40px;
-        border-radius: 9999px;
-        background-color: var(--surface-low);
-        border: 1px solid var(--border-strong);
-        color: var(--on-surface);
-        cursor: pointer;
-        flex-shrink: 0;
-        transition: background-color 150ms var(--ease-state);
-      }
-
-      html.dark .icon-btn {
-        background-color: var(--surface-container);
-      }
-
-      .icon-btn:hover {
-        background-color: var(--surface-container);
-      }
-
-      html.dark .icon-btn:hover {
-        background-color: var(--surface-high);
-      }
-
-      /* Header */
-      .site-header {
-        position: sticky;
-        top: 0;
-        z-index: 50;
-        background-color: var(--surface-header);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border-bottom: 1px solid var(--border-subtle);
-      }
-
-      .header-inner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 24px;
-        padding-top: 16px;
-        padding-bottom: 16px;
-      }
-
-      .brand-link {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        flex-shrink: 0;
-        border-radius: 14px;
-      }
-
-      .brand-logo {
-        width: 40px;
-        height: 40px;
-        border-radius: 8px;
-        object-fit: cover;
-        background-color: #000000;
-        border: 1px solid var(--border-faint);
-        flex-shrink: 0;
-      }
-
-      .brand-text {
-        display: flex;
-        flex-direction: column;
-      }
-
-      .brand-name {
-        font-family: var(--font-display);
-        font-size: 16px;
-        line-height: 1;
-        font-weight: 600;
-        letter-spacing: -0.02em;
-        white-space: nowrap;
-      }
-
-      .brand-sub {
-        font-size: 12px;
-        line-height: 1;
-        letter-spacing: 0.5px;
-        font-weight: 500;
-        color: var(--on-surface-variant);
-        margin-top: 4px;
-        white-space: nowrap;
-      }
-
-      .desktop-nav {
-        display: none;
-        align-items: center;
-        gap: 32px;
-      }
-
-      .nav-link {
-        font-size: 15px;
-        line-height: 20px;
-        font-weight: 600;
-        color: var(--on-surface-variant);
-        white-space: nowrap;
-        flex-shrink: 0;
-        transition: color 150ms var(--ease-state);
-      }
-
-      .nav-link:hover,
-      .nav-link.is-active {
-        color: var(--primary);
-      }
-
-      .header-actions {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        flex-shrink: 0;
-      }
-
-      .header-cta {
-        display: none;
-      }
-
-      .mobile-menu-btn {
-        display: inline-flex;
-      }
-
-      .mobile-nav {
-        border-top: 1px solid var(--border-faint);
-        background-color: var(--surface-drawer);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        padding: 24px;
-      }
-
-      .mobile-nav-list {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-      }
-
-      .mobile-nav-link {
-        font-size: 15px;
-        line-height: 20px;
-        font-weight: 600;
-        color: var(--on-surface-variant);
-        padding: 4px 0;
-        transition: color 150ms var(--ease-state);
-      }
-
-      .mobile-nav-link:hover,
-      .mobile-nav-link.is-active {
-        color: var(--primary);
-      }
-
-      .mobile-nav-cta {
-        margin-top: 8px;
-        width: 100%;
-        padding: 12px 24px;
-      }
-
-      /* Hero Section */
-      .hero-section {
-        background: var(--hero-glow);
-        position: relative;
-        overflow: hidden;
-      }
-
-      .hero-inner {
-        padding-top: 80px;
-        padding-bottom: 80px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        gap: 24px;
-      }
-
-      .hero-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 6px 16px;
-        border-radius: 9999px;
-        background-color: var(--surface-download-card);
-        border: 1px solid var(--border-subtle);
-        color: var(--primary);
-      }
-
-      .hero-actions {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: center;
-        gap: 16px;
-        padding-top: 4px;
-      }
-
-      .highlights-grid {
-        width: 100%;
-        max-width: 768px;
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 16px;
-        padding-top: 24px;
-      }
-
-      .highlight-pill {
-        padding: 16px;
-        border-radius: 24px;
-        background-color: var(--surface-card-soft);
-        border: 1px solid var(--border-faint);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-      }
-
-      .highlight-pill .material-symbols-outlined {
-        color: var(--primary);
-      }
-
-      /* Product Section */
-      .product-section {
-        background-color: var(--surface-product-band);
-      }
-
-      .section-pad {
-        padding-top: 48px;
-        padding-bottom: 48px;
-      }
-
+      /* Stack Utilities */
       .stack-xl {
         display: flex;
         flex-direction: column;
-        gap: 32px;
+        gap: 36px;
       }
 
       .stack-lg {
@@ -694,7 +383,7 @@
       .stack-sm {
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 10px;
       }
 
       .stack-xs {
@@ -703,6 +392,343 @@
         gap: 4px;
       }
 
+      /* Expressive Circular Icon Badge (inspired by FAZA Player UI) */
+      .icon-badge {
+        width: 46px;
+        height: 46px;
+        border-radius: 9999px;
+        background-color: var(--primary-soft);
+        color: var(--primary);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: transform 200ms var(--ease-out);
+      }
+
+      .icon-badge-lg {
+        width: 56px;
+        height: 56px;
+      }
+
+      /* Buttons */
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 13px 28px;
+        border-radius: 9999px;
+        background-color: var(--primary);
+        color: var(--on-primary);
+        font-family: var(--font-display);
+        font-size: 15px;
+        line-height: 20px;
+        font-weight: 600;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        box-shadow: var(--shadow-cta);
+        transition: transform 180ms var(--ease-out), background-color 180ms var(--ease-out);
+      }
+
+      .btn-primary:hover {
+        background-color: var(--primary-strong);
+        transform: translateY(-1px);
+      }
+
+      .btn-primary:active {
+        transform: translateY(0) scale(0.98);
+      }
+
+      .btn-primary-sm {
+        padding: 10px 20px;
+        font-size: 14px;
+        box-shadow: none;
+      }
+
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 13px 28px;
+        border-radius: 9999px;
+        background-color: var(--surface-card);
+        border: 1px solid var(--border-strong);
+        color: var(--ink);
+        font-family: var(--font-display);
+        font-size: 15px;
+        line-height: 20px;
+        font-weight: 600;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out),
+          transform 180ms var(--ease-out);
+      }
+
+      .btn-secondary:hover {
+        background-color: var(--primary-soft);
+        border-color: var(--border-hover);
+        transform: translateY(-1px);
+      }
+
+      .icon-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 9999px;
+        background-color: var(--primary-soft);
+        color: var(--primary);
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: transform 180ms var(--ease-out), background-color 180ms var(--ease-out);
+      }
+
+      .icon-btn:hover {
+        transform: scale(1.04);
+      }
+
+      /* 3-Zone Header */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background-color: var(--surface-header);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--divider);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+        padding-top: 14px;
+        padding-bottom: 14px;
+      }
+
+      .brand-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+        border-radius: 12px;
+      }
+
+      .brand-logo {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        object-fit: cover;
+        background-color: #000000;
+        border: 1px solid var(--border-subtle);
+        flex-shrink: 0;
+      }
+
+      .brand-name {
+        font-family: var(--font-display);
+        font-size: 16px;
+        line-height: 1;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .desktop-nav {
+        display: none;
+        align-items: center;
+        gap: 28px;
+      }
+
+      .nav-link {
+        position: relative;
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 600;
+        color: var(--ink-muted);
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 4px 0;
+        transition: color 180ms var(--ease-out);
+      }
+
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 2px;
+        border-radius: 9999px;
+        background-color: var(--primary);
+        transform: scaleX(0);
+        transform-origin: center;
+        transition: transform 200ms var(--ease-out);
+      }
+
+      .nav-link:hover,
+      .nav-link.is-active {
+        color: var(--ink);
+      }
+
+      .nav-link.is-active {
+        color: var(--primary);
+      }
+
+      .nav-link:hover::after,
+      .nav-link.is-active::after {
+        transform: scaleX(1);
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+
+      .header-cta {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .mobile-nav {
+        border-top: 1px solid var(--divider);
+        background-color: var(--surface-drawer);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        padding: 20px 24px 24px;
+      }
+
+      .mobile-nav-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .mobile-nav-link {
+        font-family: var(--font-display);
+        font-size: 16px;
+        line-height: 24px;
+        font-weight: 600;
+        color: var(--ink-muted);
+        padding: 6px 0;
+        transition: color 180ms var(--ease-out);
+      }
+
+      .mobile-nav-link.is-active,
+      .mobile-nav-link:hover {
+        color: var(--primary);
+      }
+
+      .mobile-nav-cta {
+        margin-top: 8px;
+        width: 100%;
+      }
+
+      /* Hero Section with Expressive Soft Arc Backdrop */
+      .hero-section {
+        position: relative;
+        overflow: hidden;
+        background: var(--hero-glow);
+      }
+
+      .hero-arc-shape {
+        position: absolute;
+        top: -120px;
+        right: -120px;
+        width: 420px;
+        height: 420px;
+        border-radius: 9999px;
+        background-color: var(--hero-arc);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 1;
+        padding-top: 72px;
+        padding-bottom: 72px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 24px;
+      }
+
+      .hero-meta-line {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-size: 13px;
+        line-height: 18px;
+        font-weight: 600;
+        color: var(--primary);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        padding-top: 4px;
+      }
+
+      /* Expressive Grouped Capability Strip */
+      .highlights-grid {
+        width: 100%;
+        max-width: 820px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding-top: 20px;
+      }
+
+      .highlight-card {
+        padding: 16px 20px;
+        border-radius: 20px;
+        background-color: var(--surface-card);
+        border: 1px solid var(--border-subtle);
+        box-shadow: var(--shadow-card);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        transition: transform 180ms var(--ease-out), border-color 180ms var(--ease-out);
+      }
+
+      .highlight-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--border-hover);
+      }
+
+      .highlight-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 9999px;
+        background-color: var(--primary-soft);
+        color: var(--primary);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      /* Split Grid & Cards */
       .split-12 {
         display: grid;
         grid-template-columns: 1fr;
@@ -710,31 +736,10 @@
         align-items: start;
       }
 
-      .product-brand-row {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-      }
-
-      .faza-logo {
-        width: 48px;
-        height: 48px;
-        border-radius: 14px;
-        object-fit: contain;
-        background-color: var(--on-brand);
-        padding: 4px;
-        border: 1px solid var(--border-faint);
-        flex-shrink: 0;
-      }
-
-      .tagline-accent {
-        color: var(--primary);
-      }
-
       .grid-2 {
         display: grid;
         grid-template-columns: 1fr;
-        gap: 16px;
+        gap: 12px;
         align-items: stretch;
       }
 
@@ -744,28 +749,62 @@
         border-radius: 24px;
         background-color: var(--surface-card);
         border: 1px solid var(--border-subtle);
+        box-shadow: var(--shadow-card);
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 12px;
+        transition: transform 200ms var(--ease-out), border-color 200ms var(--ease-out);
       }
 
-      .card-header-inline {
+      .card:hover {
+        transform: translateY(-2px);
+        border-color: var(--border-hover);
+      }
+
+      .card:hover .icon-badge {
+        transform: scale(1.06);
+      }
+
+      .card-row-head {
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 14px;
       }
 
-      .card-header-inline .material-symbols-outlined,
-      .card-icon {
+      /* Product Showcase */
+      .product-brand-row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .faza-logo {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        object-fit: contain;
+        background-color: #ffffff;
+        padding: 6px;
+        border: 1px solid var(--border-subtle);
+        box-shadow: var(--shadow-card);
+        flex-shrink: 0;
+      }
+
+      .tagline-accent {
+        font-family: var(--font-display);
+        font-size: 20px;
+        line-height: 28px;
+        font-weight: 600;
         color: var(--primary);
       }
 
       /* App Previews */
-      .previews-block {
+      .previews-header {
         display: flex;
-        flex-direction: column;
-        gap: 16px;
-        padding-top: 8px;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
       }
 
       .previews-grid {
@@ -776,27 +815,28 @@
       }
 
       .preview-card {
-        border-radius: 32px;
+        border-radius: 28px;
         background-color: var(--surface-card);
         border: 1px solid var(--border-subtle);
-        padding: 8px;
+        box-shadow: var(--shadow-card);
+        padding: 10px;
         display: flex;
         flex-direction: column;
-        gap: 8px;
-        transition: transform 150ms var(--ease-state), border-color 150ms var(--ease-state);
+        gap: 10px;
+        transition: transform 200ms var(--ease-out), border-color 200ms var(--ease-out);
       }
 
       .preview-card:hover {
-        transform: translateY(-2px);
+        transform: translateY(-3px);
         border-color: var(--border-hover);
       }
 
       .preview-trigger {
         width: 100%;
-        border-radius: 24px;
+        border-radius: 20px;
         overflow: hidden;
-        background-color: var(--surface-preview-well);
-        border: 1px solid var(--border-faint);
+        background-color: var(--surface-well);
+        border: 1px solid var(--divider);
         cursor: pointer;
         display: block;
       }
@@ -805,23 +845,23 @@
         width: 100%;
         height: auto;
         object-fit: contain;
-        transition: transform 150ms var(--ease-state);
+        transition: transform 220ms var(--ease-out);
       }
 
       .preview-trigger:hover .preview-img {
-        transform: scale(1.015);
+        transform: scale(1.02);
       }
 
       .preview-caption {
         text-align: center;
-        color: var(--on-surface-variant);
-        padding-bottom: 4px;
+        color: var(--ink-muted);
+        padding: 2px 4px 4px;
       }
 
-      /* Download Subsection */
+      /* Download Channels */
       .download-block {
-        padding-top: 32px;
-        border-top: 1px solid var(--border-faint);
+        padding-top: 36px;
+        border-top: 1px solid var(--divider);
         display: flex;
         flex-direction: column;
         gap: 24px;
@@ -830,7 +870,7 @@
       .download-grid {
         display: grid;
         grid-template-columns: 1fr;
-        gap: 24px;
+        gap: 16px;
         align-items: stretch;
       }
 
@@ -838,13 +878,14 @@
         height: 100%;
         padding: 24px;
         border-radius: 24px;
-        background-color: var(--surface-download-card);
+        background-color: var(--surface-card);
         border: 1px solid var(--border-subtle);
+        box-shadow: var(--shadow-card);
         display: flex;
         flex-direction: column;
         justify-content: space-between;
         gap: 24px;
-        transition: transform 150ms var(--ease-state), border-color 150ms var(--ease-state);
+        transition: transform 200ms var(--ease-out), border-color 200ms var(--ease-out);
       }
 
       .download-card:hover {
@@ -853,39 +894,31 @@
       }
 
       .download-card-muted {
-        background-color: var(--surface-low);
-        border-color: var(--border-faint);
+        background-color: var(--surface-card-muted);
+        box-shadow: none;
       }
 
       .download-card-muted:hover {
         transform: none;
-        border-color: var(--border-faint);
+        border-color: var(--border-subtle);
       }
 
-      .download-card-head {
+      .download-head {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 8px;
+        gap: 12px;
       }
 
-      .download-badge-accent {
+      .download-meta {
+        font-size: 13px;
+        font-weight: 600;
         color: var(--primary);
         white-space: nowrap;
       }
 
-      .status-pill {
-        display: inline-flex;
-        align-items: center;
-        padding: 4px 12px;
-        border-radius: 9999px;
-        background-color: var(--secondary-container);
-        color: var(--on-secondary-container);
-        white-space: nowrap;
-      }
-
-      .status-pill-sm {
-        padding: 2px 10px;
+      .download-meta-muted {
+        color: var(--ink-subtle);
       }
 
       .download-btn-full {
@@ -901,52 +934,67 @@
         width: 100%;
         padding: 12px 24px;
         border-radius: 9999px;
-        background-color: var(--surface-high);
+        background-color: var(--surface-well);
         border: 1px solid var(--border-subtle);
-        color: var(--on-surface-variant);
-        font-size: 15px;
+        color: var(--ink-muted);
+        font-family: var(--font-display);
+        font-size: 14px;
         font-weight: 600;
       }
 
-      /* Testimonials Section */
-      .testimonials-section {
-        background-color: var(--surface);
-      }
-
+      /* Testimonials & Reviews */
       .testimonials-top {
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        gap: 24px;
+        gap: 20px;
       }
 
       .testimonials-summary {
-        display: flex;
+        display: inline-flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 16px;
+        gap: 12px;
+      }
+
+      .star-row {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        color: var(--primary);
+      }
+
+      .star-row .material-symbols-outlined {
+        font-size: 19px;
       }
 
       .rating-summary-text {
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        color: var(--on-surface-variant);
         font-size: 14px;
         line-height: 20px;
+        color: var(--ink-muted);
       }
 
       .rating-summary-score {
-        color: var(--on-surface);
-        font-weight: 600;
+        color: var(--ink);
+        font-weight: 700;
       }
 
-      .testimonials-controls {
+      .testimonials-toolbar {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 16px;
+        gap: 14px;
+      }
+
+      .toolbar-left {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
       }
 
       .filter-bar {
@@ -956,12 +1004,8 @@
         gap: 4px;
         padding: 4px;
         border-radius: 16px;
-        background-color: var(--surface-low);
-        border: 1px solid var(--border-faint);
-      }
-
-      html.dark .filter-bar {
-        background-color: var(--surface-container);
+        background-color: var(--surface-well);
+        border: 1px solid var(--border-subtle);
       }
 
       .filter-btn {
@@ -969,23 +1013,58 @@
         border-radius: 12px;
         font-size: 13px;
         line-height: 18px;
-        font-weight: 500;
-        color: var(--on-surface-variant);
+        font-weight: 600;
+        color: var(--ink-muted);
         white-space: nowrap;
         flex-shrink: 0;
         cursor: pointer;
-        transition: background-color 150ms var(--ease-state), color 150ms var(--ease-state);
+        transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out),
+          box-shadow 180ms var(--ease-out);
       }
 
       .filter-btn:hover {
-        color: var(--on-surface);
+        color: var(--ink);
       }
 
       .filter-btn.is-active {
-        background-color: var(--surface-download-card);
+        background-color: var(--surface-card);
         color: var(--primary);
-        font-weight: 600;
-        box-shadow: 0 1px 2px rgba(37, 24, 26, 0.08);
+        box-shadow: 0 1px 3px rgba(27, 23, 32, 0.08);
+      }
+
+      .search-box {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .search-box .material-symbols-outlined {
+        position: absolute;
+        left: 12px;
+        color: var(--ink-subtle);
+        pointer-events: none;
+      }
+
+      .search-input {
+        width: 220px;
+        padding: 9px 14px 9px 38px;
+        border-radius: 9999px;
+        background-color: var(--surface-card);
+        border: 1px solid var(--border-subtle);
+        color: var(--ink);
+        font-family: var(--font-body);
+        font-size: 14px;
+        line-height: 20px;
+        transition: border-color 180ms var(--ease-out);
+      }
+
+      .search-input::placeholder {
+        color: var(--ink-subtle);
+      }
+
+      .search-input:focus {
+        outline: none;
+        border-color: var(--primary);
       }
 
       .write-review-btn {
@@ -994,25 +1073,22 @@
         gap: 8px;
         padding: 10px 20px;
         border-radius: 9999px;
-        background-color: var(--surface-download-card);
+        background-color: var(--surface-card);
         border: 1px solid var(--border-strong);
-        color: var(--on-surface);
+        color: var(--ink);
+        font-family: var(--font-display);
         font-size: 14px;
         line-height: 20px;
         font-weight: 600;
         white-space: nowrap;
         flex-shrink: 0;
         cursor: pointer;
-        transition: background-color 150ms var(--ease-state), border-color 150ms var(--ease-state);
+        transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
       }
 
       .write-review-btn:hover {
-        background-color: var(--surface-container);
+        background-color: var(--primary-soft);
         border-color: var(--border-hover);
-      }
-
-      html.dark .write-review-btn:hover {
-        background-color: var(--surface-high);
       }
 
       .testimonials-grid {
@@ -1028,11 +1104,12 @@
         border-radius: 24px;
         background-color: var(--surface-card);
         border: 1px solid var(--border-subtle);
+        box-shadow: var(--shadow-card);
         display: flex;
         flex-direction: column;
         justify-content: space-between;
         gap: 20px;
-        transition: transform 150ms var(--ease-state), border-color 150ms var(--ease-state);
+        transition: transform 200ms var(--ease-out), border-color 200ms var(--ease-out);
       }
 
       .testimonial-card:hover {
@@ -1047,30 +1124,18 @@
         gap: 12px;
       }
 
-      .star-row {
-        display: inline-flex;
-        align-items: center;
-        gap: 2px;
-        color: var(--primary);
-      }
-
-      .star-row .material-symbols-outlined {
-        font-size: 18px;
-        font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;
-      }
-
-      .testimonial-topic {
+      .testimonial-meta {
         font-size: 12px;
         line-height: 16px;
-        font-weight: 500;
-        color: var(--on-surface-variant);
+        font-weight: 600;
+        color: var(--ink-subtle);
         white-space: nowrap;
       }
 
       .testimonial-quote {
         font-size: 15px;
-        line-height: 24px;
-        color: var(--on-surface);
+        line-height: 1.65;
+        color: var(--ink);
         text-wrap: pretty;
       }
 
@@ -1079,20 +1144,20 @@
         align-items: center;
         gap: 12px;
         padding-top: 16px;
-        border-top: 1px solid var(--border-faint);
+        border-top: 1px solid var(--divider);
       }
 
       .author-avatar {
         width: 40px;
         height: 40px;
         border-radius: 9999px;
-        background-color: var(--secondary-container);
-        color: var(--on-secondary-container);
+        background-color: var(--primary-soft);
+        color: var(--primary);
         display: inline-flex;
         align-items: center;
         justify-content: center;
         font-family: var(--font-display);
-        font-size: 16px;
+        font-size: 15px;
         font-weight: 700;
         flex-shrink: 0;
       }
@@ -1105,23 +1170,58 @@
       }
 
       .author-name {
+        font-family: var(--font-display);
         font-size: 15px;
         line-height: 20px;
         font-weight: 600;
-        color: var(--on-surface);
+        color: var(--ink);
       }
 
-      .author-meta {
+      .author-context {
         font-size: 13px;
         line-height: 18px;
-        color: var(--on-surface-variant);
+        color: var(--ink-muted);
       }
 
+      /* Empty State Card */
+      .empty-state-card {
+        grid-column: 1 / -1;
+        padding: 48px 24px;
+        border-radius: 28px;
+        background-color: var(--surface-card);
+        border: 1px dashed var(--border-strong);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 16px;
+      }
+
+      .empty-state-illustration {
+        width: 72px;
+        height: 72px;
+        border-radius: 24px;
+        background-color: var(--primary-soft);
+        color: var(--primary);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .empty-state-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        max-width: 42ch;
+      }
+
+      /* Review Submission Panel */
       .review-form-panel {
         padding: 24px;
         border-radius: 24px;
-        background-color: var(--surface-download-card);
-        border: 1px solid var(--border-subtle);
+        background-color: var(--surface-card);
+        border: 1px solid var(--border-strong);
+        box-shadow: var(--shadow-card);
         display: flex;
         flex-direction: column;
         gap: 20px;
@@ -1150,21 +1250,15 @@
       .form-select,
       .form-textarea {
         width: 100%;
-        padding: 10px 14px;
+        padding: 11px 14px;
         border-radius: 14px;
-        background-color: var(--surface-low);
-        border: 1px solid var(--border-strong);
-        color: var(--on-surface);
+        background-color: var(--surface-well);
+        border: 1px solid var(--border-subtle);
+        color: var(--ink);
         font-family: var(--font-body);
         font-size: 14px;
         line-height: 20px;
-        transition: border-color 150ms var(--ease-state), background-color 150ms var(--ease-state);
-      }
-
-      html.dark .form-input,
-      html.dark .form-select,
-      html.dark .form-textarea {
-        background-color: var(--surface-container);
+        transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
       }
 
       .form-input:focus,
@@ -1172,6 +1266,7 @@
       .form-textarea:focus {
         outline: none;
         border-color: var(--primary);
+        background-color: var(--surface-card);
       }
 
       .form-textarea {
@@ -1189,12 +1284,16 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 36px;
-        height: 36px;
+        width: 38px;
+        height: 38px;
         border-radius: 9999px;
-        color: var(--on-surface-variant);
+        color: var(--ink-subtle);
         cursor: pointer;
-        transition: color 150ms var(--ease-state), background-color 150ms var(--ease-state);
+        transition: color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+      }
+
+      .star-pick-btn:hover {
+        background-color: var(--primary-soft);
       }
 
       .star-pick-btn.is-selected {
@@ -1222,62 +1321,74 @@
         font-size: 13px;
         line-height: 18px;
         color: var(--primary);
-        font-weight: 500;
+        font-weight: 600;
       }
 
-      /* About Section */
+      /* About & Expressive Grouped Location Card */
       .location-card {
         margin-top: 4px;
-        padding: 16px;
+        padding: 20px;
         border-radius: 24px;
         background-color: var(--surface-card);
         border: 1px solid var(--border-subtle);
+        box-shadow: var(--shadow-card);
         display: flex;
         flex-direction: column;
-        gap: 6px;
+        gap: 12px;
       }
 
       .location-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 8px;
-        padding-bottom: 8px;
-        border-bottom: 1px solid var(--border-faint);
+        gap: 12px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--divider);
+      }
+
+      .location-origin {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--primary);
+        white-space: nowrap;
       }
 
       .location-list {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-        padding-top: 4px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px 16px;
       }
 
-      .location-row {
+      .location-item {
         display: flex;
-        align-items: baseline;
-        gap: 6px;
+        flex-direction: column;
+        gap: 2px;
       }
 
       .location-dt {
-        color: var(--primary);
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ink-subtle);
+      }
+
+      .location-dd {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--ink);
       }
 
       /* Contact Section */
-      .contact-section {
-        background-color: var(--surface-contact-band);
-      }
-
       .email-bar {
-        padding: 24px;
+        padding: 22px 24px;
         border-radius: 24px;
-        background-color: var(--surface-download-card);
+        background-color: var(--surface-card);
         border: 1px solid var(--border-subtle);
+        box-shadow: var(--shadow-card);
         display: flex;
         flex-direction: column;
         justify-content: space-between;
         gap: 16px;
-        transition: transform 150ms var(--ease-state), border-color 150ms var(--ease-state);
+        transition: transform 200ms var(--ease-out), border-color 200ms var(--ease-out);
       }
 
       .email-bar:hover {
@@ -1291,21 +1402,9 @@
         gap: 16px;
       }
 
-      .email-circle {
-        width: 48px;
-        height: 48px;
-        border-radius: 9999px;
-        background-color: var(--secondary-container);
-        color: var(--on-secondary-container);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-      }
-
       .email-address {
         word-break: break-all;
-        transition: color 150ms var(--ease-state);
+        transition: color 180ms var(--ease-out);
       }
 
       .email-address:hover {
@@ -1315,7 +1414,7 @@
       .email-actions {
         display: flex;
         align-items: center;
-        gap: 16px;
+        gap: 14px;
         flex-shrink: 0;
       }
 
@@ -1323,59 +1422,56 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        padding: 8px 16px;
+        padding: 9px 16px;
         border-radius: 9999px;
-        background-color: var(--surface-low);
-        border: 1px solid var(--border-strong);
-        color: var(--on-surface);
+        background-color: var(--primary-soft);
+        color: var(--on-primary-soft);
+        font-size: 13px;
+        font-weight: 600;
         cursor: pointer;
         white-space: nowrap;
-        transition: background-color 150ms var(--ease-state);
-      }
-
-      html.dark .copy-btn {
-        background-color: var(--surface-high);
+        transition: transform 180ms var(--ease-out);
       }
 
       .copy-btn:hover {
-        background-color: var(--surface-container);
-      }
-
-      html.dark .copy-btn:hover {
-        background-color: var(--surface-low);
+        transform: scale(1.03);
       }
 
       .send-email-link {
         display: inline-flex;
         align-items: center;
-        gap: 4px;
+        gap: 6px;
         color: var(--primary);
+        font-family: var(--font-display);
+        font-size: 14px;
+        font-weight: 600;
         white-space: nowrap;
-        transition: opacity 150ms var(--ease-state);
       }
 
       .send-email-link:hover {
-        opacity: 0.85;
+        text-decoration: underline;
+        text-underline-offset: 4px;
       }
 
       .social-grid {
         display: grid;
         grid-template-columns: 1fr;
-        gap: 16px;
+        gap: 12px;
         align-items: stretch;
       }
 
       .social-card {
         height: 100%;
-        padding: 24px;
+        padding: 22px;
         border-radius: 24px;
         background-color: var(--surface-card);
         border: 1px solid var(--border-subtle);
+        box-shadow: var(--shadow-card);
         display: flex;
         flex-direction: column;
         justify-content: space-between;
         gap: 16px;
-        transition: transform 150ms var(--ease-state), border-color 150ms var(--ease-state);
+        transition: transform 200ms var(--ease-out), border-color 200ms var(--ease-out);
       }
 
       .social-card:hover {
@@ -1383,29 +1479,38 @@
         border-color: var(--border-hover);
       }
 
-      .social-card-head {
+      .social-head {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 8px;
+        gap: 10px;
+      }
+
+      .social-title-wrap {
+        display: flex;
+        align-items: center;
+        gap: 12px;
       }
 
       .social-svg {
-        width: 24px;
-        height: 24px;
-        color: var(--primary);
-        flex-shrink: 0;
+        width: 20px;
+        height: 20px;
       }
 
       .social-arrow {
+        color: var(--ink-subtle);
+        transition: transform 180ms var(--ease-out), color 180ms var(--ease-out);
+      }
+
+      .social-card:hover .social-arrow {
         color: var(--primary);
-        flex-shrink: 0;
+        transform: translate(2px, -2px);
       }
 
       /* Footer */
       .site-footer {
-        background-color: var(--surface-footer);
-        border-top: 1px solid var(--border-faint);
+        background-color: var(--surface-card);
+        border-top: 1px solid var(--divider);
       }
 
       .footer-grid {
@@ -1415,8 +1520,8 @@
       }
 
       .footer-link {
-        color: var(--on-surface-variant);
-        transition: color 150ms var(--ease-state);
+        color: var(--ink-muted);
+        transition: color 180ms var(--ease-out);
       }
 
       .footer-link:hover {
@@ -1426,34 +1531,37 @@
       .footer-product-link {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
+        gap: 8px;
       }
 
       .footer-faza-icon {
-        width: 20px;
-        height: 20px;
+        width: 22px;
+        height: 22px;
         border-radius: 6px;
         object-fit: contain;
-        background-color: var(--on-brand);
+        background-color: #ffffff;
         padding: 2px;
+        border: 1px solid var(--border-subtle);
         flex-shrink: 0;
       }
 
       .footer-bottom {
         padding-top: 24px;
-        border-top: 1px solid var(--border-faint);
+        border-top: 1px solid var(--divider);
         display: flex;
         flex-direction: column;
         align-items: flex-start;
         justify-content: space-between;
-        gap: 8px;
+        gap: 10px;
       }
 
       .footer-meta {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 16px;
+        gap: 12px;
+        font-size: 13px;
+        color: var(--ink-muted);
       }
 
       /* Lightbox Modal */
@@ -1461,9 +1569,9 @@
         position: fixed;
         inset: 0;
         z-index: 100;
-        background-color: rgba(22, 11, 13, 0.85);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
+        background-color: rgba(16, 13, 20, 0.82);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -1472,14 +1580,14 @@
 
       .lightbox-dialog {
         width: 100%;
-        max-width: 512px;
-        border-radius: 32px;
-        background-color: var(--surface-download-card);
+        max-width: 480px;
+        border-radius: 28px;
+        background-color: var(--surface-card);
         border: 1px solid var(--border-subtle);
         padding: 16px;
         display: flex;
         flex-direction: column;
-        gap: 16px;
+        gap: 14px;
       }
 
       .lightbox-header,
@@ -1487,21 +1595,21 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 16px;
+        gap: 12px;
       }
 
       .lightbox-stage {
-        border-radius: 24px;
+        border-radius: 20px;
         overflow: hidden;
-        background-color: var(--surface-preview-well);
-        border: 1px solid var(--border-faint);
+        background-color: var(--surface-well);
+        border: 1px solid var(--divider);
         display: flex;
         align-items: center;
         justify-content: center;
       }
 
       .lightbox-img {
-        max-height: 70vh;
+        max-height: 68vh;
         width: auto;
         object-fit: contain;
       }
@@ -1510,36 +1618,58 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 4px;
-        padding: 8px 16px;
+        gap: 6px;
+        padding: 9px 16px;
         border-radius: 9999px;
-        background-color: var(--surface-low);
-        border: 1px solid var(--border-strong);
-        color: var(--on-surface);
+        background-color: var(--primary-soft);
+        color: var(--on-primary-soft);
+        font-size: 13px;
+        font-weight: 600;
         cursor: pointer;
-        transition: background-color 150ms var(--ease-state);
-      }
-
-      html.dark .lightbox-nav-btn {
-        background-color: var(--surface-high);
+        transition: transform 160ms var(--ease-out);
       }
 
       .lightbox-nav-btn:hover {
-        background-color: var(--surface-container);
+        transform: scale(1.03);
       }
 
+      /* Branded Image Fallback Empty State */
       .img-fallback {
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 6px;
+        gap: 10px;
         width: 100%;
-        min-height: 240px;
-        background-color: var(--surface-container);
-        color: var(--primary);
-        padding: 16px;
+        min-height: 260px;
+        background-color: var(--surface-well);
+        color: var(--ink-muted);
+        padding: 20px;
         text-align: center;
+      }
+
+      /* Subtle Scroll-Reveal Animation */
+      .reveal-item {
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out);
+      }
+
+      .js-reveal .reveal-item:not(.is-visible) {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
       }
 
       /* Responsive Breakpoints */
@@ -1560,15 +1690,15 @@
           grid-template-columns: repeat(2, 1fr);
         }
 
-        .social-grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
-
         .testimonials-grid {
           grid-template-columns: repeat(2, 1fr);
         }
 
         .review-form-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .social-grid {
           grid-template-columns: repeat(2, 1fr);
         }
 
@@ -1597,24 +1727,6 @@
           display: none !important;
         }
 
-        .display-lg {
-          font-size: 64px;
-          line-height: 70px;
-          letter-spacing: -1.5px;
-        }
-
-        .display-md {
-          font-size: 48px;
-          line-height: 54px;
-          letter-spacing: -1px;
-        }
-
-        .headline-lg {
-          font-size: 36px;
-          line-height: 42px;
-          letter-spacing: -0.5px;
-        }
-
         .download-grid {
           grid-template-columns: repeat(3, 1fr);
         }
@@ -1626,12 +1738,18 @@
 
       @media (min-width: 1024px) {
         .section-pad {
-          padding-top: 80px;
-          padding-bottom: 80px;
+          padding-top: 84px;
+          padding-bottom: 84px;
+        }
+
+        .hero-inner {
+          padding-top: 96px;
+          padding-bottom: 92px;
         }
 
         .split-12 {
           grid-template-columns: 5fr 7fr;
+          gap: 48px;
         }
 
         .testimonials-top {
@@ -1654,7 +1772,7 @@
     </style>
   </head>
   <body>
-    <!-- Sticky Navigation Bar -->
+    <!-- 3-Zone Top Bar -->
     <header class="site-header">
       <div class="container header-inner">
         <a href="#home" class="brand-link">
@@ -1663,10 +1781,7 @@
             alt="GOOIN INDIA PVT. LTD. Logo"
             class="brand-logo"
           />
-          <div class="brand-text">
-            <span class="brand-name">GOOIN INDIA</span>
-            <span class="brand-sub">PVT. LTD.</span>
-          </div>
+          <span class="brand-name">GOOIN INDIA PVT. LTD.</span>
         </a>
 
         <nav aria-label="Primary Navigation" class="desktop-nav">
@@ -1728,22 +1843,25 @@
     <main>
       <!-- 1. Hero Section -->
       <section id="home" class="hero-section section-border">
+        <div class="hero-arc-shape" aria-hidden="true"></div>
         <div class="container-narrow hero-inner">
-          <span role="status" class="hero-badge">
-            <span class="label-md">GOOIN INDIA PVT. LTD.</span>
-          </span>
+          <div class="hero-meta-line">
+            <span>GOOIN INDIA PVT. LTD.</span>
+            <span aria-hidden="true">·</span>
+            <span>Official Home of FAZA Player</span>
+          </div>
 
-          <h1 class="display-lg">Building Technology. Creating Possibilities.</h1>
+          <h1 class="display-hero">Building Technology. Creating Possibilities.</h1>
 
           <p class="body-lg">
-            GOOIN INDIA PVT. LTD. is an innovative technology brand focused on developing useful
-            digital applications and user-friendly experiences—crafted with precision engineering
-            and thoughtful design.
+            GOOIN INDIA PVT. LTD. is an innovative technology company crafting thoughtful digital
+            applications and refined user experiences—engineered for speed, clarity, and everyday
+            reliability.
           </p>
 
           <div class="hero-actions">
             <a href="#product" class="btn-primary">
-              <span>Explore Our Product</span>
+              <span>Explore FAZA Player</span>
               <span class="material-symbols-outlined icon-md" aria-hidden="true">arrow_forward</span>
             </a>
 
@@ -1754,16 +1872,24 @@
 
           <!-- Brand Highlights Strip -->
           <div class="highlights-grid">
-            <div class="highlight-pill">
-              <span class="material-symbols-outlined icon-md" aria-hidden="true">play_circle</span>
+            <div class="highlight-card">
+              <span class="highlight-icon" aria-hidden="true">
+                <span class="material-symbols-outlined icon-md">play_circle</span>
+              </span>
               <span class="label-md">FAZA Player Official</span>
             </div>
-            <div class="highlight-pill">
-              <span class="material-symbols-outlined icon-md" aria-hidden="true">4k</span>
+
+            <div class="highlight-card">
+              <span class="highlight-icon" aria-hidden="true">
+                <span class="material-symbols-outlined icon-md">4k</span>
+              </span>
               <span class="label-md">HW-Accelerated 4K</span>
             </div>
-            <div class="highlight-pill">
-              <span class="material-symbols-outlined icon-md" aria-hidden="true">android</span>
+
+            <div class="highlight-card">
+              <span class="highlight-icon" aria-hidden="true">
+                <span class="material-symbols-outlined icon-md">android</span>
+              </span>
               <span class="label-md">Built for Android</span>
             </div>
           </div>
@@ -1771,55 +1897,58 @@
       </section>
 
       <!-- 2. Official Product — FAZA Player -->
-      <section id="product" class="product-section section-border">
+      <section id="product" class="section-band section-border">
         <div class="container section-pad stack-xl">
-          <!-- Product Header & Feature Highlights -->
-          <div class="split-12">
+          <div class="split-12 reveal-item">
             <div class="stack-md">
-              <span class="kicker">Official Application</span>
+              <span class="section-kicker">Official Application</span>
               <div class="product-brand-row">
-                <img
-                  src="./Logo.png"
-                  alt="FAZA Player Logo"
-                  class="faza-logo"
-                />
-                <h2 class="display-md">FAZA Player</h2>
+                <img src="./Logo.png" alt="FAZA Player Logo" class="faza-logo" />
+                <h2 class="display-section">FAZA Player</h2>
               </div>
-              <p class="headline-sm tagline-accent">&ldquo;Your Media. Your Experience.&rdquo;</p>
+              <p class="tagline-accent">&ldquo;Your Media. Your Experience.&rdquo;</p>
               <p class="body-lg">
-                FAZA Player is a modern media player application designed to deliver a smooth,
-                powerful, and user-friendly video playback experience.
+                FAZA Player is a modern Android media player designed to deliver fluid 4K video
+                playback, custom expressive themes, and built-in tools in a distraction-free
+                interface.
               </p>
             </div>
 
             <!-- Feature Highlights Grid -->
             <div class="grid-2">
               <article class="card">
-                <header class="card-header-inline">
-                  <span class="material-symbols-outlined icon-lg" aria-hidden="true">speed</span>
+                <div class="card-row-head">
+                  <span class="icon-badge" aria-hidden="true">
+                    <span class="material-symbols-outlined icon-lg">speed</span>
+                  </span>
                   <h3 class="title-md">Fluid 4K Playback</h3>
-                </header>
+                </div>
                 <p class="body-md">
                   Hardware-accelerated video engine engineered for zero-stutter high-resolution
-                  playback.
+                  playback across formats.
                 </p>
               </article>
 
               <article class="card">
-                <header class="card-header-inline">
-                  <span class="material-symbols-outlined icon-lg" aria-hidden="true">touch_app</span>
+                <div class="card-row-head">
+                  <span class="icon-badge" aria-hidden="true">
+                    <span class="material-symbols-outlined icon-lg">touch_app</span>
+                  </span>
                   <h3 class="title-md">Intuitive Gestures</h3>
-                </header>
+                </div>
                 <p class="body-md">
-                  Effortless swipe controls for brightness, volume, and frame-accurate seeking.
+                  Effortless swipe controls for brightness, volume, and frame-accurate seeking
+                  while watching.
                 </p>
               </article>
 
               <article class="card">
-                <header class="card-header-inline">
-                  <span class="material-symbols-outlined icon-lg" aria-hidden="true">subtitles</span>
+                <div class="card-row-head">
+                  <span class="icon-badge" aria-hidden="true">
+                    <span class="material-symbols-outlined icon-lg">subtitles</span>
+                  </span>
                   <h3 class="title-md">Multi-Format Ready</h3>
-                </header>
+                </div>
                 <p class="body-md">
                   Supports modern video containers, dual audio tracks, and synchronized subtitles
                   out of the box.
@@ -1827,24 +1956,28 @@
               </article>
 
               <article class="card">
-                <header class="card-header-inline">
-                  <span class="material-symbols-outlined icon-lg" aria-hidden="true">
-                    battery_charging_full
+                <div class="card-row-head">
+                  <span class="icon-badge" aria-hidden="true">
+                    <span class="material-symbols-outlined icon-lg">battery_charging_full</span>
                   </span>
                   <h3 class="title-md">Lightweight &amp; Efficient</h3>
-                </header>
+                </div>
                 <p class="body-md">
-                  Minimalist footprint built for fast launch times and extended mobile battery life.
+                  Minimalist footprint built for instant launch times and extended mobile battery
+                  life.
                 </p>
               </article>
             </div>
           </div>
 
           <!-- All 4 FAZA Player App Previews -->
-          <div class="previews-block">
-            <div class="stack-xs">
-              <span class="kicker">App Previews</span>
-              <h3 class="headline-lg">Inside FAZA Player</h3>
+          <div class="stack-md reveal-item">
+            <div class="previews-header">
+              <div class="stack-xs">
+                <span class="section-kicker">App Previews</span>
+                <h3 class="headline-sub">Inside FAZA Player</h3>
+              </div>
+              <span class="body-sm">Click any preview to inspect full screen</span>
             </div>
 
             <div class="previews-grid">
@@ -1862,7 +1995,7 @@
                     class="preview-img"
                   />
                 </button>
-                <figcaption class="label-md preview-caption">
+                <figcaption class="label-sm preview-caption">
                   Video Folders &amp; Playback
                 </figcaption>
               </figure>
@@ -1881,7 +2014,7 @@
                     class="preview-img"
                   />
                 </button>
-                <figcaption class="label-md preview-caption">
+                <figcaption class="label-sm preview-caption">
                   Custom Themes &amp; HW Settings
                 </figcaption>
               </figure>
@@ -1900,7 +2033,7 @@
                     class="preview-img"
                   />
                 </button>
-                <figcaption class="label-md preview-caption">
+                <figcaption class="label-sm preview-caption">
                   Smart Tools &amp; Utilities
                 </figcaption>
               </figure>
@@ -1919,16 +2052,16 @@
                     class="preview-img"
                   />
                 </button>
-                <figcaption class="label-md preview-caption">Online &amp; Local Music</figcaption>
+                <figcaption class="label-sm preview-caption">Online &amp; Local Music</figcaption>
               </figure>
             </div>
           </div>
 
-          <!-- 3. Download FAZA Player -->
-          <div id="download" class="download-block">
+          <!-- Download FAZA Player -->
+          <div id="download" class="download-block reveal-item">
             <div class="stack-xs">
-              <span class="kicker">Get Started</span>
-              <h3 class="headline-lg">Download FAZA Player</h3>
+              <span class="section-kicker">Get Started</span>
+              <h3 class="headline-sub">Download FAZA Player</h3>
               <p class="body-md">
                 Choose your preferred platform to download the official Android release of FAZA
                 Player.
@@ -1936,15 +2069,16 @@
             </div>
 
             <div class="download-grid">
-              <!-- GitHub -->
               <article class="download-card">
                 <div class="stack-sm">
-                  <header class="download-card-head">
-                    <div class="card-header-inline">
-                      <span class="material-symbols-outlined icon-lg" aria-hidden="true">code</span>
+                  <header class="download-head">
+                    <div class="card-row-head">
+                      <span class="icon-badge" aria-hidden="true">
+                        <span class="material-symbols-outlined icon-md">code</span>
+                      </span>
                       <h4 class="title-lg">GitHub</h4>
                     </div>
-                    <span class="label-md download-badge-accent">Official Repo</span>
+                    <span class="download-meta">Official Repo</span>
                   </header>
                   <p class="body-md">
                     Access official source builds, release notes, and APK packages directly on
@@ -1964,17 +2098,16 @@
                 </footer>
               </article>
 
-              <!-- ORION STORE -->
               <article class="download-card">
                 <div class="stack-sm">
-                  <header class="download-card-head">
-                    <div class="card-header-inline">
-                      <span class="material-symbols-outlined icon-lg" aria-hidden="true">
-                        storefront
+                  <header class="download-head">
+                    <div class="card-row-head">
+                      <span class="icon-badge" aria-hidden="true">
+                        <span class="material-symbols-outlined icon-md">storefront</span>
                       </span>
                       <h4 class="title-lg">ORION STORE</h4>
                     </div>
-                    <span class="label-md download-badge-accent">Verified</span>
+                    <span class="download-meta">Verified</span>
                   </header>
                   <p class="body-md">
                     Get the latest verified FAZA Player Android package through the ORION STORE
@@ -1994,23 +2127,16 @@
                 </footer>
               </article>
 
-              <!-- Google Play Store (Coming Soon) -->
               <article class="download-card download-card-muted">
                 <div class="stack-sm">
-                  <header class="stack-xs" style="align-items: flex-start">
-                    <div class="card-header-inline">
-                      <span
-                        class="material-symbols-outlined icon-lg"
-                        style="color: var(--on-surface-variant)"
-                        aria-hidden="true"
-                      >
-                        shop
+                  <header class="download-head">
+                    <div class="card-row-head">
+                      <span class="icon-badge" aria-hidden="true">
+                        <span class="material-symbols-outlined icon-md">shop</span>
                       </span>
                       <h4 class="title-lg">Google Play Store</h4>
                     </div>
-                    <span role="status" class="status-pill">
-                      <span class="label-md">Coming Soon</span>
-                    </span>
+                    <span class="download-meta download-meta-muted">Coming Soon</span>
                   </header>
                   <p class="body-md">
                     Official Google Play Store release is currently in preparation for effortless
@@ -2034,12 +2160,12 @@
       </section>
 
       <!-- 3. User Testimonials — FAZA Player Reviews -->
-      <section id="reviews" class="testimonials-section section-border">
+      <section id="reviews" class="section-border">
         <div class="container section-pad stack-xl">
-          <div class="testimonials-top">
+          <div class="testimonials-top reveal-item">
             <div class="stack-sm">
-              <span class="kicker">User Reviews</span>
-              <h2 class="display-md">Trusted by FAZA Player Users</h2>
+              <span class="section-kicker">User Reviews</span>
+              <h2 class="display-section">Trusted by FAZA Player Users</h2>
               <p class="body-lg">
                 Real feedback from Android listeners and movie watchers using FAZA Player every day.
               </p>
@@ -2047,58 +2173,80 @@
 
             <div class="testimonials-summary" aria-label="Average user rating">
               <div class="star-row" aria-hidden="true">
-                <span class="material-symbols-outlined">star</span>
-                <span class="material-symbols-outlined">star</span>
-                <span class="material-symbols-outlined">star</span>
-                <span class="material-symbols-outlined">star</span>
-                <span class="material-symbols-outlined">star</span>
+                <span class="material-symbols-outlined icon-filled">star</span>
+                <span class="material-symbols-outlined icon-filled">star</span>
+                <span class="material-symbols-outlined icon-filled">star</span>
+                <span class="material-symbols-outlined icon-filled">star</span>
+                <span class="material-symbols-outlined icon-filled">star</span>
               </div>
               <span id="reviews-summary-text" class="rating-summary-text tabular-nums">
-                <span class="rating-summary-score">4.9 / 5.0</span>
+                <span class="rating-summary-score">4.8 / 5.0</span>
                 <span aria-hidden="true">·</span>
-                <span>6 verified community reviews</span>
+                <span>6 community reviews</span>
               </span>
             </div>
           </div>
 
-          <div class="testimonials-controls">
-            <div class="filter-bar" role="tablist" aria-label="Filter user reviews by topic">
-              <button
-                type="button"
-                role="tab"
-                aria-selected="true"
-                data-review-filter="all"
-                class="filter-btn is-active"
-              >
-                All Reviews
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected="false"
-                data-review-filter="playback"
-                class="filter-btn"
-              >
-                4K Playback
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected="false"
-                data-review-filter="themes"
-                class="filter-btn"
-              >
-                Themes &amp; UI
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected="false"
-                data-review-filter="audio"
-                class="filter-btn"
-              >
-                Audio &amp; Tools
-              </button>
+          <div class="testimonials-toolbar reveal-item">
+            <div class="toolbar-left">
+              <div class="filter-bar" role="tablist" aria-label="Filter user reviews">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  data-review-filter="all"
+                  class="filter-btn is-active"
+                >
+                  All Reviews
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-review-filter="playback"
+                  class="filter-btn"
+                >
+                  4K Playback
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-review-filter="themes"
+                  class="filter-btn"
+                >
+                  Themes &amp; UI
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-review-filter="audio"
+                  class="filter-btn"
+                >
+                  Audio &amp; Tools
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-review-filter="mine"
+                  class="filter-btn"
+                >
+                  My Reviews
+                </button>
+              </div>
+
+              <div class="search-box">
+                <span class="material-symbols-outlined icon-md" aria-hidden="true">search</span>
+                <input
+                  id="review-search-input"
+                  type="search"
+                  aria-label="Search user reviews"
+                  placeholder="Search reviews..."
+                  class="search-input"
+                />
+              </div>
             </div>
 
             <button
@@ -2118,7 +2266,7 @@
             <div class="review-form-header">
               <div class="stack-xs">
                 <h3 class="title-lg">Share Your Experience With FAZA Player</h3>
-                <p class="body-sm" style="color: var(--on-surface-variant)">
+                <p class="body-sm">
                   Tell other users how FAZA Player performs on your Android device.
                 </p>
               </div>
@@ -2134,7 +2282,7 @@
 
             <div class="review-form-grid">
               <div class="form-field">
-                <label for="review-author" class="label-md">Your Name</label>
+                <label for="review-author" class="label-sm">Your Name</label>
                 <input
                   id="review-author"
                   type="text"
@@ -2146,7 +2294,7 @@
               </div>
 
               <div class="form-field">
-                <label for="review-context" class="label-md">Role &amp; Device</label>
+                <label for="review-context" class="label-sm">Role &amp; Device</label>
                 <input
                   id="review-context"
                   type="text"
@@ -2158,7 +2306,7 @@
               </div>
 
               <div class="form-field">
-                <label for="review-category" class="label-md">Topic</label>
+                <label for="review-category" class="label-sm">Topic</label>
                 <select id="review-category" class="form-select">
                   <option value="playback">4K Playback</option>
                   <option value="themes">Themes &amp; UI</option>
@@ -2167,21 +2315,46 @@
               </div>
 
               <div class="form-field">
-                <span class="label-md">Rating</span>
+                <span class="label-sm">Rating</span>
                 <div id="star-picker" class="star-picker" role="radiogroup" aria-label="Star rating">
-                  <button type="button" data-star="1" aria-label="1 star" class="star-pick-btn is-selected">
+                  <button
+                    type="button"
+                    data-star="1"
+                    aria-label="1 star"
+                    class="star-pick-btn is-selected"
+                  >
                     <span class="material-symbols-outlined" aria-hidden="true">star</span>
                   </button>
-                  <button type="button" data-star="2" aria-label="2 stars" class="star-pick-btn is-selected">
+                  <button
+                    type="button"
+                    data-star="2"
+                    aria-label="2 stars"
+                    class="star-pick-btn is-selected"
+                  >
                     <span class="material-symbols-outlined" aria-hidden="true">star</span>
                   </button>
-                  <button type="button" data-star="3" aria-label="3 stars" class="star-pick-btn is-selected">
+                  <button
+                    type="button"
+                    data-star="3"
+                    aria-label="3 stars"
+                    class="star-pick-btn is-selected"
+                  >
                     <span class="material-symbols-outlined" aria-hidden="true">star</span>
                   </button>
-                  <button type="button" data-star="4" aria-label="4 stars" class="star-pick-btn is-selected">
+                  <button
+                    type="button"
+                    data-star="4"
+                    aria-label="4 stars"
+                    class="star-pick-btn is-selected"
+                  >
                     <span class="material-symbols-outlined" aria-hidden="true">star</span>
                   </button>
-                  <button type="button" data-star="5" aria-label="5 stars" class="star-pick-btn is-selected">
+                  <button
+                    type="button"
+                    data-star="5"
+                    aria-label="5 stars"
+                    class="star-pick-btn is-selected"
+                  >
                     <span class="material-symbols-outlined" aria-hidden="true">star</span>
                   </button>
                 </div>
@@ -2189,7 +2362,7 @@
             </div>
 
             <div class="form-field">
-              <label for="review-quote" class="label-md">Your Review</label>
+              <label for="review-quote" class="label-sm">Your Review</label>
               <textarea
                 id="review-quote"
                 required
@@ -2200,24 +2373,29 @@
             </div>
 
             <div class="review-form-actions">
-              <span id="review-form-feedback" class="form-feedback" role="status" aria-live="polite"></span>
+              <span
+                id="review-form-feedback"
+                class="form-feedback"
+                role="status"
+                aria-live="polite"
+              ></span>
               <button type="submit" class="btn-primary btn-primary-sm">
                 <span>Post Review</span>
               </button>
             </div>
           </form>
 
-          <!-- Testimonials Grid (rendered & filtered cleanly) -->
+          <!-- Testimonials Grid & Empty States -->
           <div id="testimonials-grid" class="testimonials-grid"></div>
         </div>
       </section>
 
       <!-- 4. About Our Company -->
-      <section id="about" class="section-border">
-        <div class="container section-pad split-12">
+      <section id="about" class="section-band section-border">
+        <div class="container section-pad split-12 reveal-item">
           <div class="stack-md">
-            <span class="kicker">About Our Company</span>
-            <h2 class="display-md">Who We Are</h2>
+            <span class="section-kicker">About Our Company</span>
+            <h2 class="display-section">Who We Are</h2>
             <p class="body-lg">
               GOOIN INDIA PVT. LTD. is a technology-focused company dedicated to creating innovative
               digital products and applications. Our mission is to make technology more accessible,
@@ -2226,31 +2404,25 @@
 
             <div class="location-card">
               <div class="location-header">
-                <span class="title-md">Our Official Location 📍</span>
-                <span class="status-pill status-pill-sm">
-                  <span class="label-sm">Made in India 🇮🇳</span>
-                </span>
+                <span class="title-md">Official Headquarters</span>
+                <span class="location-origin">Made in India</span>
               </div>
               <dl class="location-list">
-                <div class="location-row">
-                  <dt class="label-md location-dt">HOME :</dt>
-                  <dd class="body-sm">Garhbeta</dd>
+                <div class="location-item">
+                  <dt class="location-dt">Home</dt>
+                  <dd class="location-dd">Garhbeta</dd>
                 </div>
-                <div class="location-row">
-                  <dt class="label-md location-dt">DISTRICT :</dt>
-                  <dd class="body-sm">Paschim Madinipur</dd>
+                <div class="location-item">
+                  <dt class="location-dt">District</dt>
+                  <dd class="location-dd">Paschim Madinipur</dd>
                 </div>
-                <div class="location-row">
-                  <dt class="label-md location-dt">STATE :</dt>
-                  <dd class="body-sm">West Bengal</dd>
+                <div class="location-item">
+                  <dt class="location-dt">State</dt>
+                  <dd class="location-dd">West Bengal</dd>
                 </div>
-                <div class="location-row">
-                  <dt class="label-md location-dt">COUNTRY :</dt>
-                  <dd class="body-sm">India</dd>
-                </div>
-                <div class="location-row">
-                  <dt class="label-md location-dt">PIN :</dt>
-                  <dd class="body-sm tabular-nums">721121</dd>
+                <div class="location-item">
+                  <dt class="location-dt">Country &amp; PIN</dt>
+                  <dd class="location-dd tabular-nums">India · 721121</dd>
                 </div>
               </dl>
             </div>
@@ -2258,10 +2430,12 @@
 
           <div class="grid-2">
             <article class="card">
-              <span class="material-symbols-outlined icon-xl card-icon" aria-hidden="true">
-                lightbulb
-              </span>
-              <h3 class="title-lg">Innovation</h3>
+              <div class="card-row-head">
+                <span class="icon-badge" aria-hidden="true">
+                  <span class="material-symbols-outlined icon-lg">lightbulb</span>
+                </span>
+                <h3 class="title-lg">Innovation</h3>
+              </div>
               <p class="body-md">
                 Exploring modern architectures to build forward-looking digital tools that solve
                 everyday problems.
@@ -2269,10 +2443,12 @@
             </article>
 
             <article class="card">
-              <span class="material-symbols-outlined icon-xl card-icon" aria-hidden="true">
-                verified
-              </span>
-              <h3 class="title-lg">Quality</h3>
+              <div class="card-row-head">
+                <span class="icon-badge" aria-hidden="true">
+                  <span class="material-symbols-outlined icon-lg">verified</span>
+                </span>
+                <h3 class="title-lg">Quality</h3>
+              </div>
               <p class="body-md">
                 Rigorous engineering standards that ensure reliability, speed, and stability across
                 every device.
@@ -2280,10 +2456,12 @@
             </article>
 
             <article class="card">
-              <span class="material-symbols-outlined icon-xl card-icon" aria-hidden="true">
-                devices
-              </span>
-              <h3 class="title-lg">User Experience</h3>
+              <div class="card-row-head">
+                <span class="icon-badge" aria-hidden="true">
+                  <span class="material-symbols-outlined icon-lg">devices</span>
+                </span>
+                <h3 class="title-lg">User Experience</h3>
+              </div>
               <p class="body-md">
                 Clean, intuitive interfaces designed around real human workflows without unnecessary
                 clutter.
@@ -2291,10 +2469,12 @@
             </article>
 
             <article class="card">
-              <span class="material-symbols-outlined icon-xl card-icon" aria-hidden="true">
-                update
-              </span>
-              <h3 class="title-lg">Continuous Improvement</h3>
+              <div class="card-row-head">
+                <span class="icon-badge" aria-hidden="true">
+                  <span class="material-symbols-outlined icon-lg">update</span>
+                </span>
+                <h3 class="title-lg">Continuous Improvement</h3>
+              </div>
               <p class="body-md">
                 Listening to our community and iterating rapidly to deliver meaningful updates and
                 refinements.
@@ -2305,11 +2485,11 @@
       </section>
 
       <!-- 5. Connect With Us -->
-      <section id="contact" class="contact-section section-border">
+      <section id="contact" class="section-border">
         <div class="container section-pad stack-xl">
-          <div class="stack-sm">
-            <span class="kicker">Community &amp; Support</span>
-            <h2 class="display-md">Connect With Us</h2>
+          <div class="stack-sm reveal-item">
+            <span class="section-kicker">Community &amp; Support</span>
+            <h2 class="display-section">Connect With Us</h2>
             <p class="body-lg">
               Reach out directly for inquiries, partnerships, or join our growing FAZA Player
               community channels.
@@ -2317,13 +2497,13 @@
           </div>
 
           <!-- Direct Email Contact Bar -->
-          <div class="email-bar">
+          <div class="email-bar reveal-item">
             <div class="email-bar-left">
-              <div class="email-circle">
-                <span class="material-symbols-outlined icon-lg" aria-hidden="true">mail</span>
-              </div>
+              <span class="icon-badge icon-badge-lg" aria-hidden="true">
+                <span class="material-symbols-outlined icon-xl">mail</span>
+              </span>
               <div class="stack-xs">
-                <span class="label-md tagline-accent">Direct Email</span>
+                <span class="label-sm" style="color: var(--primary)">Direct Email</span>
                 <a href="mailto:heyrajbir.me@gmail.com" class="title-md email-address">
                   heyrajbir.me@gmail.com
                 </a>
@@ -2340,31 +2520,33 @@
                 <span id="copy-email-icon" class="material-symbols-outlined icon-sm" aria-hidden="true">
                   content_copy
                 </span>
-                <span id="copy-email-text" class="label-md">Copy</span>
+                <span id="copy-email-text">Copy</span>
               </button>
 
               <a href="mailto:heyrajbir.me@gmail.com" class="send-email-link">
-                <span class="label-lg">Send Email</span>
+                <span>Send Email</span>
                 <span class="material-symbols-outlined icon-md" aria-hidden="true">arrow_outward</span>
               </a>
             </div>
           </div>
 
           <!-- Social Channels Grid -->
-          <div class="social-grid">
+          <div class="social-grid reveal-item">
             <a
               href="https://www.facebook.com/share/19FaM44r4D/"
               target="_blank"
               rel="noopener noreferrer"
               class="social-card"
             >
-              <header class="social-card-head">
-                <div class="card-header-inline">
-                  <svg class="social-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path
-                      d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"
-                    ></path>
-                  </svg>
+              <header class="social-head">
+                <div class="social-title-wrap">
+                  <span class="icon-badge" aria-hidden="true">
+                    <svg class="social-svg" viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"
+                      ></path>
+                    </svg>
+                  </span>
                   <h3 class="title-lg">Facebook</h3>
                 </div>
                 <span class="material-symbols-outlined icon-md social-arrow" aria-hidden="true">
@@ -2380,20 +2562,22 @@
               rel="noopener noreferrer"
               class="social-card"
             >
-              <header class="social-card-head">
-                <div class="card-header-inline">
-                  <svg class="social-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path
-                      d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5zm8.75 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"
-                    ></path>
-                  </svg>
+              <header class="social-head">
+                <div class="social-title-wrap">
+                  <span class="icon-badge" aria-hidden="true">
+                    <svg class="social-svg" viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5zm8.75 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"
+                      ></path>
+                    </svg>
+                  </span>
                   <h3 class="title-lg">Instagram</h3>
                 </div>
                 <span class="material-symbols-outlined icon-md social-arrow" aria-hidden="true">
                   arrow_outward
                 </span>
               </header>
-              <p class="body-md">@gooin_india — Product previews and design highlights.</p>
+              <p class="body-md">@gooin_india · Product previews and design highlights.</p>
             </a>
 
             <a
@@ -2402,13 +2586,15 @@
               rel="noopener noreferrer"
               class="social-card"
             >
-              <header class="social-card-head">
-                <div class="card-header-inline">
-                  <svg class="social-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path
-                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.03-1.99 1.27-5.62 3.72-.53.36-1.01.54-1.44.53-.47-.01-1.38-.27-2.06-.49-.83-.27-1.49-.42-1.43-.88.03-.24.37-.48 1.02-.73 3.99-1.74 6.65-2.89 7.99-3.44 3.81-1.58 4.6-1.85 5.12-1.86.11 0 .37.03.54.17.14.11.18.26.2.45-.01.07.01.18 0 .28z"
-                    ></path>
-                  </svg>
+              <header class="social-head">
+                <div class="social-title-wrap">
+                  <span class="icon-badge" aria-hidden="true">
+                    <svg class="social-svg" viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.03-1.99 1.27-5.62 3.72-.53.36-1.01.54-1.44.53-.47-.01-1.38-.27-2.06-.49-.83-.27-1.49-.42-1.43-.88.03-.24.37-.48 1.02-.73 3.99-1.74 6.65-2.89 7.99-3.44 3.81-1.58 4.6-1.85 5.12-1.86.11 0 .37.03.54.17.14.11.18.26.2.45-.01.07.01.18 0 .28z"
+                      ></path>
+                    </svg>
+                  </span>
                   <h3 class="title-lg">Telegram Channel</h3>
                 </div>
                 <span class="material-symbols-outlined icon-md social-arrow" aria-hidden="true">
@@ -2424,13 +2610,15 @@
               rel="noopener noreferrer"
               class="social-card"
             >
-              <header class="social-card-head">
-                <div class="card-header-inline">
-                  <svg class="social-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path
-                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.03-1.99 1.27-5.62 3.72-.53.36-1.01.54-1.44.53-.47-.01-1.38-.27-2.06-.49-.83-.27-1.49-.42-1.43-.88.03-.24.37-.48 1.02-.73 3.99-1.74 6.65-2.89 7.99-3.44 3.81-1.58 4.6-1.85 5.12-1.86.11 0 .37.03.54.17.14.11.18.26.2.45-.01.07.01.18 0 .28z"
-                    ></path>
-                  </svg>
+              <header class="social-head">
+                <div class="social-title-wrap">
+                  <span class="icon-badge" aria-hidden="true">
+                    <svg class="social-svg" viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.03-1.99 1.27-5.62 3.72-.53.36-1.01.54-1.44.53-.47-.01-1.38-.27-2.06-.49-.83-.27-1.49-.42-1.43-.88.03-.24.37-.48 1.02-.73 3.99-1.74 6.65-2.89 7.99-3.44 3.81-1.58 4.6-1.85 5.12-1.86.11 0 .37.03.54.17.14.11.18.26.2.45-.01.07.01.18 0 .28z"
+                      ></path>
+                    </svg>
+                  </span>
                   <h3 class="title-lg">Discussion Group</h3>
                 </div>
                 <span class="material-symbols-outlined icon-md social-arrow" aria-hidden="true">
@@ -2446,36 +2634,21 @@
       </section>
     </main>
 
-    <!-- 6. Footer Section -->
+    <!-- 6. Quiet Footer -->
     <footer class="site-footer">
-      <div class="container section-pad stack-xl" style="padding-top: 48px; padding-bottom: 48px">
+      <div class="container section-pad stack-xl" style="padding-top: 56px; padding-bottom: 48px">
         <div class="footer-grid">
-          <!-- Brand Column -->
           <div class="stack-sm">
-            <div class="card-header-inline">
-              <img
-                src="./Company.jpg"
-                alt="GOOIN INDIA PVT. LTD."
-                class="brand-logo"
-              />
-              <span class="title-lg" style="font-family: var(--font-display)">
-                GOOIN INDIA PVT. LTD.
-              </span>
+            <div class="brand-link">
+              <img src="./Company.jpg" alt="GOOIN INDIA PVT. LTD." class="brand-logo" />
+              <span class="title-lg">GOOIN INDIA PVT. LTD.</span>
             </div>
             <p class="body-md">&ldquo;Building Technology. Creating Possibilities.&rdquo;</p>
-            <div class="stack-xs" style="padding-top: 4px">
-              <span class="label-md">Our Official Location 📍</span>
-              <p class="body-sm" style="color: var(--on-surface-variant)">
-                HOME : Garhbeta<br />
-                DISTRICT : Paschim Madinipur<br />
-                STATE : West Bengal<br />
-                COUNTRY : India<br />
-                PIN : 721121
-              </p>
-            </div>
+            <p class="body-sm">
+              Garhbeta, Paschim Madinipur, West Bengal, India · PIN 721121
+            </p>
           </div>
 
-          <!-- Quick Links -->
           <div class="stack-sm">
             <h3 class="title-md">Quick Links</h3>
             <ul class="stack-xs">
@@ -2488,7 +2661,6 @@
             </ul>
           </div>
 
-          <!-- Product -->
           <div class="stack-sm">
             <h3 class="title-md">Product</h3>
             <ul class="stack-xs">
@@ -2506,9 +2678,8 @@
             </ul>
           </div>
 
-          <!-- Social Links -->
           <div class="stack-sm">
-            <h3 class="title-md">Social Links</h3>
+            <h3 class="title-md">Social</h3>
             <ul class="stack-xs">
               <li>
                 <a
@@ -2545,12 +2716,11 @@
         </div>
 
         <div class="footer-bottom">
-          <p class="body-sm" style="color: var(--on-surface-variant)">
-            © 2026 GOOIN INDIA PVT. LTD. All Rights Reserved.
-          </p>
+          <p class="body-sm">© 2026 GOOIN INDIA PVT. LTD. All Rights Reserved.</p>
           <div class="footer-meta">
-            <span class="label-md">Made in India 🇮🇳</span>
-            <a href="mailto:heyrajbir.me@gmail.com" class="body-sm footer-link">
+            <span>Made in India</span>
+            <span aria-hidden="true">·</span>
+            <a href="mailto:heyrajbir.me@gmail.com" class="footer-link">
               heyrajbir.me@gmail.com
             </a>
           </div>
@@ -2571,13 +2741,7 @@
         <div class="lightbox-header">
           <div class="stack-xs">
             <span id="lightbox-title" class="title-md">Preview</span>
-            <span
-              id="lightbox-counter"
-              class="label-sm tabular-nums"
-              style="color: var(--on-surface-variant)"
-            >
-              Preview 1 of 4
-            </span>
+            <span id="lightbox-counter" class="body-sm tabular-nums">Preview 1 of 4</span>
           </div>
           <button
             id="lightbox-close"
@@ -2590,22 +2754,16 @@
         </div>
 
         <div class="lightbox-stage">
-          <img
-            id="lightbox-img"
-            src=""
-            alt=""
-            referrerpolicy="no-referrer"
-            class="lightbox-img"
-          />
+          <img id="lightbox-img" src="" alt="" class="lightbox-img" />
         </div>
 
         <div class="lightbox-footer">
           <button id="lightbox-prev" type="button" class="lightbox-nav-btn">
             <span class="material-symbols-outlined icon-sm" aria-hidden="true">arrow_back</span>
-            <span class="label-md">Previous</span>
+            <span>Previous</span>
           </button>
           <button id="lightbox-next" type="button" class="lightbox-nav-btn">
-            <span class="label-md">Next</span>
+            <span>Next</span>
             <span class="material-symbols-outlined icon-sm" aria-hidden="true">arrow_forward</span>
           </button>
         </div>
@@ -2713,7 +2871,7 @@
           });
         }
 
-        // 3. Active Section Scroll-Spy
+        // 3. Scroll-Reveal & Active Section Scroll-Spy
         var sectionIds = ['home', 'product', 'reviews', 'about', 'contact'];
         var navLinks = document.querySelectorAll('[data-nav-id]');
 
@@ -2736,7 +2894,7 @@
             })
             .filter(Boolean);
 
-          var observer = new IntersectionObserver(
+          var navObserver = new IntersectionObserver(
             function (entries) {
               var visible = entries
                 .filter(function (entry) {
@@ -2753,7 +2911,24 @@
           );
 
           sections.forEach(function (section) {
-            observer.observe(section);
+            navObserver.observe(section);
+          });
+
+          document.documentElement.classList.add('js-reveal');
+          var revealItems = document.querySelectorAll('.reveal-item');
+          var revealObserver = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  revealObserver.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.08 }
+          );
+          revealItems.forEach(function (el) {
+            revealObserver.observe(el);
           });
         }
 
@@ -2852,28 +3027,32 @@
           }
         });
 
-        // 6. Resilient Image Fallbacks
+        // 6. Resilient Branded Image Fallbacks
         document.querySelectorAll('.preview-img').forEach(function (img) {
           img.addEventListener('error', function () {
             var fallback = document.createElement('div');
             fallback.className = 'img-fallback';
 
+            var badge = document.createElement('span');
+            badge.className = 'icon-badge';
+            badge.setAttribute('aria-hidden', 'true');
+
             var icon = document.createElement('span');
-            icon.className = 'material-symbols-outlined icon-xl';
-            icon.setAttribute('aria-hidden', 'true');
+            icon.className = 'material-symbols-outlined icon-lg';
             icon.textContent = 'smartphone';
+            badge.appendChild(icon);
 
             var label = document.createElement('span');
             label.className = 'label-sm';
-            label.textContent = img.alt || 'FAZA Player Preview';
+            label.textContent = img.alt || 'Preview unavailable';
 
-            fallback.appendChild(icon);
+            fallback.appendChild(badge);
             fallback.appendChild(label);
             if (img.parentNode) img.parentNode.replaceChild(fallback, img);
           });
         });
 
-        // 7. Customer Testimonials Filter & Interactive Submission
+        // 7. Customer Testimonials, Search, & Empty-State Screens
         var REVIEWS_STORAGE_KEY = 'faza-player-custom-reviews';
         var TOPIC_LABELS = {
           playback: '4K Playback',
@@ -2961,11 +3140,17 @@
         var testimonialsGrid = document.getElementById('testimonials-grid');
         var summaryTextEl = document.getElementById('reviews-summary-text');
         var filterButtons = document.querySelectorAll('[data-review-filter]');
+        var searchInput = document.getElementById('review-search-input');
         var activeFilter = 'all';
+        var searchQuery = '';
         var customReviews = loadCustomReviews();
 
         function getAllReviews() {
-          return customReviews.concat(BASE_REVIEWS);
+          return customReviews
+            .map(function (r) {
+              return Object.assign({}, r, { isCustom: true });
+            })
+            .concat(BASE_REVIEWS);
         }
 
         function renderSummary(allReviews) {
@@ -2986,11 +3171,51 @@
           sep.textContent = '·';
 
           var countSpan = document.createElement('span');
-          countSpan.textContent = total + ' verified community reviews';
+          countSpan.textContent = total + ' community reviews';
 
           summaryTextEl.appendChild(scoreSpan);
           summaryTextEl.appendChild(sep);
           summaryTextEl.appendChild(countSpan);
+        }
+
+        function createEmptyState(options) {
+          var card = document.createElement('div');
+          card.className = 'empty-state-card';
+
+          var ill = document.createElement('div');
+          ill.className = 'empty-state-illustration';
+          ill.setAttribute('aria-hidden', 'true');
+
+          var icon = document.createElement('span');
+          icon.className = 'material-symbols-outlined icon-xl';
+          icon.textContent = options.icon;
+          ill.appendChild(icon);
+
+          var copy = document.createElement('div');
+          copy.className = 'empty-state-copy';
+
+          var title = document.createElement('h3');
+          title.className = 'title-lg';
+          title.textContent = options.title;
+
+          var desc = document.createElement('p');
+          desc.className = 'body-md';
+          desc.textContent = options.description;
+
+          copy.appendChild(title);
+          copy.appendChild(desc);
+
+          var cta = document.createElement('button');
+          cta.type = 'button';
+          cta.className = 'btn-secondary';
+          cta.style.padding = '10px 22px';
+          cta.textContent = options.ctaLabel;
+          cta.addEventListener('click', options.onAction);
+
+          card.appendChild(ill);
+          card.appendChild(copy);
+          card.appendChild(cta);
+          return card;
         }
 
         function renderTestimonials() {
@@ -2998,14 +3223,64 @@
           var allReviews = getAllReviews();
           renderSummary(allReviews);
 
-          var filtered =
-            activeFilter === 'all'
-              ? allReviews
-              : allReviews.filter(function (r) {
-                  return r.category === activeFilter;
-                });
+          var q = searchQuery.trim().toLowerCase();
+          var filtered = allReviews.filter(function (r) {
+            var matchesFilter =
+              activeFilter === 'all'
+                ? true
+                : activeFilter === 'mine'
+                ? Boolean(r.isCustom)
+                : r.category === activeFilter;
+
+            if (!matchesFilter) return false;
+            if (!q) return true;
+            return (
+              String(r.author || '').toLowerCase().indexOf(q) !== -1 ||
+              String(r.context || '').toLowerCase().indexOf(q) !== -1 ||
+              String(r.quote || '').toLowerCase().indexOf(q) !== -1
+            );
+          });
 
           testimonialsGrid.textContent = '';
+
+          if (filtered.length === 0) {
+            if (activeFilter === 'mine' && !q) {
+              testimonialsGrid.appendChild(
+                createEmptyState({
+                  icon: 'rate_review',
+                  title: 'You have not shared a review yet',
+                  description:
+                    'Your feedback helps other Android users discover FAZA Player. Share how it performs on your device.',
+                  ctaLabel: 'Write Your First Review',
+                  onAction: function () {
+                    setReviewFormOpen(true);
+                  },
+                })
+              );
+            } else {
+              testimonialsGrid.appendChild(
+                createEmptyState({
+                  icon: 'search_off',
+                  title: 'No matching reviews found',
+                  description:
+                    'Try clearing your search term or switching back to all community reviews.',
+                  ctaLabel: 'Reset Filters',
+                  onAction: function () {
+                    activeFilter = 'all';
+                    searchQuery = '';
+                    if (searchInput) searchInput.value = '';
+                    filterButtons.forEach(function (btn) {
+                      var isAll = btn.getAttribute('data-review-filter') === 'all';
+                      btn.classList.toggle('is-active', isAll);
+                      btn.setAttribute('aria-selected', String(isAll));
+                    });
+                    renderTestimonials();
+                  },
+                })
+              );
+            }
+            return;
+          }
 
           filtered.forEach(function (item) {
             var card = document.createElement('article');
@@ -3022,16 +3297,19 @@
             stars.setAttribute('aria-label', item.rating + ' out of 5 stars');
             for (var s = 1; s <= 5; s++) {
               var starIcon = document.createElement('span');
-              starIcon.className = 'material-symbols-outlined';
+              starIcon.className =
+                'material-symbols-outlined' + (s <= item.rating ? ' icon-filled' : '');
               starIcon.setAttribute('aria-hidden', 'true');
-              starIcon.textContent = s <= item.rating ? 'star' : 'star_border';
+              starIcon.textContent = 'star';
               stars.appendChild(starIcon);
             }
 
             var topic = document.createElement('span');
-            topic.className = 'testimonial-topic';
+            topic.className = 'testimonial-meta tabular-nums';
             topic.textContent =
-              (TOPIC_LABELS[item.category] || 'FAZA Player') + ' · ' + Number(item.rating).toFixed(1);
+              (TOPIC_LABELS[item.category] || 'FAZA Player') +
+              ' · ' +
+              Number(item.rating).toFixed(1);
 
             top.appendChild(stars);
             top.appendChild(topic);
@@ -3059,7 +3337,7 @@
             nameEl.textContent = item.author;
 
             var metaEl = document.createElement('span');
-            metaEl.className = 'author-meta';
+            metaEl.className = 'author-context';
             metaEl.textContent = item.context;
 
             info.appendChild(nameEl);
@@ -3085,6 +3363,13 @@
             renderTestimonials();
           });
         });
+
+        if (searchInput) {
+          searchInput.addEventListener('input', function () {
+            searchQuery = searchInput.value || '';
+            renderTestimonials();
+          });
+        }
 
         var toggleFormBtn = document.getElementById('toggle-review-form-btn');
         var closeFormBtn = document.getElementById('close-review-form-btn');
@@ -3163,7 +3448,7 @@
             customReviews.unshift(newReview);
             saveCustomReviews(customReviews);
 
-            if (activeFilter !== 'all' && activeFilter !== category) {
+            if (activeFilter !== 'all' && activeFilter !== 'mine' && activeFilter !== category) {
               activeFilter = 'all';
               filterButtons.forEach(function (btn) {
                 var isAll = btn.getAttribute('data-review-filter') === 'all';
