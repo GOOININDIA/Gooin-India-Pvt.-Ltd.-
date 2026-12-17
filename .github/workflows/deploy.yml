@@ -32,6 +32,14 @@ jobs:
           if [ -f Logo.png ]; then
             cp Logo.png _site/Logo.png
           fi
+          if [ -f Company.jpg ]; then
+            cp Company.jpg _site/Company.jpg
+          fi
+          for f in 0*_preview.jpg; do
+            if [ -f "$f" ]; then
+              cp "$f" "_site/$f"
+            fi
+          done
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
