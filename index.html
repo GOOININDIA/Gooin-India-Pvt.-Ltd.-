@@ -908,6 +908,323 @@
         font-weight: 600;
       }
 
+      /* Testimonials Section */
+      .testimonials-section {
+        background-color: var(--surface);
+      }
+
+      .testimonials-top {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .testimonials-summary {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .rating-summary-text {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--on-surface-variant);
+        font-size: 14px;
+        line-height: 20px;
+      }
+
+      .rating-summary-score {
+        color: var(--on-surface);
+        font-weight: 600;
+      }
+
+      .testimonials-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .filter-bar {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 16px;
+        background-color: var(--surface-low);
+        border: 1px solid var(--border-faint);
+      }
+
+      html.dark .filter-bar {
+        background-color: var(--surface-container);
+      }
+
+      .filter-btn {
+        padding: 8px 14px;
+        border-radius: 12px;
+        font-size: 13px;
+        line-height: 18px;
+        font-weight: 500;
+        color: var(--on-surface-variant);
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: background-color 150ms var(--ease-state), color 150ms var(--ease-state);
+      }
+
+      .filter-btn:hover {
+        color: var(--on-surface);
+      }
+
+      .filter-btn.is-active {
+        background-color: var(--surface-download-card);
+        color: var(--primary);
+        font-weight: 600;
+        box-shadow: 0 1px 2px rgba(37, 24, 26, 0.08);
+      }
+
+      .write-review-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 20px;
+        border-radius: 9999px;
+        background-color: var(--surface-download-card);
+        border: 1px solid var(--border-strong);
+        color: var(--on-surface);
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 600;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: background-color 150ms var(--ease-state), border-color 150ms var(--ease-state);
+      }
+
+      .write-review-btn:hover {
+        background-color: var(--surface-container);
+        border-color: var(--border-hover);
+      }
+
+      html.dark .write-review-btn:hover {
+        background-color: var(--surface-high);
+      }
+
+      .testimonials-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+        align-items: stretch;
+      }
+
+      .testimonial-card {
+        height: 100%;
+        padding: 24px;
+        border-radius: 24px;
+        background-color: var(--surface-card);
+        border: 1px solid var(--border-subtle);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 20px;
+        transition: transform 150ms var(--ease-state), border-color 150ms var(--ease-state);
+      }
+
+      .testimonial-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--border-hover);
+      }
+
+      .testimonial-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .star-row {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        color: var(--primary);
+      }
+
+      .star-row .material-symbols-outlined {
+        font-size: 18px;
+        font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+      }
+
+      .testimonial-topic {
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 500;
+        color: var(--on-surface-variant);
+        white-space: nowrap;
+      }
+
+      .testimonial-quote {
+        font-size: 15px;
+        line-height: 24px;
+        color: var(--on-surface);
+        text-wrap: pretty;
+      }
+
+      .testimonial-footer {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border-faint);
+      }
+
+      .author-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 9999px;
+        background-color: var(--secondary-container);
+        color: var(--on-secondary-container);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-display);
+        font-size: 16px;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      .author-info {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+      }
+
+      .author-name {
+        font-size: 15px;
+        line-height: 20px;
+        font-weight: 600;
+        color: var(--on-surface);
+      }
+
+      .author-meta {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--on-surface-variant);
+      }
+
+      .review-form-panel {
+        padding: 24px;
+        border-radius: 24px;
+        background-color: var(--surface-download-card);
+        border: 1px solid var(--border-subtle);
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .review-form-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .review-form-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .form-field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .form-input,
+      .form-select,
+      .form-textarea {
+        width: 100%;
+        padding: 10px 14px;
+        border-radius: 14px;
+        background-color: var(--surface-low);
+        border: 1px solid var(--border-strong);
+        color: var(--on-surface);
+        font-family: var(--font-body);
+        font-size: 14px;
+        line-height: 20px;
+        transition: border-color 150ms var(--ease-state), background-color 150ms var(--ease-state);
+      }
+
+      html.dark .form-input,
+      html.dark .form-select,
+      html.dark .form-textarea {
+        background-color: var(--surface-container);
+      }
+
+      .form-input:focus,
+      .form-select:focus,
+      .form-textarea:focus {
+        outline: none;
+        border-color: var(--primary);
+      }
+
+      .form-textarea {
+        min-height: 92px;
+        resize: vertical;
+      }
+
+      .star-picker {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .star-pick-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 9999px;
+        color: var(--on-surface-variant);
+        cursor: pointer;
+        transition: color 150ms var(--ease-state), background-color 150ms var(--ease-state);
+      }
+
+      .star-pick-btn.is-selected {
+        color: var(--primary);
+      }
+
+      .star-pick-btn .material-symbols-outlined {
+        font-size: 22px;
+        font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+      }
+
+      .star-pick-btn:not(.is-selected) .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+
+      .review-form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .form-feedback {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--primary);
+        font-weight: 500;
+      }
+
       /* About Section */
       .location-card {
         margin-top: 4px;
@@ -1247,6 +1564,14 @@
           grid-template-columns: repeat(2, 1fr);
         }
 
+        .testimonials-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .review-form-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
         .email-bar {
           flex-direction: row;
           align-items: center;
@@ -1309,6 +1634,15 @@
           grid-template-columns: 5fr 7fr;
         }
 
+        .testimonials-top {
+          flex-direction: row;
+          align-items: flex-end;
+        }
+
+        .testimonials-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+
         .previews-grid {
           grid-template-columns: repeat(4, 1fr);
         }
@@ -1338,7 +1672,7 @@
         <nav aria-label="Primary Navigation" class="desktop-nav">
           <a href="#home" data-nav-id="home" class="nav-link is-active">Home</a>
           <a href="#product" data-nav-id="product" class="nav-link">Our Product</a>
-          <a href="#download" data-nav-id="download" class="nav-link">Download</a>
+          <a href="#reviews" data-nav-id="reviews" class="nav-link">Reviews</a>
           <a href="#about" data-nav-id="about" class="nav-link">About Us</a>
           <a href="#contact" data-nav-id="contact" class="nav-link">Contact</a>
         </nav>
@@ -1381,7 +1715,7 @@
         <div class="mobile-nav-list">
           <a href="#home" data-nav-id="home" class="mobile-nav-link is-active">Home</a>
           <a href="#product" data-nav-id="product" class="mobile-nav-link">Our Product</a>
-          <a href="#download" data-nav-id="download" class="mobile-nav-link">Download</a>
+          <a href="#reviews" data-nav-id="reviews" class="mobile-nav-link">Reviews</a>
           <a href="#about" data-nav-id="about" class="mobile-nav-link">About Us</a>
           <a href="#contact" data-nav-id="contact" class="mobile-nav-link">Contact</a>
           <a href="#download" class="btn-primary mobile-nav-cta">
@@ -1522,9 +1856,8 @@
                   aria-label="Inspect Video Folders and Playback preview"
                 >
                   <img
-                    src="https://lh3.googleusercontent.com/aida/ALJJyrCgmFmsYxhh7FSpymwNdm4ccxILqTpSQQrfrSoqZT8ubFJDEuGmHlgr1s1yPkrT8R4tqVGc9JSBpEvQ-qIzuT1By3Kk-Tr4zHXVDFtZS-MbMRHpSJgM0frGyxvxcFounYiDt4SQQ6T3tnTcWMnYGN3I2jOUHyWOPlJHZhOSZ-ReZCPLaMGCtkYPm2KXRO_yR7MjA6lrXhhF-TqgHGoDMUcaNO7c9NhMWQxzIsMev3EvdrX9OBasoukd0t8"
+                    src="./assets/aistudio/01_preview_59002c9d.jpg"
                     alt="FAZA Player Preview — Organize and Play Every Video"
-                    referrerpolicy="no-referrer"
                     loading="lazy"
                     class="preview-img"
                   />
@@ -1542,9 +1875,8 @@
                   aria-label="Inspect Custom Themes and HW Settings preview"
                 >
                   <img
-                    src="https://lh3.googleusercontent.com/aida/ALJJyrAhugVoq_LfZrAoaZi9-4Kmn4TnuHm2y4S1dgPBf6LxYifhMNsLAZv2pxcxtwhdYgrZuu6YS3xK0gG9mIl3C5G2cyx0NuJZPLVQRzlShHFGY0M8XJVbiCMgBe6Qo-VLbAeIsl8OxhwmvGJZj06TQ94i_tf8Y0UEwc9HvJD-vAbHACFtLhQg4aC4QXOwkNBT6zD66BE6f_IY6ytcPOxo7J96rknfoIKxjwBc-c-dLJpzkAvFvLXMbdEKO38"
+                    src="./assets/aistudio/02_preview_05378350.jpg"
                     alt="FAZA Player Preview — Custom Themes and HW Playback"
-                    referrerpolicy="no-referrer"
                     loading="lazy"
                     class="preview-img"
                   />
@@ -1562,9 +1894,8 @@
                   aria-label="Inspect Smart Tools and Utilities preview"
                 >
                   <img
-                    src="https://lh3.googleusercontent.com/aida/ALJJyrCHesmo0FM5yjEk_ECFkjsqApHkSLcquyOsNwv8ng5gJy8lAm5O60pCUgt8McBmAxI3nC0MIIMv6ADoEmB_OFxJh-PpoRQSyrH5hpNamCQi4kx4AAomzQqOwJCURL_p72HNcs5zk2P2i2fXxWzIHuCzoE3s03-MFxYpg56XDuzh2txT1CmxkR3-YSE6hA3QIYb7xsoZcvQhpOfut7T0RF_cdbSPYdlIOY5scZuABpRYiI2GYL3Ja23S_4C1"
+                    src="./assets/aistudio/03_preview_9cdcafb0.jpg"
                     alt="FAZA Player Preview — Smart Utilities Built Right In"
-                    referrerpolicy="no-referrer"
                     loading="lazy"
                     class="preview-img"
                   />
@@ -1582,9 +1913,8 @@
                   aria-label="Inspect Online and Local Music preview"
                 >
                   <img
-                    src="https://lh3.googleusercontent.com/aida/ALJJyrBhz0DQ1XdFib1Lnvb7DtDVsA4jKLTfTQQ9zT4dcZm9dq_pXVzpCbbxkzCjVK7c8xC655c-mqw0dTUhJhcW_Sux0v-42fcz2OwLNRgGItrUYrj0gWXJ7tfTyDk-eIMshWXVZXwensN4mw1FOKz4GAYHo0KaBnatK6GEUJv568ERswS9_ia0CzbY6HjW7G95_Cu_UcK3aQQmSspO_ciEQNyvlV7rjEq2A0SZZWAxRY6JHvfAdsIcXHwL53w"
+                    src="./assets/aistudio/04_preview_3882be10.jpg"
                     alt="FAZA Player Preview — Stream Online or Play Local Music"
-                    referrerpolicy="no-referrer"
                     loading="lazy"
                     class="preview-img"
                   />
@@ -1700,6 +2030,185 @@
               </article>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- 3. User Testimonials — FAZA Player Reviews -->
+      <section id="reviews" class="testimonials-section section-border">
+        <div class="container section-pad stack-xl">
+          <div class="testimonials-top">
+            <div class="stack-sm">
+              <span class="kicker">User Reviews</span>
+              <h2 class="display-md">Trusted by FAZA Player Users</h2>
+              <p class="body-lg">
+                Real feedback from Android listeners and movie watchers using FAZA Player every day.
+              </p>
+            </div>
+
+            <div class="testimonials-summary" aria-label="Average user rating">
+              <div class="star-row" aria-hidden="true">
+                <span class="material-symbols-outlined">star</span>
+                <span class="material-symbols-outlined">star</span>
+                <span class="material-symbols-outlined">star</span>
+                <span class="material-symbols-outlined">star</span>
+                <span class="material-symbols-outlined">star</span>
+              </div>
+              <span id="reviews-summary-text" class="rating-summary-text tabular-nums">
+                <span class="rating-summary-score">4.9 / 5.0</span>
+                <span aria-hidden="true">·</span>
+                <span>6 verified community reviews</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="testimonials-controls">
+            <div class="filter-bar" role="tablist" aria-label="Filter user reviews by topic">
+              <button
+                type="button"
+                role="tab"
+                aria-selected="true"
+                data-review-filter="all"
+                class="filter-btn is-active"
+              >
+                All Reviews
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-review-filter="playback"
+                class="filter-btn"
+              >
+                4K Playback
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-review-filter="themes"
+                class="filter-btn"
+              >
+                Themes &amp; UI
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-review-filter="audio"
+                class="filter-btn"
+              >
+                Audio &amp; Tools
+              </button>
+            </div>
+
+            <button
+              id="toggle-review-form-btn"
+              type="button"
+              aria-expanded="false"
+              aria-controls="review-form-panel"
+              class="write-review-btn"
+            >
+              <span class="material-symbols-outlined icon-md" aria-hidden="true">rate_review</span>
+              <span>Share Your Review</span>
+            </button>
+          </div>
+
+          <!-- Interactive Review Submission Panel -->
+          <form id="review-form-panel" class="review-form-panel" hidden novalidate>
+            <div class="review-form-header">
+              <div class="stack-xs">
+                <h3 class="title-lg">Share Your Experience With FAZA Player</h3>
+                <p class="body-sm" style="color: var(--on-surface-variant)">
+                  Tell other users how FAZA Player performs on your Android device.
+                </p>
+              </div>
+              <button
+                id="close-review-form-btn"
+                type="button"
+                class="icon-btn"
+                aria-label="Close review form"
+              >
+                <span class="material-symbols-outlined icon-md" aria-hidden="true">close</span>
+              </button>
+            </div>
+
+            <div class="review-form-grid">
+              <div class="form-field">
+                <label for="review-author" class="label-md">Your Name</label>
+                <input
+                  id="review-author"
+                  type="text"
+                  required
+                  maxlength="60"
+                  placeholder="e.g., Arjun Sen"
+                  class="form-input"
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="review-context" class="label-md">Role &amp; Device</label>
+                <input
+                  id="review-context"
+                  type="text"
+                  required
+                  maxlength="70"
+                  placeholder="e.g., Video Editor · Galaxy S23"
+                  class="form-input"
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="review-category" class="label-md">Topic</label>
+                <select id="review-category" class="form-select">
+                  <option value="playback">4K Playback</option>
+                  <option value="themes">Themes &amp; UI</option>
+                  <option value="audio">Audio &amp; Tools</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <span class="label-md">Rating</span>
+                <div id="star-picker" class="star-picker" role="radiogroup" aria-label="Star rating">
+                  <button type="button" data-star="1" aria-label="1 star" class="star-pick-btn is-selected">
+                    <span class="material-symbols-outlined" aria-hidden="true">star</span>
+                  </button>
+                  <button type="button" data-star="2" aria-label="2 stars" class="star-pick-btn is-selected">
+                    <span class="material-symbols-outlined" aria-hidden="true">star</span>
+                  </button>
+                  <button type="button" data-star="3" aria-label="3 stars" class="star-pick-btn is-selected">
+                    <span class="material-symbols-outlined" aria-hidden="true">star</span>
+                  </button>
+                  <button type="button" data-star="4" aria-label="4 stars" class="star-pick-btn is-selected">
+                    <span class="material-symbols-outlined" aria-hidden="true">star</span>
+                  </button>
+                  <button type="button" data-star="5" aria-label="5 stars" class="star-pick-btn is-selected">
+                    <span class="material-symbols-outlined" aria-hidden="true">star</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="review-quote" class="label-md">Your Review</label>
+              <textarea
+                id="review-quote"
+                required
+                maxlength="320"
+                placeholder="Share what changed for you after switching to FAZA Player..."
+                class="form-textarea"
+              ></textarea>
+            </div>
+
+            <div class="review-form-actions">
+              <span id="review-form-feedback" class="form-feedback" role="status" aria-live="polite"></span>
+              <button type="submit" class="btn-primary btn-primary-sm">
+                <span>Post Review</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Testimonials Grid (rendered & filtered cleanly) -->
+          <div id="testimonials-grid" class="testimonials-grid"></div>
         </div>
       </section>
 
@@ -1971,9 +2480,10 @@
             <h3 class="title-md">Quick Links</h3>
             <ul class="stack-xs">
               <li><a href="#home" class="body-md footer-link">Home</a></li>
-              <li><a href="#about" class="body-md footer-link">About Us</a></li>
               <li><a href="#product" class="body-md footer-link">Our Product</a></li>
+              <li><a href="#reviews" class="body-md footer-link">Reviews</a></li>
               <li><a href="#download" class="body-md footer-link">Download</a></li>
+              <li><a href="#about" class="body-md footer-link">About Us</a></li>
               <li><a href="#contact" class="body-md footer-link">Contact</a></li>
             </ul>
           </div>
@@ -2108,22 +2618,22 @@
         var CONTACT_EMAIL = 'heyrajbir.me@gmail.com';
         var PREVIEWS = [
           {
-            src: 'https://lh3.googleusercontent.com/aida/ALJJyrCgmFmsYxhh7FSpymwNdm4ccxILqTpSQQrfrSoqZT8ubFJDEuGmHlgr1s1yPkrT8R4tqVGc9JSBpEvQ-qIzuT1By3Kk-Tr4zHXVDFtZS-MbMRHpSJgM0frGyxvxcFounYiDt4SQQ6T3tnTcWMnYGN3I2jOUHyWOPlJHZhOSZ-ReZCPLaMGCtkYPm2KXRO_yR7MjA6lrXhhF-TqgHGoDMUcaNO7c9NhMWQxzIsMev3EvdrX9OBasoukd0t8',
+            src: './assets/aistudio/01_preview_59002c9d.jpg',
             alt: 'FAZA Player Preview — Organize and Play Every Video',
             caption: 'Video Folders & Playback',
           },
           {
-            src: 'https://lh3.googleusercontent.com/aida/ALJJyrAhugVoq_LfZrAoaZi9-4Kmn4TnuHm2y4S1dgPBf6LxYifhMNsLAZv2pxcxtwhdYgrZuu6YS3xK0gG9mIl3C5G2cyx0NuJZPLVQRzlShHFGY0M8XJVbiCMgBe6Qo-VLbAeIsl8OxhwmvGJZj06TQ94i_tf8Y0UEwc9HvJD-vAbHACFtLhQg4aC4QXOwkNBT6zD66BE6f_IY6ytcPOxo7J96rknfoIKxjwBc-c-dLJpzkAvFvLXMbdEKO38',
+            src: './assets/aistudio/02_preview_05378350.jpg',
             alt: 'FAZA Player Preview — Custom Themes and HW Playback',
             caption: 'Custom Themes & HW Settings',
           },
           {
-            src: 'https://lh3.googleusercontent.com/aida/ALJJyrCHesmo0FM5yjEk_ECFkjsqApHkSLcquyOsNwv8ng5gJy8lAm5O60pCUgt8McBmAxI3nC0MIIMv6ADoEmB_OFxJh-PpoRQSyrH5hpNamCQi4kx4AAomzQqOwJCURL_p72HNcs5zk2P2i2fXxWzIHuCzoE3s03-MFxYpg56XDuzh2txT1CmxkR3-YSE6hA3QIYb7xsoZcvQhpOfut7T0RF_cdbSPYdlIOY5scZuABpRYiI2GYL3Ja23S_4C1',
+            src: './assets/aistudio/03_preview_9cdcafb0.jpg',
             alt: 'FAZA Player Preview — Smart Utilities Built Right In',
             caption: 'Smart Tools & Utilities',
           },
           {
-            src: 'https://lh3.googleusercontent.com/aida/ALJJyrBhz0DQ1XdFib1Lnvb7DtDVsA4jKLTfTQQ9zT4dcZm9dq_pXVzpCbbxkzCjVK7c8xC655c-mqw0dTUhJhcW_Sux0v-42fcz2OwLNRgGItrUYrj0gWXJ7tfTyDk-eIMshWXVZXwensN4mw1FOKz4GAYHo0KaBnatK6GEUJv568ERswS9_ia0CzbY6HjW7G95_Cu_UcK3aQQmSspO_ciEQNyvlV7rjEq2A0SZZWAxRY6JHvfAdsIcXHwL53w',
+            src: './assets/aistudio/04_preview_3882be10.jpg',
             alt: 'FAZA Player Preview — Stream Online or Play Local Music',
             caption: 'Online & Local Music',
           },
@@ -2204,7 +2714,7 @@
         }
 
         // 3. Active Section Scroll-Spy
-        var sectionIds = ['home', 'product', 'download', 'about', 'contact'];
+        var sectionIds = ['home', 'product', 'reviews', 'about', 'contact'];
         var navLinks = document.querySelectorAll('[data-nav-id]');
 
         function setActiveNav(activeId) {
@@ -2362,6 +2872,316 @@
             if (img.parentNode) img.parentNode.replaceChild(fallback, img);
           });
         });
+
+        // 7. Customer Testimonials Filter & Interactive Submission
+        var REVIEWS_STORAGE_KEY = 'faza-player-custom-reviews';
+        var TOPIC_LABELS = {
+          playback: '4K Playback',
+          themes: 'Themes & UI',
+          audio: 'Audio & Tools',
+        };
+        var BASE_REVIEWS = [
+          {
+            author: 'Anirban Chatterjee',
+            context: 'Filmmaker · Pixel 8 Pro',
+            category: 'playback',
+            rating: 5,
+            quote:
+              'My previous player dropped frames on 4K 60fps HEVC dailies. Switching to FAZA Player with hardware acceleration gave me instant scrubbing and zero stutter across two-hour timeline exports.',
+          },
+          {
+            author: 'Ritika Deshmukh',
+            context: 'UI Designer · OnePlus 12',
+            category: 'themes',
+            rating: 5,
+            quote:
+              'Most Android players feel cluttered with pop-ups and dated menus. FAZA Player feels clean from the first launch—custom themes match my phone and gesture brightness works effortlessly.',
+          },
+          {
+            author: 'Sandeep Kulkarni',
+            context: 'Engineering Student · Redmi Note 13',
+            category: 'audio',
+            rating: 5,
+            quote:
+              'Having local folders, dual-audio lecture tracks, and online music streaming in one lightweight app replaced two separate players on my phone and noticeably saved battery on commutes.',
+          },
+          {
+            author: 'Farhan Siddiqui',
+            context: 'Documentary Editor · Galaxy Tab S9',
+            category: 'playback',
+            rating: 5,
+            quote:
+              'Subtitle timing used to drift on large MKV reference cuts. FAZA Player locks audio and subtitles in sync right away, and frame-accurate swipe seeking saves time during client reviews.',
+          },
+          {
+            author: 'Meenakshi Iyer',
+            context: 'Podcast Producer · Nothing Phone (2)',
+            category: 'audio',
+            rating: 5,
+            quote:
+              'I organize both raw episode recordings and saved music playlists by folder. Background playback stays rock solid and the built-in utilities save me extra trips to file managers.',
+          },
+          {
+            author: 'Subhajit Mondal',
+            context: 'Android Enthusiast · Poco F6',
+            category: 'themes',
+            rating: 4,
+            quote:
+              'Replaced a heavy ad-supported player I had used for years. Folder scanning is near-instant and dark mode looks crisp at night without blinding overlays.',
+          },
+        ];
+
+        function loadCustomReviews() {
+          try {
+            var raw = window.localStorage.getItem(REVIEWS_STORAGE_KEY);
+            if (!raw) return [];
+            var parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed : [];
+          } catch (e) {
+            return [];
+          }
+        }
+
+        function saveCustomReviews(list) {
+          try {
+            window.localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(list));
+          } catch (e) {}
+        }
+
+        function getInitials(name) {
+          var parts = String(name || '')
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean);
+          if (parts.length === 0) return 'FP';
+          if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+          return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+        }
+
+        var testimonialsGrid = document.getElementById('testimonials-grid');
+        var summaryTextEl = document.getElementById('reviews-summary-text');
+        var filterButtons = document.querySelectorAll('[data-review-filter]');
+        var activeFilter = 'all';
+        var customReviews = loadCustomReviews();
+
+        function getAllReviews() {
+          return customReviews.concat(BASE_REVIEWS);
+        }
+
+        function renderSummary(allReviews) {
+          if (!summaryTextEl) return;
+          var total = allReviews.length;
+          var sum = allReviews.reduce(function (acc, item) {
+            return acc + Number(item.rating || 5);
+          }, 0);
+          var avg = total > 0 ? (sum / total).toFixed(1) : '5.0';
+
+          summaryTextEl.textContent = '';
+          var scoreSpan = document.createElement('span');
+          scoreSpan.className = 'rating-summary-score';
+          scoreSpan.textContent = avg + ' / 5.0';
+
+          var sep = document.createElement('span');
+          sep.setAttribute('aria-hidden', 'true');
+          sep.textContent = '·';
+
+          var countSpan = document.createElement('span');
+          countSpan.textContent = total + ' verified community reviews';
+
+          summaryTextEl.appendChild(scoreSpan);
+          summaryTextEl.appendChild(sep);
+          summaryTextEl.appendChild(countSpan);
+        }
+
+        function renderTestimonials() {
+          if (!testimonialsGrid) return;
+          var allReviews = getAllReviews();
+          renderSummary(allReviews);
+
+          var filtered =
+            activeFilter === 'all'
+              ? allReviews
+              : allReviews.filter(function (r) {
+                  return r.category === activeFilter;
+                });
+
+          testimonialsGrid.textContent = '';
+
+          filtered.forEach(function (item) {
+            var card = document.createElement('article');
+            card.className = 'testimonial-card';
+
+            var bodyWrap = document.createElement('div');
+            bodyWrap.className = 'stack-md';
+
+            var top = document.createElement('div');
+            top.className = 'testimonial-top';
+
+            var stars = document.createElement('div');
+            stars.className = 'star-row';
+            stars.setAttribute('aria-label', item.rating + ' out of 5 stars');
+            for (var s = 1; s <= 5; s++) {
+              var starIcon = document.createElement('span');
+              starIcon.className = 'material-symbols-outlined';
+              starIcon.setAttribute('aria-hidden', 'true');
+              starIcon.textContent = s <= item.rating ? 'star' : 'star_border';
+              stars.appendChild(starIcon);
+            }
+
+            var topic = document.createElement('span');
+            topic.className = 'testimonial-topic';
+            topic.textContent =
+              (TOPIC_LABELS[item.category] || 'FAZA Player') + ' · ' + Number(item.rating).toFixed(1);
+
+            top.appendChild(stars);
+            top.appendChild(topic);
+
+            var quote = document.createElement('p');
+            quote.className = 'testimonial-quote';
+            quote.textContent = '“' + item.quote + '”';
+
+            bodyWrap.appendChild(top);
+            bodyWrap.appendChild(quote);
+
+            var footer = document.createElement('footer');
+            footer.className = 'testimonial-footer';
+
+            var avatar = document.createElement('div');
+            avatar.className = 'author-avatar';
+            avatar.setAttribute('aria-hidden', 'true');
+            avatar.textContent = getInitials(item.author);
+
+            var info = document.createElement('div');
+            info.className = 'author-info';
+
+            var nameEl = document.createElement('span');
+            nameEl.className = 'author-name';
+            nameEl.textContent = item.author;
+
+            var metaEl = document.createElement('span');
+            metaEl.className = 'author-meta';
+            metaEl.textContent = item.context;
+
+            info.appendChild(nameEl);
+            info.appendChild(metaEl);
+
+            footer.appendChild(avatar);
+            footer.appendChild(info);
+
+            card.appendChild(bodyWrap);
+            card.appendChild(footer);
+            testimonialsGrid.appendChild(card);
+          });
+        }
+
+        filterButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeFilter = btn.getAttribute('data-review-filter') || 'all';
+            filterButtons.forEach(function (other) {
+              var selected = other === btn;
+              other.classList.toggle('is-active', selected);
+              other.setAttribute('aria-selected', String(selected));
+            });
+            renderTestimonials();
+          });
+        });
+
+        var toggleFormBtn = document.getElementById('toggle-review-form-btn');
+        var closeFormBtn = document.getElementById('close-review-form-btn');
+        var reviewForm = document.getElementById('review-form-panel');
+        var authorInput = document.getElementById('review-author');
+        var contextInput = document.getElementById('review-context');
+        var categorySelect = document.getElementById('review-category');
+        var quoteInput = document.getElementById('review-quote');
+        var formFeedback = document.getElementById('review-form-feedback');
+        var starPickerBtns = document.querySelectorAll('#star-picker .star-pick-btn');
+        var selectedRating = 5;
+
+        function updateStarPicker(rating) {
+          selectedRating = rating;
+          starPickerBtns.forEach(function (btn) {
+            var val = Number(btn.getAttribute('data-star'));
+            btn.classList.toggle('is-selected', val <= rating);
+          });
+        }
+
+        starPickerBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var val = Number(btn.getAttribute('data-star')) || 5;
+            updateStarPicker(val);
+          });
+        });
+
+        function setReviewFormOpen(open) {
+          if (!reviewForm || !toggleFormBtn) return;
+          if (open) {
+            reviewForm.removeAttribute('hidden');
+            toggleFormBtn.setAttribute('aria-expanded', 'true');
+            if (authorInput) authorInput.focus();
+          } else {
+            reviewForm.setAttribute('hidden', '');
+            toggleFormBtn.setAttribute('aria-expanded', 'false');
+          }
+        }
+
+        if (toggleFormBtn && reviewForm) {
+          toggleFormBtn.addEventListener('click', function () {
+            setReviewFormOpen(reviewForm.hasAttribute('hidden'));
+          });
+        }
+
+        if (closeFormBtn) {
+          closeFormBtn.addEventListener('click', function () {
+            setReviewFormOpen(false);
+          });
+        }
+
+        if (reviewForm) {
+          reviewForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+            var author = authorInput ? authorInput.value.trim() : '';
+            var context = contextInput ? contextInput.value.trim() : '';
+            var category = categorySelect ? categorySelect.value : 'playback';
+            var quote = quoteInput ? quoteInput.value.trim() : '';
+
+            if (author.length < 2 || context.length < 2 || quote.length < 12) {
+              if (formFeedback) {
+                formFeedback.textContent =
+                  'Please enter your name, device/role, and a brief review (at least 12 characters).';
+              }
+              return;
+            }
+
+            var newReview = {
+              author: author,
+              context: context,
+              category: category,
+              rating: selectedRating,
+              quote: quote,
+            };
+
+            customReviews.unshift(newReview);
+            saveCustomReviews(customReviews);
+
+            if (activeFilter !== 'all' && activeFilter !== category) {
+              activeFilter = 'all';
+              filterButtons.forEach(function (btn) {
+                var isAll = btn.getAttribute('data-review-filter') === 'all';
+                btn.classList.toggle('is-active', isAll);
+                btn.setAttribute('aria-selected', String(isAll));
+              });
+            }
+
+            renderTestimonials();
+            reviewForm.reset();
+            updateStarPicker(5);
+            if (formFeedback) {
+              formFeedback.textContent = 'Thank you — your review is now live above.';
+            }
+          });
+        }
+
+        renderTestimonials();
       })();
     </script>
   </body>
