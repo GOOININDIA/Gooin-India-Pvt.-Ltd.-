@@ -29,6 +29,9 @@ jobs:
           if [ -d public ]; then
             cp -r public/. _site/
           fi
+          if [ -f Logo.png ]; then
+            cp Logo.png _site/Logo.png
+          fi
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
