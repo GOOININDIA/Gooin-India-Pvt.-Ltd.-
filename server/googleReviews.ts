@@ -54,10 +54,23 @@ interface PersistedGbpState {
   syncError: string | null;
 }
 
+interface PlacesFallbackCache {
+  placeId: string | null;
+  businessTitle: string | null;
+  averageRating: number | null;
+  totalReviewCount: number;
+  mapsUri: string | null;
+  reviews: NormalizedGoogleReview[];
+  lastSyncedAt: number | null;
+  syncError: string | null;
+}
+
 const globalSyncStore = globalThis as typeof globalThis & {
   __gbpState?: PersistedGbpState;
   __gbpInFlightSync?: Promise<void> | null;
   __gbpSyncIntervalStarted?: boolean;
+  __placesFallbackCache?: PlacesFallbackCache;
+  __placesInFlightSync?: Promise<void> | null;
 };
 
 function createEmptyState(): PersistedGbpState {
@@ -677,22 +690,160 @@ export function getAuthStatusPayload(isOwner: boolean) {
   };
 }
 
+export function isPlacesFallbackConfigured(): boolean {
+  return Boolean(
+    process.env['GOOGLE_PLACES_API_KEY']?.trim() &&
+      process.env['GOOGLE_PLACE_ID']?.trim(),
+  );
+}
+
+function getPlacesFallbackCache(): PlacesFallbackCache {
+  if (!globalSyncStore.__placesFallbackCache) {
+    globalSyncStore.__placesFallbackCache = {
+      placeId: null,
+      businessTitle: null,
+      averageRating: null,
+      totalReviewCount: 0,
+      mapsUri: null,
+      reviews: [],
+      lastSyncedAt: null,
+      syncError: null,
+    };
+  }
+  return globalSyncStore.__placesFallbackCache;
+}
+
+async function syncPlacesFallbackReviews(force = false): Promise<void> {
+  const apiKey = process.env['GOOGLE_PLACES_API_KEY']?.trim();
+  const placeId = process.env['GOOGLE_PLACE_ID']?.trim();
+  if (!apiKey || !placeId) return;
+
+  const cache = getPlacesFallbackCache();
+  if (
+    !force &&
+    cache.placeId === placeId &&
+    cache.lastSyncedAt &&
+    Date.now() - cache.lastSyncedAt < SYNC_INTERVAL_MS
+  ) {
+    return;
+  }
+
+  if (globalSyncStore.__placesInFlightSync) {
+    return globalSyncStore.__placesInFlightSync;
+  }
+
+  const task = (async () => {
+    try {
+      const resp = await fetch(
+        `https://places.googleapis.com/v1/places/${encodeURIComponent(placeId)}`,
+        {
+          headers: {
+            'X-Goog-Api-Key': apiKey,
+            'X-Goog-FieldMask':
+              'displayName,rating,userRatingCount,googleMapsUri,reviews',
+            Accept: 'application/json',
+          },
+        },
+      );
+
+      if (!resp.ok) {
+        cache.placeId = placeId;
+        cache.syncError =
+          resp.status === 429
+            ? 'Google Places rate limit reached. Showing cached reviews.'
+            : `Google Places API returned status ${resp.status}.`;
+        return;
+      }
+
+      const data = (await resp.json()) as {
+        displayName?: { text?: string };
+        rating?: number;
+        userRatingCount?: number;
+        googleMapsUri?: string;
+        reviews?: Array<{
+          name?: string;
+          rating?: number;
+          text?: { text?: string };
+          originalText?: { text?: string };
+          publishTime?: string;
+          authorAttribution?: {
+            displayName?: string;
+            photoUri?: string;
+          };
+        }>;
+      };
+
+      const normalized: NormalizedGoogleReview[] = (data.reviews ?? [])
+        .map((item, idx): NormalizedGoogleReview | null => {
+          const stars = parseStarRating(item.rating);
+          if (stars < 1) return null;
+          const commentText =
+            item.text?.text?.trim() || item.originalText?.text?.trim() || '';
+          return {
+            reviewId: item.name || `places-${idx}`,
+            reviewerName:
+              item.authorAttribution?.displayName?.trim() || 'Google User',
+            reviewerPhotoUrl: sanitizeHttpUrl(item.authorAttribution?.photoUri),
+            isAnonymous: !item.authorAttribution?.displayName,
+            starRating: stars,
+            comment: commentText,
+            createTime: item.publishTime ?? null,
+            updateTime: item.publishTime ?? null,
+            reviewReply: null,
+          };
+        })
+        .filter((item): item is NormalizedGoogleReview => item !== null);
+
+      cache.placeId = placeId;
+      cache.businessTitle =
+        data.displayName?.text?.trim() || 'GOOIN INDIA PVT. LTD. · FAZA Player';
+      cache.averageRating =
+        typeof data.rating === 'number' ? data.rating : null;
+      cache.totalReviewCount =
+        typeof data.userRatingCount === 'number'
+          ? data.userRatingCount
+          : normalized.length;
+      cache.mapsUri = sanitizeHttpUrl(data.googleMapsUri);
+      cache.reviews = normalized;
+      cache.lastSyncedAt = Date.now();
+      cache.syncError = null;
+    } catch {
+      cache.placeId = placeId;
+      cache.syncError = 'Unable to reach Google Places API right now.';
+    } finally {
+      globalSyncStore.__placesInFlightSync = null;
+    }
+  })();
+
+  globalSyncStore.__placesInFlightSync = task;
+  return task;
+}
+
+export async function syncAllReviewSources(force = false): Promise<void> {
+  if (isConnected()) {
+    await syncGoogleReviews({ force });
+    return;
+  }
+  if (isPlacesFallbackConfigured()) {
+    await syncPlacesFallbackReviews(force);
+  }
+}
+
 export async function getPublicReviewsPayload(autoRefreshIfStale = true) {
   const state = getState();
   const connected = isConnected();
 
-  if (
-    autoRefreshIfStale &&
-    connected &&
-    (!state.lastSyncedAt || Date.now() - state.lastSyncedAt >= SYNC_INTERVAL_MS)
-  ) {
-    await syncGoogleReviews({ force: false });
-  }
-
-  const location = getSelectedLocation();
-  const now = Date.now();
-  let syncStatus: SyncStatus = 'disconnected';
   if (connected) {
+    if (
+      autoRefreshIfStale &&
+      (!state.lastSyncedAt || Date.now() - state.lastSyncedAt >= SYNC_INTERVAL_MS)
+    ) {
+      await syncGoogleReviews({ force: false });
+    }
+
+    const location = getSelectedLocation();
+    const now = Date.now();
+    let syncStatus: SyncStatus = 'idle';
     if (globalSyncStore.__gbpInFlightSync) {
       syncStatus = 'syncing';
     } else if (state.rateLimitedUntil > now) {
@@ -701,26 +852,73 @@ export async function getPublicReviewsPayload(autoRefreshIfStale = true) {
       syncStatus = 'error';
     } else if (state.lastSyncedAt) {
       syncStatus = 'synced';
-    } else {
-      syncStatus = 'idle';
     }
+
+    return {
+      configured: isOAuthConfigured(),
+      placesFallbackConfigured: isPlacesFallbackConfigured(),
+      reviewSource: 'gbp' as const,
+      connected: true,
+      businessTitle: location?.title ?? 'GOOIN INDIA PVT. LTD. · FAZA Player',
+      averageRating: state.averageRating,
+      totalReviewCount: state.totalReviewCount,
+      reviews: state.reviews,
+      lastSyncedAt: state.lastSyncedAt
+        ? new Date(state.lastSyncedAt).toISOString()
+        : null,
+      syncIntervalSeconds: SYNC_INTERVAL_MS / 1000,
+      syncStatus,
+      syncError: state.syncError,
+      writeReviewUrl: DEFAULT_GOOGLE_REVIEW_URL,
+      readAllReviewsUrl:
+        location?.mapsUri || location?.newReviewUri || DEFAULT_GOOGLE_REVIEW_URL,
+    };
+  }
+
+  if (isPlacesFallbackConfigured()) {
+    if (autoRefreshIfStale) {
+      await syncPlacesFallbackReviews(false);
+    }
+    const cache = getPlacesFallbackCache();
+    const hasPlacesReviews = cache.reviews.length > 0 || cache.totalReviewCount > 0;
+    return {
+      configured: isOAuthConfigured(),
+      placesFallbackConfigured: true,
+      reviewSource: 'places' as const,
+      connected: hasPlacesReviews || Boolean(cache.lastSyncedAt),
+      businessTitle: cache.businessTitle ?? 'GOOIN INDIA PVT. LTD. · FAZA Player',
+      averageRating: cache.averageRating,
+      totalReviewCount: cache.totalReviewCount,
+      reviews: cache.reviews,
+      lastSyncedAt: cache.lastSyncedAt
+        ? new Date(cache.lastSyncedAt).toISOString()
+        : null,
+      syncIntervalSeconds: SYNC_INTERVAL_MS / 1000,
+      syncStatus: cache.syncError
+        ? ('error' as const)
+        : cache.lastSyncedAt
+        ? ('synced' as const)
+        : ('idle' as const),
+      syncError: cache.syncError,
+      writeReviewUrl: DEFAULT_GOOGLE_REVIEW_URL,
+      readAllReviewsUrl: cache.mapsUri || DEFAULT_GOOGLE_REVIEW_URL,
+    };
   }
 
   return {
     configured: isOAuthConfigured(),
-    connected,
-    businessTitle: location?.title ?? 'GOOIN INDIA PVT. LTD. · FAZA Player',
-    averageRating: state.averageRating,
-    totalReviewCount: state.totalReviewCount,
-    reviews: state.reviews,
-    lastSyncedAt: state.lastSyncedAt
-      ? new Date(state.lastSyncedAt).toISOString()
-      : null,
+    placesFallbackConfigured: false,
+    reviewSource: 'none' as const,
+    connected: false,
+    businessTitle: 'GOOIN INDIA PVT. LTD. · FAZA Player',
+    averageRating: null,
+    totalReviewCount: 0,
+    reviews: [] as NormalizedGoogleReview[],
+    lastSyncedAt: null,
     syncIntervalSeconds: SYNC_INTERVAL_MS / 1000,
-    syncStatus,
-    syncError: state.syncError,
+    syncStatus: 'disconnected' as const,
+    syncError: null,
     writeReviewUrl: DEFAULT_GOOGLE_REVIEW_URL,
-    readAllReviewsUrl:
-      location?.mapsUri || location?.newReviewUri || DEFAULT_GOOGLE_REVIEW_URL,
+    readAllReviewsUrl: DEFAULT_GOOGLE_REVIEW_URL,
   };
 }

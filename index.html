@@ -3,26 +3,140 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GOOIN INDIA PVT. LTD. — Building Technology. Creating Possibilities.</title>
+    <title>GOOIN INDIA PVT. LTD. — Official Home of FAZA Player</title>
     <meta
       name="description"
-      content="GOOIN INDIA PVT. LTD. is an innovative technology company and the official developer of FAZA Player — a modern, powerful, and user-friendly media player application."
+      content="Official website of GOOIN INDIA PVT. LTD., creator of FAZA Player for Android. Enjoy 4K hardware-accelerated playback, custom themes, and direct APK releases."
     />
+    <meta name="robots" content="index, follow" />
+    <link id="canonical-link" rel="canonical" href="https://gooinindia.github.io/" />
+    <meta property="og:site_name" content="GOOIN INDIA PVT. LTD." />
     <meta
       property="og:title"
-      content="GOOIN INDIA PVT. LTD. — Building Technology. Creating Possibilities."
+      content="GOOIN INDIA PVT. LTD. — Official Home of FAZA Player"
     />
     <meta
       property="og:description"
-      content="GOOIN INDIA PVT. LTD. is an innovative technology company and the official developer of FAZA Player — a modern, powerful, and user-friendly media player application."
+      content="Official website of GOOIN INDIA PVT. LTD., creator of FAZA Player for Android. Enjoy 4K hardware-accelerated playback, custom themes, and direct APK releases."
     />
     <meta property="og:type" content="website" />
+    <meta id="og-url-meta" property="og:url" content="https://gooinindia.github.io/" />
+    <meta property="og:image" content="./Company.jpg" />
+    <meta
+      property="og:image:alt"
+      content="GOOIN INDIA PVT. LTD. — Official Home of FAZA Player"
+    />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="GOOIN INDIA PVT. LTD. — Official Home of FAZA Player"
+    />
+    <meta
+      name="twitter:description"
+      content="Official website of GOOIN INDIA PVT. LTD., creator of FAZA Player for Android. 4K hardware-accelerated playback, custom themes, and official APK releases."
+    />
+    <meta name="twitter:image" content="./Company.jpg" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/jpeg" href="./Company.jpg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "GOOIN INDIA PVT. LTD.",
+            "url": "https://gooinindia.github.io/",
+            "logo": "./Company.jpg",
+            "email": "heyrajbir.me@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Garhbeta",
+              "addressRegion": "West Bengal",
+              "postalCode": "721121",
+              "addressCountry": "IN"
+            },
+            "sameAs": [
+              "https://www.facebook.com/share/19FaM44r4D/",
+              "https://www.instagram.com/gooin_india?hvrq=dnA0MDg0N2JuNWo=",
+              "https://telegram.me/fazaplayer",
+              "https://github.com/GOOININDIA/FAZA-Player"
+            ]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "FAZA Player",
+            "operatingSystem": "Android",
+            "applicationCategory": "MultimediaApplication",
+            "description": "Modern Android media player featuring 4K hardware-accelerated video playback, custom themes, smart file utilities, and online/local music streaming.",
+            "downloadUrl": "https://github.com/GOOININDIA/FAZA-Player/releases",
+            "author": {
+              "@type": "Organization",
+              "name": "GOOIN INDIA PVT. LTD."
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "INR"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I install the FAZA Player APK on Android?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Download the official APK from the GitHub Release card above, open the downloaded .apk file from your device notifications or file manager, allow Install unknown apps for your browser or file manager if prompted by Android, and tap Install."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is the FAZA Player APK safe and verified?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Every official Android package linked from this website comes directly from the GOOIN INDIA GitHub Releases repository, signed by GOOIN INDIA PVT. LTD."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which video, audio, and subtitle formats are supported?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "FAZA Player supports popular containers and codecs including MP4, MKV, AVI, MOV, WebM, MP3, FLAC, AAC, and M4A, along with external and embedded subtitle tracks (SRT, ASS/SSA, VTT) and multi-audio track switching."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does FAZA Player support hardware acceleration and custom themes?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Hardware-accelerated (HW / HW+) decoding delivers smooth 4K playback while preserving battery life, and adaptive light, dark, and accent themes let you customize the player interface."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where can I check for new FAZA Player updates?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You can always get the newest official Android APK and release notes directly from our GitHub Releases section here or join our Telegram channel for instant update announcements."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
     <script>
       (function () {
         try {
+          if (window.location && /^https?:$/i.test(window.location.protocol)) {
+            var cleanUrl = window.location.origin + window.location.pathname;
+            var canon = document.getElementById('canonical-link');
+            var ogUrl = document.getElementById('og-url-meta');
+            if (canon) canon.setAttribute('href', cleanUrl);
+            if (ogUrl) ogUrl.setAttribute('content', cleanUrl);
+          }
           var stored = window.localStorage.getItem('gooin-theme');
           var prefersDark =
             window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -942,6 +1056,148 @@
         font-weight: 600;
       }
 
+      .download-card-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+
+      .release-changelog-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+        padding: 9px 16px;
+        border-radius: 9999px;
+        background-color: var(--surface-well);
+        border: 1px solid var(--border-subtle);
+        color: var(--ink-muted);
+        font-family: var(--font-display);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out),
+          border-color 180ms var(--ease-out);
+      }
+
+      .release-changelog-toggle:hover {
+        background-color: var(--primary-soft);
+        color: var(--on-primary-soft);
+        border-color: var(--border-hover);
+      }
+
+      .release-changelog-panel {
+        padding: 22px 24px;
+        border-radius: 24px;
+        background-color: var(--surface-card);
+        border: 1px solid var(--border-subtle);
+        box-shadow: var(--shadow-card);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        animation: emptyStateEnter 280ms var(--ease-out) forwards;
+      }
+
+      .release-changelog-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--divider);
+      }
+
+      .release-changelog-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding-left: 18px;
+        list-style: disc;
+      }
+
+      .release-changelog-list li {
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--ink-muted);
+      }
+
+      .release-changelog-footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 8px;
+      }
+
+      /* APK Install & Support FAQ Accordion */
+      .faq-block {
+        padding-top: 36px;
+        border-top: 1px solid var(--divider);
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .faq-item {
+        border-radius: 22px;
+        background-color: var(--surface-card);
+        border: 1px solid var(--border-subtle);
+        box-shadow: var(--shadow-card);
+        overflow: hidden;
+        transition: border-color 180ms var(--ease-out);
+      }
+
+      .faq-item:hover,
+      .faq-item.is-open {
+        border-color: var(--border-hover);
+      }
+
+      .faq-trigger {
+        width: 100%;
+        padding: 18px 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        text-align: left;
+        font-family: var(--font-display);
+        font-size: 16px;
+        line-height: 24px;
+        font-weight: 600;
+        color: var(--ink);
+        cursor: pointer;
+      }
+
+      .faq-icon {
+        color: var(--primary);
+        flex-shrink: 0;
+        transition: transform 220ms var(--ease-out);
+      }
+
+      .faq-trigger[aria-expanded='true'] .faq-icon {
+        transform: rotate(180deg);
+      }
+
+      .faq-panel {
+        padding: 0 22px 20px;
+      }
+
+      .faq-answer {
+        font-size: 15px;
+        line-height: 1.65;
+        color: var(--ink-muted);
+      }
+
       /* Google Reviews & Synchronization */
       .testimonials-top {
         display: flex;
@@ -1180,6 +1436,52 @@
         color: var(--ink-subtle);
       }
 
+      .sync-btn.is-syncing .material-symbols-outlined {
+        animation: syncIconSpin 900ms linear infinite;
+      }
+
+      @keyframes syncIconSpin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes reviewCardEnter {
+        from {
+          opacity: 0;
+          transform: translateY(14px) scale(0.985);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes reviewCardSyncedGlow {
+        0% {
+          border-color: var(--primary);
+          box-shadow: 0 0 0 3px var(--primary-soft), var(--shadow-card);
+        }
+        100% {
+          border-color: var(--border-subtle);
+          box-shadow: var(--shadow-card);
+        }
+      }
+
+      @keyframes emptyStateEnter {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
       .testimonials-grid {
         display: grid;
         grid-template-columns: 1fr;
@@ -1198,7 +1500,19 @@
         flex-direction: column;
         justify-content: space-between;
         gap: 20px;
-        transition: transform 200ms var(--ease-out), border-color 200ms var(--ease-out);
+        transition: transform 200ms var(--ease-out), border-color 200ms var(--ease-out),
+          box-shadow 200ms var(--ease-out);
+      }
+
+      .testimonial-card.is-entering {
+        opacity: 0;
+        animation: reviewCardEnter 460ms var(--ease-out) var(--review-enter-delay, 0ms) forwards;
+      }
+
+      .testimonial-card.is-entering.is-newly-synced {
+        animation:
+          reviewCardEnter 520ms var(--ease-out) var(--review-enter-delay, 0ms) forwards,
+          reviewCardSyncedGlow 1600ms var(--ease-out) var(--review-enter-delay, 0ms);
       }
 
       .testimonial-card:hover {
@@ -1342,6 +1656,7 @@
         align-items: center;
         text-align: center;
         gap: 16px;
+        animation: emptyStateEnter 380ms var(--ease-out) forwards;
       }
 
       .empty-state-illustration {
@@ -1383,35 +1698,6 @@
         font-size: 13px;
         line-height: 19px;
         color: var(--ink-muted);
-      }
-
-      .owner-controls-bar {
-        padding: 16px 20px;
-        border-radius: 20px;
-        background-color: var(--surface-card-muted);
-        border: 1px solid var(--border-subtle);
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-      }
-
-      .owner-controls-group {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 10px;
-      }
-
-      .form-select-compact {
-        padding: 8px 12px;
-        border-radius: 12px;
-        background-color: var(--surface-card);
-        border: 1px solid var(--border-subtle);
-        color: var(--ink);
-        font-family: var(--font-body);
-        font-size: 13px;
       }
 
       /* About & Expressive Grouped Location Card */
@@ -1818,7 +2104,18 @@
         }
 
         .download-grid {
-          grid-template-columns: repeat(3, 1fr);
+          grid-template-columns: 1fr;
+        }
+
+        .download-card-featured {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+          gap: 32px;
+        }
+
+        .download-card-actions {
+          min-width: 248px;
         }
 
         .footer-grid {
@@ -2153,96 +2450,207 @@
               <span class="section-kicker">Get Started</span>
               <h3 class="headline-sub">Download FAZA Player</h3>
               <p class="body-md">
-                Choose your preferred platform to download the official Android release of FAZA
-                Player.
+                Download the latest official Android release of FAZA Player directly from GitHub.
               </p>
             </div>
 
             <div class="download-grid">
-              <article class="download-card">
+              <article class="download-card download-card-featured">
                 <div class="stack-sm">
                   <header class="download-head">
                     <div class="card-row-head">
                       <span class="icon-badge" aria-hidden="true">
                         <span class="material-symbols-outlined icon-md">code</span>
                       </span>
-                      <h4 class="title-lg">GitHub</h4>
+                      <h4 class="title-lg">Latest Release on GitHub</h4>
                     </div>
-                    <span class="download-meta">Official Repo</span>
+                    <span id="github-release-badge" class="download-meta tabular-nums">
+                      Official Repo
+                    </span>
                   </header>
-                  <p class="body-md">
+                  <p id="github-release-desc" class="body-md">
                     Access official source builds, release notes, and APK packages directly on
                     GitHub.
                   </p>
                 </div>
-                <footer>
+                <footer class="download-card-actions">
                   <a
-                    href="https://github.com/GOOININDIA/FAZA-Player.git"
+                    id="github-download-btn"
+                    href="https://github.com/GOOININDIA/FAZA-Player/releases"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="btn-primary download-btn-full"
                   >
                     <span class="material-symbols-outlined icon-md" aria-hidden="true">download</span>
-                    <span>Download on GitHub</span>
+                    <span id="github-download-label">Download on GitHub</span>
                   </a>
+                  <button
+                    id="toggle-changelog-btn"
+                    type="button"
+                    class="release-changelog-toggle"
+                    aria-expanded="false"
+                    aria-controls="release-changelog-panel"
+                    hidden
+                  >
+                    <span class="material-symbols-outlined icon-sm" aria-hidden="true">
+                      article
+                    </span>
+                    <span id="toggle-changelog-label">View Release Changelog</span>
+                  </button>
                 </footer>
               </article>
+            </div>
 
-              <article class="download-card">
-                <div class="stack-sm">
-                  <header class="download-head">
-                    <div class="card-row-head">
-                      <span class="icon-badge" aria-hidden="true">
-                        <span class="material-symbols-outlined icon-md">storefront</span>
-                      </span>
-                      <h4 class="title-lg">ORION STORE</h4>
-                    </div>
-                    <span class="download-meta">Verified</span>
-                  </header>
-                  <p class="body-md">
-                    Get the latest verified FAZA Player Android package through the ORION STORE
-                    distribution channel.
+            <div
+              id="release-changelog-panel"
+              class="release-changelog-panel"
+              role="region"
+              aria-labelledby="release-changelog-title"
+              hidden
+            >
+              <div class="release-changelog-head">
+                <div class="stack-xs">
+                  <h4 id="release-changelog-title" class="title-md">Latest Release Notes</h4>
+                  <span id="release-changelog-meta" class="body-sm tabular-nums"></span>
+                </div>
+                <a
+                  id="release-changelog-link"
+                  href="https://github.com/GOOININDIA/FAZA-Player/releases"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="send-email-link"
+                >
+                  <span>Full Release on GitHub</span>
+                  <span class="material-symbols-outlined icon-sm" aria-hidden="true">
+                    open_in_new
+                  </span>
+                </a>
+              </div>
+              <ul id="release-changelog-list" class="release-changelog-list"></ul>
+            </div>
+          </div>
+
+          <!-- APK Install & Support FAQ -->
+          <div id="faq" class="faq-block reveal-item">
+            <div class="stack-xs">
+              <span class="section-kicker">Help &amp; Setup</span>
+              <h3 class="headline-sub">APK Install &amp; App FAQ</h3>
+              <p class="body-md">
+                Quick answers about installing the official FAZA Player Android APK, supported
+                formats, and updates.
+              </p>
+            </div>
+
+            <div class="faq-list">
+              <article class="faq-item is-open">
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  data-faq-trigger
+                  aria-expanded="true"
+                  aria-controls="faq-panel-1"
+                >
+                  <span>How do I install the FAZA Player APK on Android?</span>
+                  <span class="material-symbols-outlined icon-md faq-icon" aria-hidden="true">
+                    expand_more
+                  </span>
+                </button>
+                <div id="faq-panel-1" class="faq-panel">
+                  <p class="faq-answer">
+                    Download the official <code>.apk</code> package from the GitHub Release card
+                    above, tap the completed download in your browser or file manager, allow
+                    &ldquo;Install unknown apps&rdquo; for that app if Android prompts you, and
+                    confirm Install.
                   </p>
                 </div>
-                <footer>
-                  <a
-                    href="https://github.com/GOOININDIA/FAZA-Player.git"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn-primary download-btn-full"
-                  >
-                    <span class="material-symbols-outlined icon-md" aria-hidden="true">download</span>
-                    <span>Get on ORION STORE</span>
-                  </a>
-                </footer>
               </article>
 
-              <article class="download-card download-card-muted">
-                <div class="stack-sm">
-                  <header class="download-head">
-                    <div class="card-row-head">
-                      <span class="icon-badge" aria-hidden="true">
-                        <span class="material-symbols-outlined icon-md">shop</span>
-                      </span>
-                      <h4 class="title-lg">Google Play Store</h4>
-                    </div>
-                    <span class="download-meta download-meta-muted">Coming Soon</span>
-                  </header>
-                  <p class="body-md">
-                    Official Google Play Store release is currently in preparation for effortless
-                    automatic updates.
+              <article class="faq-item">
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  data-faq-trigger
+                  aria-expanded="false"
+                  aria-controls="faq-panel-2"
+                >
+                  <span>Is the FAZA Player APK safe and verified?</span>
+                  <span class="material-symbols-outlined icon-md faq-icon" aria-hidden="true">
+                    expand_more
+                  </span>
+                </button>
+                <div id="faq-panel-2" class="faq-panel" hidden>
+                  <p class="faq-answer">
+                    Yes. All APK downloads linked on this page come directly from our official
+                    GOOIN INDIA GitHub Releases repository, signed by GOOIN INDIA PVT. LTD. without
+                    third-party repackaging.
                   </p>
                 </div>
-                <footer>
-                  <div
-                    role="status"
-                    aria-label="Google Play Store Coming Soon"
-                    class="download-coming-soon"
-                  >
-                    <span class="material-symbols-outlined icon-md" aria-hidden="true">schedule</span>
-                    <span>Coming Soon</span>
-                  </div>
-                </footer>
+              </article>
+
+              <article class="faq-item">
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  data-faq-trigger
+                  aria-expanded="false"
+                  aria-controls="faq-panel-3"
+                >
+                  <span>Which video, audio, and subtitle formats are supported?</span>
+                  <span class="material-symbols-outlined icon-md faq-icon" aria-hidden="true">
+                    expand_more
+                  </span>
+                </button>
+                <div id="faq-panel-3" class="faq-panel" hidden>
+                  <p class="faq-answer">
+                    FAZA Player plays MP4, MKV, AVI, MOV, WebM, MP3, FLAC, AAC, and M4A media
+                    files smoothly, with support for external and embedded subtitles (SRT, ASS/SSA,
+                    VTT) and multi-track audio switching.
+                  </p>
+                </div>
+              </article>
+
+              <article class="faq-item">
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  data-faq-trigger
+                  aria-expanded="false"
+                  aria-controls="faq-panel-4"
+                >
+                  <span>Does FAZA Player support hardware acceleration and custom themes?</span>
+                  <span class="material-symbols-outlined icon-md faq-icon" aria-hidden="true">
+                    expand_more
+                  </span>
+                </button>
+                <div id="faq-panel-4" class="faq-panel" hidden>
+                  <p class="faq-answer">
+                    Yes. Built-in HW and HW+ hardware acceleration keeps 4K Ultra HD playback
+                    responsive and battery-efficient, while adaptive Light, Dark, and custom accent
+                    themes match your style.
+                  </p>
+                </div>
+              </article>
+
+              <article class="faq-item">
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  data-faq-trigger
+                  aria-expanded="false"
+                  aria-controls="faq-panel-5"
+                >
+                  <span>Where can I check for new FAZA Player updates?</span>
+                  <span class="material-symbols-outlined icon-md faq-icon" aria-hidden="true">
+                    expand_more
+                  </span>
+                </button>
+                <div id="faq-panel-5" class="faq-panel" hidden>
+                  <p class="faq-answer">
+                    You can always get the newest official Android APK and release notes directly
+                    from GitHub Releases right above, and join our Telegram channel for instant
+                    update announcements.
+                  </p>
+                </div>
               </article>
             </div>
           </div>
@@ -2334,7 +2742,7 @@
           </div>
 
           <!-- Filter, Search & Sync Controls -->
-          <div class="testimonials-toolbar reveal-item">
+          <div id="reviews-toolbar" class="testimonials-toolbar reveal-item">
             <div class="toolbar-left">
               <div class="filter-bar" role="tablist" aria-label="Filter Google reviews by rating">
                 <button
@@ -2398,58 +2806,13 @@
             </div>
           </div>
 
-          <!-- Sync Notice Banner (shown only on API error / rate limit) -->
+          <!-- Sync Notice Banner (shown only when live sync reports a rate-limit or warning) -->
           <div id="reviews-sync-banner" class="sync-banner" role="status" hidden>
             <span id="reviews-sync-banner-text"></span>
-            <button id="reviews-reconnect-inline-btn" type="button" class="sync-btn" hidden>
-              <span class="material-symbols-outlined icon-sm" aria-hidden="true">link</span>
-              <span>Reconnect Google Profile</span>
-            </button>
           </div>
 
           <!-- Synchronized Google Reviews Grid & Empty States -->
           <div id="testimonials-grid" class="testimonials-grid"></div>
-
-          <!-- Discreet Business Profile Owner Sync Controls -->
-          <div id="gbp-owner-controls" class="owner-controls-bar">
-            <div class="owner-controls-group">
-              <span class="material-symbols-outlined icon-md" style="color: var(--primary)" aria-hidden="true">
-                verified_user
-              </span>
-              <div class="stack-xs">
-                <span id="gbp-owner-status-text" class="body-sm">
-                  Business Profile connection status
-                </span>
-                <span id="gbp-owner-resource-row" class="body-sm" style="color: var(--ink-subtle)" hidden>
-                  <span id="gbp-owner-resource-text"></span>
-                </span>
-              </div>
-            </div>
-            <div class="owner-controls-group">
-              <select
-                id="gbp-location-select"
-                aria-label="Select Google Business Profile location"
-                class="form-select-compact"
-                hidden
-              ></select>
-              <button id="gbp-copy-location-btn" type="button" class="sync-btn" hidden>
-                <span class="material-symbols-outlined icon-sm" aria-hidden="true">content_copy</span>
-                <span id="gbp-copy-location-label">Copy Location ID</span>
-              </button>
-              <button id="gbp-verify-btn" type="button" class="sync-btn" hidden>
-                <span class="material-symbols-outlined icon-sm" aria-hidden="true">fact_check</span>
-                <span>Verify Connection</span>
-              </button>
-              <button id="gbp-connect-btn" type="button" class="sync-btn">
-                <span class="material-symbols-outlined icon-sm" aria-hidden="true">account_circle</span>
-                <span>Connect Google Business Profile</span>
-              </button>
-              <button id="gbp-disconnect-btn" type="button" class="sync-btn" hidden>
-                <span class="material-symbols-outlined icon-sm" aria-hidden="true">link_off</span>
-                <span>Disconnect</span>
-              </button>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -3120,6 +3483,7 @@
         var CLIENT_POLL_INTERVAL_MS = 60 * 1000;
 
         var testimonialsGrid = document.getElementById('testimonials-grid');
+        var reviewsToolbarEl = document.getElementById('reviews-toolbar');
         var summaryStarsEl = document.getElementById('reviews-summary-stars');
         var summaryTextEl = document.getElementById('reviews-summary-text');
         var filterButtons = document.querySelectorAll('[data-review-filter]');
@@ -3128,30 +3492,22 @@
         var syncMetaEl = document.getElementById('reviews-sync-meta');
         var syncBannerEl = document.getElementById('reviews-sync-banner');
         var syncBannerTextEl = document.getElementById('reviews-sync-banner-text');
-        var reconnectInlineBtn = document.getElementById('reviews-reconnect-inline-btn');
         var writeGoogleBtn = document.getElementById('write-google-review-btn');
         var readAllGoogleBtn = document.getElementById('read-all-google-btn');
-
-        var ownerStatusTextEl = document.getElementById('gbp-owner-status-text');
-        var ownerResourceRowEl = document.getElementById('gbp-owner-resource-row');
-        var ownerResourceTextEl = document.getElementById('gbp-owner-resource-text');
-        var ownerLocationSelectEl = document.getElementById('gbp-location-select');
-        var copyLocationBtn = document.getElementById('gbp-copy-location-btn');
-        var copyLocationLabel = document.getElementById('gbp-copy-location-label');
-        var verifyGbpBtn = document.getElementById('gbp-verify-btn');
-        var connectGbpBtn = document.getElementById('gbp-connect-btn');
-        var disconnectGbpBtn = document.getElementById('gbp-disconnect-btn');
 
         var activeFilter = 'all';
         var searchQuery = '';
         var isLoadingReviews = true;
         var isSyncingNow = false;
-        var oauthPopupRef = null;
-        var oauthPollTimer = null;
+        var knownReviewSignatures = {};
+        var hasBaselineReviewsLoaded = false;
+        var lastGridRenderKey = '';
 
         var reviewsPayload = {
           configured: false,
+          placesFallbackConfigured: false,
           connected: false,
+          reviewSource: 'none',
           businessTitle: 'GOOIN INDIA PVT. LTD. · FAZA Player',
           averageRating: null,
           totalReviewCount: 0,
@@ -3161,15 +3517,6 @@
           syncError: null,
           writeReviewUrl: GOOGLE_REVIEW_LINK,
           readAllReviewsUrl: GOOGLE_REVIEW_LINK,
-        };
-
-        var authStatusPayload = {
-          configured: false,
-          connected: false,
-          isOwner: false,
-          businessTitle: null,
-          selectedLocationName: null,
-          locations: [],
         };
 
         function sanitizeSafeHttpUrl(raw) {
@@ -3286,6 +3633,8 @@
           if (writeGoogleBtn) writeGoogleBtn.setAttribute('href', writeUrl);
           if (readAllGoogleBtn) readAllGoogleBtn.setAttribute('href', readAllUrl);
 
+          var allReviews = Array.isArray(reviewsPayload.reviews) ? reviewsPayload.reviews : [];
+
           if (summaryStarsEl) {
             renderStarIcons(summaryStarsEl, reviewsPayload.averageRating || 0);
           }
@@ -3298,7 +3647,7 @@
               summaryTextEl.appendChild(loadingSpan);
             } else if (!reviewsPayload.connected) {
               var disconnectedSpan = document.createElement('span');
-              disconnectedSpan.textContent = 'Awaiting Google Business Profile sync';
+              disconnectedSpan.textContent = 'Submit & read reviews on Google';
               summaryTextEl.appendChild(disconnectedSpan);
             } else if (
               reviewsPayload.totalReviewCount > 0 &&
@@ -3329,109 +3678,39 @@
             }
           }
 
+          if (reviewsToolbarEl) {
+            reviewsToolbarEl.hidden = !reviewsPayload.connected && allReviews.length === 0;
+          }
+
           if (syncMetaEl) {
             if (isSyncingNow) {
               syncMetaEl.textContent = 'Synchronizing with Google...';
             } else if (reviewsPayload.connected && reviewsPayload.lastSyncedAt) {
+              var sourceTag =
+                reviewsPayload.reviewSource === 'places'
+                  ? 'Synced via Google Places'
+                  : 'Auto-syncs every 5 min';
               syncMetaEl.textContent =
-                formatSyncTime(reviewsPayload.lastSyncedAt) + ' · Auto-syncs every 5 min';
+                formatSyncTime(reviewsPayload.lastSyncedAt) + ' · ' + sourceTag;
             } else if (reviewsPayload.connected) {
               syncMetaEl.textContent = 'Connected · Ready to sync';
             } else {
-              syncMetaEl.textContent = 'Not connected';
+              syncMetaEl.textContent = 'Verified via Google';
             }
           }
 
           if (syncBtn) {
             syncBtn.disabled = isSyncingNow || !reviewsPayload.connected;
+            syncBtn.classList.toggle('is-syncing', isSyncingNow);
           }
 
           if (syncBannerEl && syncBannerTextEl) {
-            if (reviewsPayload.syncError) {
+            if (reviewsPayload.syncError && reviewsPayload.connected) {
               syncBannerEl.removeAttribute('hidden');
               syncBannerTextEl.textContent = reviewsPayload.syncError;
-              if (reconnectInlineBtn) {
-                if (/reconnect|expired|revoked/i.test(reviewsPayload.syncError)) {
-                  reconnectInlineBtn.removeAttribute('hidden');
-                } else {
-                  reconnectInlineBtn.setAttribute('hidden', '');
-                }
-              }
             } else {
               syncBannerEl.setAttribute('hidden', '');
             }
-          }
-        }
-
-        function renderOwnerControls() {
-          if (!ownerStatusTextEl || !connectGbpBtn || !disconnectGbpBtn || !ownerLocationSelectEl) {
-            return;
-          }
-
-          var connected = Boolean(authStatusPayload.connected || reviewsPayload.connected);
-          var isOwner = Boolean(authStatusPayload.isOwner);
-          var configured = Boolean(authStatusPayload.configured || reviewsPayload.configured);
-
-          if (connected) {
-            ownerStatusTextEl.textContent =
-              'Synced with Google Business Profile: ' +
-              (authStatusPayload.businessTitle || reviewsPayload.businessTitle);
-            connectGbpBtn.querySelector('span:last-child').textContent = isOwner
-              ? 'Switch Google Account'
-              : 'Owner Sign-In';
-          } else if (configured) {
-            ownerStatusTextEl.textContent =
-              'Owner action: Connect Google Business Profile to sync live Google reviews automatically.';
-            connectGbpBtn.querySelector('span:last-child').textContent =
-              'Connect Google Business Profile';
-          } else {
-            ownerStatusTextEl.textContent =
-              'Configure GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in Secrets to enable Google Business Profile sync.';
-            connectGbpBtn.querySelector('span:last-child').textContent =
-              'Connect Google Business Profile';
-          }
-
-          if (isOwner && connected) {
-            disconnectGbpBtn.removeAttribute('hidden');
-            if (verifyGbpBtn) verifyGbpBtn.removeAttribute('hidden');
-          } else {
-            disconnectGbpBtn.setAttribute('hidden', '');
-            if (verifyGbpBtn) verifyGbpBtn.setAttribute('hidden', '');
-          }
-
-          if (
-            isOwner &&
-            ownerResourceRowEl &&
-            ownerResourceTextEl &&
-            authStatusPayload.selectedLocationName
-          ) {
-            ownerResourceTextEl.textContent =
-              'GOOGLE_GBP_LOCATION_NAME: ' + authStatusPayload.selectedLocationName;
-            ownerResourceRowEl.removeAttribute('hidden');
-            if (copyLocationBtn) copyLocationBtn.removeAttribute('hidden');
-          } else if (ownerResourceRowEl) {
-            ownerResourceRowEl.setAttribute('hidden', '');
-            if (copyLocationBtn) copyLocationBtn.setAttribute('hidden', '');
-          }
-
-          if (
-            isOwner &&
-            Array.isArray(authStatusPayload.locations) &&
-            authStatusPayload.locations.length > 1
-          ) {
-            ownerLocationSelectEl.textContent = '';
-            authStatusPayload.locations.forEach(function (loc) {
-              var opt = document.createElement('option');
-              opt.value = loc.name;
-              opt.textContent = loc.storeCode ? loc.title + ' (' + loc.storeCode + ')' : loc.title;
-              if (loc.name === authStatusPayload.selectedLocationName) {
-                opt.selected = true;
-              }
-              ownerLocationSelectEl.appendChild(opt);
-            });
-            ownerLocationSelectEl.removeAttribute('hidden');
-          } else {
-            ownerLocationSelectEl.setAttribute('hidden', '');
           }
         }
 
@@ -3475,6 +3754,16 @@
             actions.appendChild(linkBtn);
           }
 
+          if (options.secondaryLink) {
+            var secLinkBtn = document.createElement('a');
+            secLinkBtn.href = options.secondaryLink.href;
+            secLinkBtn.target = '_blank';
+            secLinkBtn.rel = 'noopener noreferrer';
+            secLinkBtn.className = 'btn-secondary btn-compact';
+            secLinkBtn.textContent = options.secondaryLink.label;
+            actions.appendChild(secLinkBtn);
+          }
+
           if (options.secondaryButton) {
             var btn = document.createElement('button');
             btn.type = 'button';
@@ -3492,10 +3781,42 @@
           return card;
         }
 
-        function renderReviewsGrid() {
+        function getReviewSignature(item) {
+          return (
+            String(item.starRating || 0) +
+            '|' +
+            String(item.updateTime || item.createTime || '') +
+            '|' +
+            String(item.comment || '') +
+            '|' +
+            String((item.reviewReply && item.reviewReply.comment) || '')
+          );
+        }
+
+        function computeGridRenderKey(allReviews) {
+          if (isLoadingReviews) return 'loading';
+          if (!reviewsPayload.connected && allReviews.length === 0) return 'disconnected';
+          if (allReviews.length === 0) return 'empty';
+          var idsKey = allReviews
+            .map(function (r) {
+              return String(r.reviewId || '') + ':' + getReviewSignature(r);
+            })
+            .join(';;');
+          return activeFilter + '||' + searchQuery.trim().toLowerCase() + '||' + idsKey;
+        }
+
+        function renderReviewsGrid(options) {
           if (!testimonialsGrid) return;
+          var forceAnimate = Boolean(options && options.forceAnimate);
+          var newlySyncedIds = (options && options.newlySyncedIds) || {};
           renderSummary();
-          renderOwnerControls();
+
+          var allReviews = Array.isArray(reviewsPayload.reviews) ? reviewsPayload.reviews : [];
+          var nextRenderKey = computeGridRenderKey(allReviews);
+          if (!forceAnimate && nextRenderKey === lastGridRenderKey) {
+            return;
+          }
+          lastGridRenderKey = nextRenderKey;
 
           testimonialsGrid.textContent = '';
 
@@ -3505,28 +3826,26 @@
                 icon: 'sync',
                 title: 'Loading Google Reviews',
                 description:
-                  'Checking the latest synchronized customer reviews from Google Business Profile.',
+                  'Checking the latest synchronized customer reviews from Google.',
               })
             );
             return;
           }
 
-          var allReviews = Array.isArray(reviewsPayload.reviews) ? reviewsPayload.reviews : [];
-
           if (!reviewsPayload.connected && allReviews.length === 0) {
             testimonialsGrid.appendChild(
               createEmptyState({
                 icon: 'reviews',
-                title: 'Google Business Profile Sync Not Connected Yet',
+                title: 'Verified Customer Reviews on Google',
                 description:
-                  'Connect the official Google Business Profile below to automatically display live customer reviews here. Customers can leave a review on Google right away using the button below.',
+                  'Read genuine feedback from FAZA Player users directly on our official Google profile, or share your own experience on Google.',
                 primaryLink: {
                   href: GOOGLE_REVIEW_LINK,
                   label: 'Write a Review on Google',
                 },
-                secondaryButton: {
-                  label: 'Connect Google Business Profile',
-                  onClick: startGoogleConnectFlow,
+                secondaryLink: {
+                  href: GOOGLE_REVIEW_LINK,
+                  label: 'Read All Google Reviews',
                 },
               })
             );
@@ -3539,7 +3858,7 @@
                 icon: 'rate_review',
                 title: 'No Google Reviews Published Yet',
                 description:
-                  'Your Google Business Profile is connected. Once customers submit reviews on Google, they will appear here automatically after sync.',
+                  'Once customers submit reviews on Google, they will appear here automatically after synchronization.',
                 primaryLink: {
                   href: GOOGLE_REVIEW_LINK,
                   label: 'Be the First to Review on Google',
@@ -3596,7 +3915,7 @@
                       btn.classList.toggle('is-active', isAll);
                       btn.setAttribute('aria-selected', String(isAll));
                     });
-                    renderReviewsGrid();
+                    renderReviewsGrid({ forceAnimate: true });
                   },
                 },
               })
@@ -3604,9 +3923,15 @@
             return;
           }
 
-          filtered.forEach(function (item) {
+          filtered.forEach(function (item, idx) {
+            var reviewKey = String(item.reviewId || idx);
             var card = document.createElement('article');
-            card.className = 'testimonial-card';
+            card.className = 'testimonial-card is-entering';
+            if (newlySyncedIds[reviewKey]) {
+              card.classList.add('is-newly-synced');
+            }
+            var delayMs = Math.min(idx * 55, 440);
+            card.style.setProperty('--review-enter-delay', delayMs + 'ms');
 
             var bodyWrap = document.createElement('div');
             bodyWrap.className = 'stack-md';
@@ -3713,32 +4038,50 @@
           });
         }
 
-        async function fetchReviewsAndStatus() {
-          try {
-            var responses = await Promise.all([
-              fetch('/api/reviews', { credentials: 'include', cache: 'no-store' }),
-              fetch('/api/auth/status', { credentials: 'include', cache: 'no-store' }),
-            ]);
-            if (responses[0].ok) {
-              reviewsPayload = await responses[0].json();
-            } else {
-              reviewsPayload.syncError = 'Unable to load Google reviews from the server.';
+        function detectNewlySyncedReviews(nextReviews) {
+          var newlySyncedIds = {};
+          var nextMap = {};
+          var list = Array.isArray(nextReviews) ? nextReviews : [];
+
+          list.forEach(function (item, idx) {
+            var key = String(item.reviewId || idx);
+            var sig = getReviewSignature(item);
+            nextMap[key] = sig;
+            if (hasBaselineReviewsLoaded && knownReviewSignatures[key] !== sig) {
+              newlySyncedIds[key] = true;
             }
-            if (responses[1].ok) {
-              authStatusPayload = await responses[1].json();
+          });
+
+          knownReviewSignatures = nextMap;
+          if (list.length > 0 || reviewsPayload.connected) {
+            hasBaselineReviewsLoaded = true;
+          }
+          return newlySyncedIds;
+        }
+
+        async function fetchReviews(forceAnimate) {
+          var newlySyncedIds = {};
+          try {
+            var resp = await fetch('/api/reviews', { credentials: 'include', cache: 'no-store' });
+            if (resp.ok) {
+              reviewsPayload = await resp.json();
+              newlySyncedIds = detectNewlySyncedReviews(reviewsPayload.reviews);
             }
           } catch (e) {
-            reviewsPayload.syncError =
-              'Live Google review synchronization requires the backend server to be running.';
+            reviewsPayload.syncError = null;
           } finally {
             isLoadingReviews = false;
-            renderReviewsGrid();
+            renderReviewsGrid({
+              forceAnimate: Boolean(forceAnimate),
+              newlySyncedIds: newlySyncedIds,
+            });
           }
         }
 
         async function triggerManualSync() {
           if (isSyncingNow) return;
           isSyncingNow = true;
+          var newlySyncedIds = {};
           renderSummary();
           try {
             var resp = await fetch('/api/reviews/sync', {
@@ -3747,70 +4090,17 @@
             });
             if (resp.ok) {
               reviewsPayload = await resp.json();
+              newlySyncedIds = detectNewlySyncedReviews(reviewsPayload.reviews);
             }
           } catch (e) {
-            reviewsPayload.syncError = 'Failed to synchronize Google reviews right now.';
           } finally {
             isSyncingNow = false;
-            renderReviewsGrid();
+            renderReviewsGrid({
+              forceAnimate: true,
+              newlySyncedIds: newlySyncedIds,
+            });
           }
         }
-
-        function stopOAuthPolling() {
-          if (oauthPollTimer !== null) {
-            window.clearInterval(oauthPollTimer);
-            oauthPollTimer = null;
-          }
-        }
-
-        async function startGoogleConnectFlow() {
-          try {
-            var resp = await fetch('/api/auth/google/url', { credentials: 'include' });
-            var data = await resp.json();
-            if (!resp.ok || !data.url) {
-              reviewsPayload.syncError =
-                data.error ||
-                'Unable to start Google OAuth. Ensure GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET are configured.';
-              renderSummary();
-              return;
-            }
-
-            var popup = window.open(data.url, 'google_gbp_oauth', 'width=600,height=720');
-            if (!popup) {
-              reviewsPayload.syncError =
-                'Please allow popups for this site to connect your Google Business Profile.';
-              renderSummary();
-              return;
-            }
-
-            oauthPopupRef = popup;
-            stopOAuthPolling();
-            oauthPollTimer = window.setInterval(function () {
-              if (!popup.closed) return;
-              stopOAuthPolling();
-              oauthPopupRef = null;
-              fetchReviewsAndStatus();
-            }, 500);
-          } catch (e) {
-            reviewsPayload.syncError = 'Failed to start Google Business Profile authentication.';
-            renderSummary();
-          }
-        }
-
-        window.addEventListener('message', function (event) {
-          if (event.origin !== window.location.origin) return;
-          if (!oauthPopupRef || event.source !== oauthPopupRef) return;
-          if (event.data && event.data.type === 'OAUTH_AUTH_SUCCESS') {
-            stopOAuthPolling();
-            oauthPopupRef = null;
-            fetchReviewsAndStatus();
-          } else if (event.data && event.data.type === 'OAUTH_AUTH_ERROR') {
-            stopOAuthPolling();
-            oauthPopupRef = null;
-            reviewsPayload.syncError = event.data.error || 'Google authentication failed.';
-            renderSummary();
-          }
-        });
 
         filterButtons.forEach(function (btn) {
           btn.addEventListener('click', function () {
@@ -3835,109 +4125,217 @@
           syncBtn.addEventListener('click', triggerManualSync);
         }
 
-        if (connectGbpBtn) {
-          connectGbpBtn.addEventListener('click', startGoogleConnectFlow);
-        }
-
-        if (reconnectInlineBtn) {
-          reconnectInlineBtn.addEventListener('click', startGoogleConnectFlow);
-        }
-
-        if (copyLocationBtn && copyLocationLabel) {
-          copyLocationBtn.addEventListener('click', function () {
-            var val = authStatusPayload.selectedLocationName;
-            if (!val || !navigator.clipboard || !navigator.clipboard.writeText) return;
-            navigator.clipboard
-              .writeText(val)
-              .then(function () {
-                copyLocationLabel.textContent = 'Copied Location ID';
-                window.setTimeout(function () {
-                  copyLocationLabel.textContent = 'Copy Location ID';
-                }, 2000);
-              })
-              .catch(function () {});
-          });
-        }
-
-        if (verifyGbpBtn) {
-          verifyGbpBtn.addEventListener('click', async function () {
-            if (isSyncingNow) return;
-            isSyncingNow = true;
-            renderSummary();
-            try {
-              var resp = await fetch('/api/reviews/verify', {
-                method: 'POST',
-                credentials: 'include',
-              });
-              var result = await resp.json();
-              if (resp.ok && result.ok) {
-                await fetchReviewsAndStatus();
-                if (ownerStatusTextEl) {
-                  ownerStatusTextEl.textContent =
-                    'Verified live connection (' +
-                    (result.totalReviewCount || 0) +
-                    ' Google reviews retrieved).';
-                }
-              } else {
-                reviewsPayload.syncError =
-                  result.syncError || result.error || 'Connection verification failed.';
-                renderSummary();
-              }
-            } catch (e) {
-              reviewsPayload.syncError = 'Unable to verify Google Business Profile connection.';
-              renderSummary();
-            } finally {
-              isSyncingNow = false;
-              renderSummary();
-            }
-          });
-        }
-
-        if (disconnectGbpBtn) {
-          disconnectGbpBtn.addEventListener('click', async function () {
-            try {
-              var resp = await fetch('/api/auth/logout', {
-                method: 'POST',
-                credentials: 'include',
-              });
-              if (resp.ok) {
-                await fetchReviewsAndStatus();
-              }
-            } catch (e) {}
-          });
-        }
-
-        if (ownerLocationSelectEl) {
-          ownerLocationSelectEl.addEventListener('change', async function () {
-            var locationName = ownerLocationSelectEl.value;
-            if (!locationName) return;
-            isSyncingNow = true;
-            renderSummary();
-            try {
-              var resp = await fetch('/api/reviews/select-location', {
-                method: 'POST',
-                credentials: 'include',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ locationName: locationName }),
-              });
-              if (resp.ok) {
-                await fetchReviewsAndStatus();
-              }
-            } catch (e) {
-            } finally {
-              isSyncingNow = false;
-              renderSummary();
-            }
-          });
-        }
-
         window.setInterval(function () {
           if (document.visibilityState === 'visible') {
-            fetchReviewsAndStatus();
+            fetchReviews();
           }
         }, CLIENT_POLL_INTERVAL_MS);
 
-        fetchReviewsAndStatus();
+        fetchReviews();
+
+        // 8. Live GitHub Release APK Version & Changelog
+        var GITHUB_RELEASES_API =
+          'https://api.github.com/repos/GOOININDIA/FAZA-Player/releases?per_page=5';
+        var githubBadgeEl = document.getElementById('github-release-badge');
+        var githubDescEl = document.getElementById('github-release-desc');
+        var githubBtnEl = document.getElementById('github-download-btn');
+        var githubLabelEl = document.getElementById('github-download-label');
+        var toggleChangelogBtn = document.getElementById('toggle-changelog-btn');
+        var toggleChangelogLabel = document.getElementById('toggle-changelog-label');
+        var changelogPanelEl = document.getElementById('release-changelog-panel');
+        var changelogTitleEl = document.getElementById('release-changelog-title');
+        var changelogMetaEl = document.getElementById('release-changelog-meta');
+        var changelogLinkEl = document.getElementById('release-changelog-link');
+        var changelogListEl = document.getElementById('release-changelog-list');
+
+        function formatApkMegabytes(bytes) {
+          if (typeof bytes !== 'number' || !Number.isFinite(bytes) || bytes <= 0) return null;
+          return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        }
+
+        function parseReleaseChangelogLines(bodyText) {
+          if (typeof bodyText !== 'string' || !bodyText.trim()) return [];
+          return bodyText
+            .split(/\r?\n/)
+            .map(function (line) {
+              return line
+                .trim()
+                .replace(/^#{1,6}\s+/, '')
+                .replace(/^[-*•]\s+/, '')
+                .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1')
+                .replace(/\*\*/g, '');
+            })
+            .filter(function (line) {
+              return Boolean(line) && !/^full changelog:/i.test(line);
+            })
+            .slice(0, 6);
+        }
+
+        function normalizeClientGithubRelease(rawList) {
+          if (!Array.isArray(rawList) || rawList.length === 0) return null;
+          var valid = rawList.filter(function (item) {
+            return item && !item.draft;
+          });
+          var selected =
+            valid.find(function (item) {
+              return !item.prerelease;
+            }) || valid[0];
+          if (!selected) return null;
+
+          var assets = Array.isArray(selected.assets) ? selected.assets : [];
+          var apkAsset =
+            assets.find(function (a) {
+              return a && typeof a.name === 'string' && /\.apk$/i.test(a.name);
+            }) || null;
+
+          return {
+            tagName: selected.tag_name || '',
+            name: selected.name || selected.tag_name || 'FAZA Player',
+            prerelease: Boolean(selected.prerelease),
+            publishedAt: selected.published_at || null,
+            releaseUrl:
+              sanitizeSafeHttpUrl(selected.html_url) ||
+              'https://github.com/GOOININDIA/FAZA-Player/releases',
+            apkDownloadUrl: apkAsset ? sanitizeSafeHttpUrl(apkAsset.browser_download_url) : null,
+            apkFileName: apkAsset && typeof apkAsset.name === 'string' ? apkAsset.name : null,
+            apkSizeBytes:
+              apkAsset && typeof apkAsset.size === 'number' ? apkAsset.size : null,
+            changelogLines: parseReleaseChangelogLines(selected.body || ''),
+          };
+        }
+
+        function applyLatestReleaseUI(release) {
+          if (!release || !release.tagName) return;
+          var sizeLabel = formatApkMegabytes(release.apkSizeBytes);
+
+          if (githubBadgeEl) {
+            githubBadgeEl.textContent = sizeLabel
+              ? release.tagName + ' · ' + sizeLabel
+              : release.tagName;
+          }
+
+          if (githubDescEl) {
+            var dateStr = release.publishedAt ? formatReviewDate(release.publishedAt) : '';
+            githubDescEl.textContent = dateStr
+              ? 'Official Android APK (' +
+                release.tagName +
+                ', ' +
+                dateStr +
+                ') — direct download and release notes from GitHub.'
+              : 'Official Android APK (' +
+                release.tagName +
+                ') — direct download and release notes from GitHub.';
+          }
+
+          var safeDownloadUrl =
+            sanitizeSafeHttpUrl(release.apkDownloadUrl) ||
+            sanitizeSafeHttpUrl(release.releaseUrl);
+          if (githubBtnEl && safeDownloadUrl) {
+            githubBtnEl.setAttribute('href', safeDownloadUrl);
+          }
+          if (githubLabelEl) {
+            githubLabelEl.textContent = release.apkDownloadUrl
+              ? 'Download APK (' + release.tagName + ')'
+              : 'Download ' + release.tagName;
+          }
+
+          if (changelogTitleEl) {
+            changelogTitleEl.textContent = release.name || 'FAZA Player ' + release.tagName;
+          }
+          if (changelogMetaEl) {
+            var metaParts = [];
+            if (release.publishedAt) metaParts.push('Released ' + formatReviewDate(release.publishedAt));
+            if (sizeLabel) metaParts.push('APK ' + sizeLabel);
+            if (release.prerelease) metaParts.push('Beta build');
+            changelogMetaEl.textContent = metaParts.join(' · ');
+          }
+          if (changelogLinkEl) {
+            var safeReleasePageUrl = sanitizeSafeHttpUrl(release.releaseUrl);
+            if (safeReleasePageUrl) {
+              changelogLinkEl.setAttribute('href', safeReleasePageUrl);
+            }
+          }
+
+          if (changelogListEl) {
+            changelogListEl.textContent = '';
+            var lines = Array.isArray(release.changelogLines) ? release.changelogLines : [];
+            if (lines.length === 0) {
+              lines = [
+                'Official Android APK package (' +
+                  (release.apkFileName || release.tagName) +
+                  ') published on GitHub Releases.',
+              ];
+            }
+            lines.forEach(function (line) {
+              var li = document.createElement('li');
+              li.textContent = line;
+              changelogListEl.appendChild(li);
+            });
+          }
+
+          if (toggleChangelogBtn) {
+            toggleChangelogBtn.removeAttribute('hidden');
+          }
+        }
+
+        if (toggleChangelogBtn && changelogPanelEl) {
+          toggleChangelogBtn.addEventListener('click', function () {
+            var isExpanded = toggleChangelogBtn.getAttribute('aria-expanded') === 'true';
+            var nextExpanded = !isExpanded;
+            toggleChangelogBtn.setAttribute('aria-expanded', String(nextExpanded));
+            changelogPanelEl.hidden = !nextExpanded;
+            if (toggleChangelogLabel) {
+              toggleChangelogLabel.textContent = nextExpanded
+                ? 'Hide Release Changelog'
+                : 'View Release Changelog';
+            }
+          });
+        }
+
+        async function loadLatestGithubRelease() {
+          try {
+            var apiResp = await fetch('/api/release', { cache: 'no-store' });
+            if (apiResp.ok) {
+              var apiData = await apiResp.json();
+              if (apiData && apiData.tagName) {
+                applyLatestReleaseUI(apiData);
+                return;
+              }
+            }
+          } catch (e) {}
+
+          try {
+            var ghResp = await fetch(GITHUB_RELEASES_API, {
+              headers: { Accept: 'application/vnd.github+json' },
+            });
+            if (ghResp.ok) {
+              var ghList = await ghResp.json();
+              var normalized = normalizeClientGithubRelease(ghList);
+              if (normalized) {
+                applyLatestReleaseUI(normalized);
+              }
+            }
+          } catch (e) {}
+        }
+
+        loadLatestGithubRelease();
+
+        // 9. Accessible FAQ Accordion
+        document.querySelectorAll('[data-faq-trigger]').forEach(function (trigger) {
+          trigger.addEventListener('click', function () {
+            var panelId = trigger.getAttribute('aria-controls');
+            var panel = panelId ? document.getElementById(panelId) : null;
+            if (!panel) return;
+            var isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+            var nextExpanded = !isExpanded;
+            trigger.setAttribute('aria-expanded', String(nextExpanded));
+            panel.hidden = !nextExpanded;
+            var item = trigger.closest('.faq-item');
+            if (item) {
+              item.classList.toggle('is-open', nextExpanded);
+            }
+          });
+        });
       })();
     </script>
   </body>

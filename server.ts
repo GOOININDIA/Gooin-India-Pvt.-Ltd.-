@@ -22,8 +22,10 @@ import {
   getAuthStatusPayload,
   getPublicReviewsPayload,
   isOAuthConfigured,
+  sanitizeHttpUrl,
   selectBusinessLocation,
   startBackgroundReviewSync,
+  syncAllReviewSources,
   syncGoogleReviews,
 } from './server/googleReviews.ts';
 
@@ -174,7 +176,7 @@ app.post('/api/reviews/sync', async (req, res) => {
     return;
   }
   try {
-    await syncGoogleReviews({ force: true });
+    await syncAllReviewSources(true);
     const payload = await getPublicReviewsPayload(false);
     res.setHeader('Cache-Control', 'no-store');
     res.json(payload);
@@ -242,6 +244,164 @@ app.post('/api/reviews/verify', async (req, res) => {
     res.status(500).json({
       ok: false,
       error: err instanceof Error ? err.message : 'Verification failed',
+    });
+  }
+});
+
+interface CachedGithubRelease {
+  fetchedAt: number;
+  data: {
+    available: boolean;
+    tagName: string | null;
+    name: string | null;
+    prerelease: boolean;
+    publishedAt: string | null;
+    releaseUrl: string;
+    apkName: string | null;
+    apkSizeBytes: number | null;
+    apkDownloadUrl: string | null;
+    downloadCount: number | null;
+    changelogLines: string[];
+  };
+}
+
+const RELEASE_CACHE_TTL_MS = 10 * 60 * 1000;
+const FALLBACK_GITHUB_REPO_URL = 'https://github.com/GOOININDIA/FAZA-Player';
+const releaseGlobalStore = globalThis as typeof globalThis & {
+  __fazaReleaseCache?: CachedGithubRelease;
+};
+
+function extractChangelogLines(rawBody: string | undefined): string[] {
+  if (!rawBody) return [];
+  return rawBody
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => /^[-*]\s+/.test(line))
+    .map((line) =>
+      line
+        .replace(/^[-*]\s+/, '')
+        .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
+        .replace(/\s+/g, ' ')
+        .trim(),
+    )
+    .filter((line) => line.length >= 6 && !/^file:/i.test(line))
+    .slice(0, 8);
+}
+
+app.get('/api/release', async (_req, res) => {
+  const cached = releaseGlobalStore.__fazaReleaseCache;
+  if (cached && Date.now() - cached.fetchedAt < RELEASE_CACHE_TTL_MS) {
+    res.setHeader('Cache-Control', 'public, max-age=300');
+    res.json(cached.data);
+    return;
+  }
+
+  try {
+    const ghResp = await fetch(
+      'https://api.github.com/repos/GOOININDIA/FAZA-Player/releases?per_page=5',
+      {
+        headers: {
+          Accept: 'application/vnd.github+json',
+          'User-Agent': 'GOOIN-INDIA-FAZA-Player-Site',
+        },
+      },
+    );
+
+    if (!ghResp.ok) {
+      throw new Error(`GitHub API returned ${ghResp.status}`);
+    }
+
+    const releases = (await ghResp.json()) as Array<{
+      draft?: boolean;
+      prerelease?: boolean;
+      tag_name?: string;
+      name?: string;
+      published_at?: string;
+      html_url?: string;
+      body?: string;
+      assets?: Array<{
+        name?: string;
+        size?: number;
+        download_count?: number;
+        browser_download_url?: string;
+      }>;
+    }>;
+
+    const valid = (Array.isArray(releases) ? releases : []).filter(
+      (r) => !r.draft,
+    );
+    const chosen = valid.find((r) => !r.prerelease) ?? valid[0];
+
+    if (!chosen) {
+      const emptyPayload = {
+        available: false,
+        tagName: null,
+        name: null,
+        prerelease: false,
+        publishedAt: null,
+        releaseUrl: `${FALLBACK_GITHUB_REPO_URL}/releases`,
+        apkName: null,
+        apkSizeBytes: null,
+        apkDownloadUrl: null,
+        downloadCount: null,
+        changelogLines: [],
+      };
+      releaseGlobalStore.__fazaReleaseCache = {
+        fetchedAt: Date.now(),
+        data: emptyPayload,
+      };
+      res.json(emptyPayload);
+      return;
+    }
+
+    const apkAsset =
+      (chosen.assets ?? []).find((a) =>
+        typeof a.name === 'string' && /\.apk$/i.test(a.name),
+      ) ?? chosen.assets?.[0];
+
+    const data = {
+      available: true,
+      tagName: chosen.tag_name ?? null,
+      name: chosen.name ?? chosen.tag_name ?? 'FAZA Player',
+      prerelease: Boolean(chosen.prerelease),
+      publishedAt: chosen.published_at ?? null,
+      releaseUrl:
+        sanitizeHttpUrl(chosen.html_url) ?? `${FALLBACK_GITHUB_REPO_URL}/releases`,
+      apkName: apkAsset?.name ?? null,
+      apkSizeBytes:
+        typeof apkAsset?.size === 'number' ? apkAsset.size : null,
+      apkDownloadUrl: sanitizeHttpUrl(apkAsset?.browser_download_url),
+      downloadCount:
+        typeof apkAsset?.download_count === 'number'
+          ? apkAsset.download_count
+          : null,
+      changelogLines: extractChangelogLines(chosen.body),
+    };
+
+    releaseGlobalStore.__fazaReleaseCache = {
+      fetchedAt: Date.now(),
+      data,
+    };
+    res.setHeader('Cache-Control', 'public, max-age=300');
+    res.json(data);
+  } catch (err) {
+    if (cached) {
+      res.json(cached.data);
+      return;
+    }
+    res.status(200).json({
+      available: false,
+      tagName: null,
+      name: null,
+      prerelease: false,
+      publishedAt: null,
+      releaseUrl: `${FALLBACK_GITHUB_REPO_URL}/releases`,
+      apkName: null,
+      apkSizeBytes: null,
+      apkDownloadUrl: null,
+      downloadCount: null,
+      changelogLines: [],
+      error: err instanceof Error ? err.message : 'Unable to fetch GitHub release',
     });
   }
 });
