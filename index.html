@@ -653,6 +653,20 @@
         height: 56px;
       }
 
+      .icon-badge-photo {
+        background-color: #ffffff;
+        border: 1px solid var(--border-subtle);
+        padding: 8px;
+        overflow: hidden;
+      }
+
+      .icon-badge-photo-img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        border-radius: 9999px;
+      }
+
       /* Buttons */
       .btn-primary {
         display: inline-flex;
@@ -1174,6 +1188,8 @@
         font-family: var(--font-display);
         font-size: var(--text-btn-sm);
         font-weight: 600;
+        white-space: normal;
+        text-align: center;
       }
 
       .download-card-actions {
@@ -1237,11 +1253,54 @@
         border-bottom: 1px solid var(--divider);
       }
 
+      .release-changelog-body {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .changelog-heading {
+        font-family: var(--font-display);
+        font-size: var(--text-title-md);
+        line-height: 1.35;
+        font-weight: 700;
+        color: var(--ink);
+        margin-top: 4px;
+      }
+
+      .changelog-paragraph {
+        font-size: var(--text-body-md);
+        line-height: 1.65;
+        color: var(--ink-muted);
+        overflow-wrap: anywhere;
+      }
+
+      .changelog-paragraph strong,
+      .release-changelog-list li strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .changelog-inline-link {
+        color: var(--primary);
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        overflow-wrap: anywhere;
+      }
+
+      .changelog-divider {
+        border: 0;
+        border-top: 1px solid var(--divider);
+        margin: 4px 0;
+      }
+
       .release-changelog-list {
         display: flex;
         flex-direction: column;
         gap: 8px;
-        padding-left: 18px;
+        padding-left: 20px;
         list-style: disc;
       }
 
@@ -1249,6 +1308,7 @@
         font-size: var(--text-body-md);
         line-height: 1.6;
         color: var(--ink-muted);
+        overflow-wrap: anywhere;
       }
 
       .release-changelog-footer {
@@ -2386,8 +2446,12 @@
                 <div class="stack-sm">
                   <header class="download-head">
                     <div class="card-row-head">
-                      <span class="icon-badge" aria-hidden="true">
-                        <span class="material-symbols-outlined icon-md">code</span>
+                      <span class="icon-badge icon-badge-photo" aria-hidden="true">
+                        <img
+                          src="./assets/aistudio/github_65648ee6.png"
+                          alt=""
+                          class="icon-badge-photo-img"
+                        />
                       </span>
                       <h4 class="title-lg">Latest Release on GitHub</h4>
                     </div>
@@ -2408,7 +2472,6 @@
                     rel="noopener noreferrer"
                     class="btn-primary download-btn-full"
                   >
-                    <span class="material-symbols-outlined icon-md" aria-hidden="true">download</span>
                     <span id="github-download-label">Download on GitHub</span>
                   </a>
                   <button
@@ -2424,6 +2487,32 @@
                     </span>
                     <span id="toggle-changelog-label">View Release Changelog</span>
                   </button>
+                </footer>
+              </article>
+
+              <article class="download-card download-card-muted download-card-featured">
+                <div class="stack-sm">
+                  <header class="download-head">
+                    <div class="card-row-head">
+                      <span class="icon-badge" aria-hidden="true">
+                        <span class="material-symbols-outlined icon-md">shop</span>
+                      </span>
+                      <h4 class="title-lg">Google Play Store</h4>
+                    </div>
+                    <span class="download-meta download-meta-muted">Coming Soon</span>
+                  </header>
+                  <p class="body-md">
+                    FAZA Player is coming soon to Google Play. Until then, download the latest
+                    verified Android APK directly from GitHub above.
+                  </p>
+                </div>
+                <footer class="download-card-actions">
+                  <div class="download-coming-soon" aria-disabled="true">
+                    <span class="material-symbols-outlined icon-md" aria-hidden="true">
+                      schedule
+                    </span>
+                    <span>Coming Soon</span>
+                  </div>
                 </footer>
               </article>
             </div>
@@ -2453,7 +2542,7 @@
                   </span>
                 </a>
               </div>
-              <ul id="release-changelog-list" class="release-changelog-list"></ul>
+              <div id="release-changelog-body" class="release-changelog-body"></div>
             </div>
           </div>
 
@@ -3549,7 +3638,7 @@
         var changelogTitleEl = document.getElementById('release-changelog-title');
         var changelogMetaEl = document.getElementById('release-changelog-meta');
         var changelogLinkEl = document.getElementById('release-changelog-link');
-        var changelogListEl = document.getElementById('release-changelog-list');
+        var changelogBodyEl = document.getElementById('release-changelog-body');
 
         function formatApkMegabytes(bytes) {
           if (typeof bytes !== 'number' || !Number.isFinite(bytes) || bytes <= 0) return null;
@@ -3569,9 +3658,135 @@
                 .replace(/\*\*/g, '');
             })
             .filter(function (line) {
-              return Boolean(line) && !/^full changelog:/i.test(line);
-            })
-            .slice(0, 6);
+              return Boolean(line) && !/^---+$/.test(line);
+            });
+        }
+
+        function appendFormattedInlineText(parentEl, rawText) {
+          var tokenPattern = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\)|https?:\/\/[^\s<>()]+)/g;
+          var lastIndex = 0;
+          var match;
+
+          while ((match = tokenPattern.exec(rawText)) !== null) {
+            if (match.index > lastIndex) {
+              parentEl.appendChild(
+                document.createTextNode(rawText.slice(lastIndex, match.index))
+              );
+            }
+
+            var token = match[0];
+            if (token.startsWith('**') && token.endsWith('**')) {
+              var strong = document.createElement('strong');
+              strong.textContent = token.slice(2, -2);
+              parentEl.appendChild(strong);
+            } else if (token.startsWith('[')) {
+              var mdLink = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(token);
+              var safeMdUrl = mdLink ? sanitizeSafeHttpUrl(mdLink[2]) : null;
+              if (mdLink && safeMdUrl) {
+                var a = document.createElement('a');
+                a.href = safeMdUrl;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.className = 'changelog-inline-link';
+                a.textContent = mdLink[1];
+                parentEl.appendChild(a);
+              } else {
+                parentEl.appendChild(document.createTextNode(token));
+              }
+            } else {
+              var safeUrl = sanitizeSafeHttpUrl(token);
+              if (safeUrl) {
+                var linkEl = document.createElement('a');
+                linkEl.href = safeUrl;
+                linkEl.target = '_blank';
+                linkEl.rel = 'noopener noreferrer';
+                linkEl.className = 'changelog-inline-link';
+                linkEl.textContent = token;
+                parentEl.appendChild(linkEl);
+              } else {
+                parentEl.appendChild(document.createTextNode(token));
+              }
+            }
+
+            lastIndex = tokenPattern.lastIndex;
+          }
+
+          if (lastIndex < rawText.length) {
+            parentEl.appendChild(document.createTextNode(rawText.slice(lastIndex)));
+          }
+        }
+
+        function renderFullReleaseChangelog(container, release) {
+          if (!container) return;
+          container.textContent = '';
+
+          var rawBody = typeof release.body === 'string' ? release.body.trim() : '';
+          if (!rawBody && Array.isArray(release.changelogLines) && release.changelogLines.length > 0) {
+            rawBody = release.changelogLines
+              .map(function (line) {
+                return '- ' + line;
+              })
+              .join('\n');
+          }
+
+          if (!rawBody) {
+            var emptyP = document.createElement('p');
+            emptyP.className = 'changelog-paragraph';
+            emptyP.textContent =
+              'Official Android APK package (' +
+              (release.apkFileName || release.apkName || release.tagName) +
+              ') published on GitHub Releases.';
+            container.appendChild(emptyP);
+            return;
+          }
+
+          var rawLines = rawBody.split(/\r?\n/);
+          var currentList = null;
+
+          rawLines.forEach(function (line) {
+            var trimmed = line.trim();
+            if (!trimmed) {
+              currentList = null;
+              return;
+            }
+
+            if (/^(-{3,}|\*{3,}|_{3,})$/.test(trimmed)) {
+              currentList = null;
+              var hr = document.createElement('hr');
+              hr.className = 'changelog-divider';
+              container.appendChild(hr);
+              return;
+            }
+
+            var headingMatch = /^#{1,6}\s+(.+)$/.exec(trimmed);
+            if (headingMatch) {
+              currentList = null;
+              var headingEl = document.createElement('h5');
+              headingEl.className = 'changelog-heading';
+              appendFormattedInlineText(headingEl, headingMatch[1].trim());
+              container.appendChild(headingEl);
+              return;
+            }
+
+            var bulletMatch = /^(?:[-*•]|\d+[.)])\s+(.+)$/.exec(trimmed);
+            if (bulletMatch) {
+              if (!currentList) {
+                currentList = document.createElement('ul');
+                currentList.className = 'release-changelog-list';
+                container.appendChild(currentList);
+              }
+              var li = document.createElement('li');
+              appendFormattedInlineText(li, bulletMatch[1].trim());
+              currentList.appendChild(li);
+              return;
+            }
+
+            currentList = null;
+            var p = document.createElement('p');
+            p.className = 'changelog-paragraph';
+            appendFormattedInlineText(p, trimmed);
+            container.appendChild(p);
+          });
         }
 
         function normalizeClientGithubRelease(rawList) {
@@ -3603,6 +3818,7 @@
             apkFileName: apkAsset && typeof apkAsset.name === 'string' ? apkAsset.name : null,
             apkSizeBytes:
               apkAsset && typeof apkAsset.size === 'number' ? apkAsset.size : null,
+            body: typeof selected.body === 'string' ? selected.body : '',
             changelogLines: parseReleaseChangelogLines(selected.body || ''),
           };
         }
@@ -3659,22 +3875,7 @@
             }
           }
 
-          if (changelogListEl) {
-            changelogListEl.textContent = '';
-            var lines = Array.isArray(release.changelogLines) ? release.changelogLines : [];
-            if (lines.length === 0) {
-              lines = [
-                'Official Android APK package (' +
-                  (release.apkFileName || release.tagName) +
-                  ') published on GitHub Releases.',
-              ];
-            }
-            lines.forEach(function (line) {
-              var li = document.createElement('li');
-              li.textContent = line;
-              changelogListEl.appendChild(li);
-            });
-          }
+          renderFullReleaseChangelog(changelogBodyEl, release);
 
           if (toggleChangelogBtn) {
             toggleChangelogBtn.removeAttribute('hidden');
@@ -3691,6 +3892,9 @@
               toggleChangelogLabel.textContent = nextExpanded
                 ? 'Hide Release Changelog'
                 : 'View Release Changelog';
+            }
+            if (nextExpanded) {
+              changelogPanelEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
           });
         }

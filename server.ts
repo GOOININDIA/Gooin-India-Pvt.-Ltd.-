@@ -37,6 +37,7 @@ interface CachedGithubRelease {
     apkSizeBytes: number | null;
     apkDownloadUrl: string | null;
     downloadCount: number | null;
+    body: string;
     changelogLines: string[];
   };
 }
@@ -44,7 +45,7 @@ interface CachedGithubRelease {
 const RELEASE_CACHE_TTL_MS = 10 * 60 * 1000;
 const FALLBACK_GITHUB_REPO_URL = 'https://github.com/GOOININDIA/FAZA-Player';
 const releaseGlobalStore = globalThis as typeof globalThis & {
-  __fazaReleaseCache?: CachedGithubRelease;
+  __fazaReleaseCacheV2?: CachedGithubRelease;
 };
 
 function extractChangelogLines(rawBody: string | undefined): string[] {
@@ -52,20 +53,20 @@ function extractChangelogLines(rawBody: string | undefined): string[] {
   return rawBody
     .split(/\r?\n/)
     .map((line) => line.trim())
-    .filter((line) => /^[-*]\s+/.test(line))
+    .filter((line) => Boolean(line) && !/^---+$/.test(line))
     .map((line) =>
       line
-        .replace(/^[-*]\s+/, '')
-        .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
-        .replace(/\s+/g, ' ')
+        .replace(/^#{1,6}\s+/, '')
+        .replace(/^[-*•]\s+/, '')
+        .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1')
+        .replace(/\*\*/g, '')
         .trim(),
     )
-    .filter((line) => line.length >= 6 && !/^file:/i.test(line))
-    .slice(0, 8);
+    .filter(Boolean);
 }
 
 app.get('/api/release', async (_req, res) => {
-  const cached = releaseGlobalStore.__fazaReleaseCache;
+  const cached = releaseGlobalStore.__fazaReleaseCacheV2;
   if (cached && Date.now() - cached.fetchedAt < RELEASE_CACHE_TTL_MS) {
     res.setHeader('Cache-Control', 'public, max-age=300');
     res.json(cached.data);
@@ -120,9 +121,10 @@ app.get('/api/release', async (_req, res) => {
         apkSizeBytes: null,
         apkDownloadUrl: null,
         downloadCount: null,
+        body: '',
         changelogLines: [],
       };
-      releaseGlobalStore.__fazaReleaseCache = {
+      releaseGlobalStore.__fazaReleaseCacheV2 = {
         fetchedAt: Date.now(),
         data: emptyPayload,
       };
@@ -151,10 +153,11 @@ app.get('/api/release', async (_req, res) => {
         typeof apkAsset?.download_count === 'number'
           ? apkAsset.download_count
           : null,
+      body: typeof chosen.body === 'string' ? chosen.body : '',
       changelogLines: extractChangelogLines(chosen.body),
     };
 
-    releaseGlobalStore.__fazaReleaseCache = {
+    releaseGlobalStore.__fazaReleaseCacheV2 = {
       fetchedAt: Date.now(),
       data,
     };
