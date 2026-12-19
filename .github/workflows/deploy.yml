@@ -35,6 +35,9 @@ jobs:
           if [ -f Company.jpg ]; then
             cp Company.jpg _site/Company.jpg
           fi
+          if [ -f github.png ]; then
+            cp github.png _site/github.png
+          fi
           for f in 0*_preview.jpg; do
             if [ -f "$f" ]; then
               cp "$f" "_site/$f"
