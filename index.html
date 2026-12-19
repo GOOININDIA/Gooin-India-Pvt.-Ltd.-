@@ -942,7 +942,7 @@
         font-weight: 600;
       }
 
-      /* Testimonials & Reviews */
+      /* Google Reviews & Synchronization */
       .testimonials-top {
         display: flex;
         flex-direction: column;
@@ -950,26 +950,66 @@
         gap: 20px;
       }
 
+      .google-rating-panel {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 18px;
+        border-radius: 20px;
+        background-color: var(--surface-card);
+        border: 1px solid var(--border-subtle);
+        box-shadow: var(--shadow-card);
+      }
+
+      .google-brand-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font-display);
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .google-g-icon {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        display: inline-block;
+      }
+
+      .google-g-icon-sm {
+        width: 15px;
+        height: 15px;
+      }
+
       .testimonials-summary {
         display: inline-flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 12px;
+        gap: 10px;
       }
 
       .star-row {
         display: inline-flex;
         align-items: center;
         gap: 2px;
-        color: var(--primary);
+        color: #f4b400;
       }
 
       .star-row .material-symbols-outlined {
         font-size: 19px;
       }
 
+      .star-row .star-empty {
+        color: var(--ink-subtle);
+        opacity: 0.45;
+      }
+
       .rating-summary-text {
         display: inline-flex;
+        flex-wrap: wrap;
         align-items: center;
         gap: 8px;
         font-size: 14px;
@@ -980,6 +1020,37 @@
       .rating-summary-score {
         color: var(--ink);
         font-weight: 700;
+      }
+
+      .google-cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 18px 22px;
+        border-radius: 24px;
+        background-color: var(--surface-card);
+        border: 1px solid var(--border-subtle);
+        box-shadow: var(--shadow-card);
+      }
+
+      .google-cta-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .google-cta-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .btn-compact {
+        padding: 10px 20px;
+        font-size: 14px;
       }
 
       .testimonials-toolbar {
@@ -995,6 +1066,13 @@
         flex-wrap: wrap;
         align-items: center;
         gap: 12px;
+      }
+
+      .toolbar-right {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
       }
 
       .filter-bar {
@@ -1067,18 +1145,18 @@
         border-color: var(--primary);
       }
 
-      .write-review-btn {
+      .sync-btn {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
-        padding: 10px 20px;
+        gap: 6px;
+        padding: 9px 16px;
         border-radius: 9999px;
         background-color: var(--surface-card);
         border: 1px solid var(--border-strong);
         color: var(--ink);
         font-family: var(--font-display);
-        font-size: 14px;
-        line-height: 20px;
+        font-size: 13px;
+        line-height: 18px;
         font-weight: 600;
         white-space: nowrap;
         flex-shrink: 0;
@@ -1086,9 +1164,20 @@
         transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
       }
 
-      .write-review-btn:hover {
+      .sync-btn:hover:not(:disabled) {
         background-color: var(--primary-soft);
         border-color: var(--border-hover);
+      }
+
+      .sync-btn:disabled {
+        opacity: 0.65;
+        cursor: default;
+      }
+
+      .sync-meta-line {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--ink-subtle);
       }
 
       .testimonials-grid {
@@ -1139,12 +1228,48 @@
         text-wrap: pretty;
       }
 
+      .testimonial-quote-muted {
+        color: var(--ink-subtle);
+        font-style: italic;
+      }
+
+      .owner-reply-box {
+        padding: 12px 14px;
+        border-radius: 16px;
+        background-color: var(--surface-well);
+        border: 1px solid var(--border-subtle);
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .owner-reply-label {
+        font-family: var(--font-display);
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--primary);
+      }
+
+      .owner-reply-text {
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--ink-muted);
+      }
+
       .testimonial-footer {
         display: flex;
         align-items: center;
+        justify-content: space-between;
         gap: 12px;
         padding-top: 16px;
         border-top: 1px solid var(--divider);
+      }
+
+      .author-wrap {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
       }
 
       .author-avatar {
@@ -1160,6 +1285,14 @@
         font-size: 15px;
         font-weight: 700;
         flex-shrink: 0;
+        overflow: hidden;
+      }
+
+      .author-avatar-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
       }
 
       .author-info {
@@ -1175,6 +1308,9 @@
         line-height: 20px;
         font-weight: 600;
         color: var(--ink);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
 
       .author-context {
@@ -1183,7 +1319,18 @@
         color: var(--ink-muted);
       }
 
-      /* Empty State Card */
+      .google-source-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ink-muted);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      /* Empty State & Owner Sync Bar */
       .empty-state-card {
         grid-column: 1 / -1;
         padding: 48px 24px;
@@ -1211,105 +1358,38 @@
       .empty-state-copy {
         display: flex;
         flex-direction: column;
-        gap: 6px;
-        max-width: 42ch;
+        gap: 8px;
+        max-width: 52ch;
       }
 
-      /* Review Submission Panel */
-      .review-form-panel {
-        padding: 24px;
-        border-radius: 24px;
-        background-color: var(--surface-card);
-        border: 1px solid var(--border-strong);
-        box-shadow: var(--shadow-card);
+      .empty-state-actions {
         display: flex;
-        flex-direction: column;
-        gap: 20px;
-      }
-
-      .review-form-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-      }
-
-      .review-form-grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 16px;
-      }
-
-      .form-field {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-      }
-
-      .form-input,
-      .form-select,
-      .form-textarea {
-        width: 100%;
-        padding: 11px 14px;
-        border-radius: 14px;
-        background-color: var(--surface-well);
-        border: 1px solid var(--border-subtle);
-        color: var(--ink);
-        font-family: var(--font-body);
-        font-size: 14px;
-        line-height: 20px;
-        transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
-      }
-
-      .form-input:focus,
-      .form-select:focus,
-      .form-textarea:focus {
-        outline: none;
-        border-color: var(--primary);
-        background-color: var(--surface-card);
-      }
-
-      .form-textarea {
-        min-height: 92px;
-        resize: vertical;
-      }
-
-      .star-picker {
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-      }
-
-      .star-pick-btn {
-        display: inline-flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: center;
-        width: 38px;
-        height: 38px;
-        border-radius: 9999px;
-        color: var(--ink-subtle);
-        cursor: pointer;
-        transition: color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+        gap: 10px;
       }
 
-      .star-pick-btn:hover {
-        background-color: var(--primary-soft);
+      .sync-banner {
+        padding: 14px 18px;
+        border-radius: 18px;
+        background-color: var(--surface-well);
+        border: 1px solid var(--border-strong);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 13px;
+        line-height: 19px;
+        color: var(--ink-muted);
       }
 
-      .star-pick-btn.is-selected {
-        color: var(--primary);
-      }
-
-      .star-pick-btn .material-symbols-outlined {
-        font-size: 22px;
-        font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
-      }
-
-      .star-pick-btn:not(.is-selected) .material-symbols-outlined {
-        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-      }
-
-      .review-form-actions {
+      .owner-controls-bar {
+        padding: 16px 20px;
+        border-radius: 20px;
+        background-color: var(--surface-card-muted);
+        border: 1px solid var(--border-subtle);
         display: flex;
         flex-wrap: wrap;
         align-items: center;
@@ -1317,11 +1397,21 @@
         gap: 12px;
       }
 
-      .form-feedback {
+      .owner-controls-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .form-select-compact {
+        padding: 8px 12px;
+        border-radius: 12px;
+        background-color: var(--surface-card);
+        border: 1px solid var(--border-subtle);
+        color: var(--ink);
+        font-family: var(--font-body);
         font-size: 13px;
-        line-height: 18px;
-        color: var(--primary);
-        font-weight: 600;
       }
 
       /* About & Expressive Grouped Location Card */
@@ -2159,37 +2249,94 @@
         </div>
       </section>
 
-      <!-- 3. User Testimonials — FAZA Player Reviews -->
+      <!-- 3. Official Google Reviews — Synchronized from Google Business Profile -->
       <section id="reviews" class="section-border">
         <div class="container section-pad stack-xl">
           <div class="testimonials-top reveal-item">
             <div class="stack-sm">
-              <span class="section-kicker">User Reviews</span>
-              <h2 class="display-section">Trusted by FAZA Player Users</h2>
+              <span class="section-kicker">Verified Google Reviews</span>
+              <h2 class="display-section">Customer Reviews on Google</h2>
               <p class="body-lg">
-                Real feedback from Android listeners and movie watchers using FAZA Player every day.
+                Authentic feedback published by customers on Google and automatically synchronized
+                with our official Google Business Profile.
               </p>
             </div>
 
-            <div class="testimonials-summary" aria-label="Average user rating">
-              <div class="star-row" aria-hidden="true">
-                <span class="material-symbols-outlined icon-filled">star</span>
-                <span class="material-symbols-outlined icon-filled">star</span>
-                <span class="material-symbols-outlined icon-filled">star</span>
-                <span class="material-symbols-outlined icon-filled">star</span>
-                <span class="material-symbols-outlined icon-filled">star</span>
+            <div class="google-rating-panel" aria-label="Google Business Profile rating summary">
+              <div class="google-brand-badge">
+                <svg class="google-g-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="#4285F4"
+                    d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"
+                  ></path>
+                  <path
+                    fill="#34A853"
+                    d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"
+                  ></path>
+                  <path
+                    fill="#FBBC05"
+                    d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"
+                  ></path>
+                  <path
+                    fill="#EA4335"
+                    d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"
+                  ></path>
+                </svg>
+                <span>Google Reviews</span>
               </div>
-              <span id="reviews-summary-text" class="rating-summary-text tabular-nums">
-                <span class="rating-summary-score">4.8 / 5.0</span>
-                <span aria-hidden="true">·</span>
-                <span>6 community reviews</span>
-              </span>
+
+              <div class="testimonials-summary">
+                <div id="reviews-summary-stars" class="star-row" aria-hidden="true">
+                  <span class="material-symbols-outlined star-empty">star</span>
+                  <span class="material-symbols-outlined star-empty">star</span>
+                  <span class="material-symbols-outlined star-empty">star</span>
+                  <span class="material-symbols-outlined star-empty">star</span>
+                  <span class="material-symbols-outlined star-empty">star</span>
+                </div>
+                <span id="reviews-summary-text" class="rating-summary-text tabular-nums">
+                  <span>Loading Google reviews...</span>
+                </span>
+              </div>
             </div>
           </div>
 
+          <!-- Direct Google Review Submission & Read-All Banner -->
+          <div class="google-cta-row reveal-item">
+            <div class="google-cta-copy">
+              <h3 class="title-md">Share your experience directly on Google</h3>
+              <p class="body-sm">
+                Reviews are submitted and verified on Google, then automatically appear here after
+                synchronization.
+              </p>
+            </div>
+            <div class="google-cta-actions">
+              <a
+                id="read-all-google-btn"
+                href="https://g.page/r/CdNHcBhWIl0kEBI/review"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-secondary btn-compact"
+              >
+                <span class="material-symbols-outlined icon-md" aria-hidden="true">open_in_new</span>
+                <span>Read All Google Reviews</span>
+              </a>
+              <a
+                id="write-google-review-btn"
+                href="https://g.page/r/CdNHcBhWIl0kEBI/review"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary btn-primary-sm"
+              >
+                <span class="material-symbols-outlined icon-md" aria-hidden="true">rate_review</span>
+                <span>Write a Review on Google</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Filter, Search & Sync Controls -->
           <div class="testimonials-toolbar reveal-item">
             <div class="toolbar-left">
-              <div class="filter-bar" role="tablist" aria-label="Filter user reviews">
+              <div class="filter-bar" role="tablist" aria-label="Filter Google reviews by rating">
                 <button
                   type="button"
                   role="tab"
@@ -2203,37 +2350,28 @@
                   type="button"
                   role="tab"
                   aria-selected="false"
-                  data-review-filter="playback"
+                  data-review-filter="5"
                   class="filter-btn"
                 >
-                  4K Playback
+                  5 Stars
                 </button>
                 <button
                   type="button"
                   role="tab"
                   aria-selected="false"
-                  data-review-filter="themes"
+                  data-review-filter="4"
                   class="filter-btn"
                 >
-                  Themes &amp; UI
+                  4 Stars
                 </button>
                 <button
                   type="button"
                   role="tab"
                   aria-selected="false"
-                  data-review-filter="audio"
+                  data-review-filter="3_or_less"
                   class="filter-btn"
                 >
-                  Audio &amp; Tools
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  data-review-filter="mine"
-                  class="filter-btn"
-                >
-                  My Reviews
+                  3 Stars &amp; Below
                 </button>
               </div>
 
@@ -2242,151 +2380,76 @@
                 <input
                   id="review-search-input"
                   type="search"
-                  aria-label="Search user reviews"
-                  placeholder="Search reviews..."
+                  aria-label="Search Google reviews"
+                  placeholder="Search Google reviews..."
                   class="search-input"
                 />
               </div>
             </div>
 
-            <button
-              id="toggle-review-form-btn"
-              type="button"
-              aria-expanded="false"
-              aria-controls="review-form-panel"
-              class="write-review-btn"
-            >
-              <span class="material-symbols-outlined icon-md" aria-hidden="true">rate_review</span>
-              <span>Share Your Review</span>
+            <div class="toolbar-right">
+              <span id="reviews-sync-meta" class="sync-meta-line tabular-nums">
+                Auto-sync enabled
+              </span>
+              <button id="sync-reviews-btn" type="button" class="sync-btn">
+                <span class="material-symbols-outlined icon-sm" aria-hidden="true">sync</span>
+                <span>Refresh Reviews</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sync Notice Banner (shown only on API error / rate limit) -->
+          <div id="reviews-sync-banner" class="sync-banner" role="status" hidden>
+            <span id="reviews-sync-banner-text"></span>
+            <button id="reviews-reconnect-inline-btn" type="button" class="sync-btn" hidden>
+              <span class="material-symbols-outlined icon-sm" aria-hidden="true">link</span>
+              <span>Reconnect Google Profile</span>
             </button>
           </div>
 
-          <!-- Interactive Review Submission Panel -->
-          <form id="review-form-panel" class="review-form-panel" hidden novalidate>
-            <div class="review-form-header">
-              <div class="stack-xs">
-                <h3 class="title-lg">Share Your Experience With FAZA Player</h3>
-                <p class="body-sm">
-                  Tell other users how FAZA Player performs on your Android device.
-                </p>
-              </div>
-              <button
-                id="close-review-form-btn"
-                type="button"
-                class="icon-btn"
-                aria-label="Close review form"
-              >
-                <span class="material-symbols-outlined icon-md" aria-hidden="true">close</span>
-              </button>
-            </div>
-
-            <div class="review-form-grid">
-              <div class="form-field">
-                <label for="review-author" class="label-sm">Your Name</label>
-                <input
-                  id="review-author"
-                  type="text"
-                  required
-                  maxlength="60"
-                  placeholder="e.g., Arjun Sen"
-                  class="form-input"
-                />
-              </div>
-
-              <div class="form-field">
-                <label for="review-context" class="label-sm">Role &amp; Device</label>
-                <input
-                  id="review-context"
-                  type="text"
-                  required
-                  maxlength="70"
-                  placeholder="e.g., Video Editor · Galaxy S23"
-                  class="form-input"
-                />
-              </div>
-
-              <div class="form-field">
-                <label for="review-category" class="label-sm">Topic</label>
-                <select id="review-category" class="form-select">
-                  <option value="playback">4K Playback</option>
-                  <option value="themes">Themes &amp; UI</option>
-                  <option value="audio">Audio &amp; Tools</option>
-                </select>
-              </div>
-
-              <div class="form-field">
-                <span class="label-sm">Rating</span>
-                <div id="star-picker" class="star-picker" role="radiogroup" aria-label="Star rating">
-                  <button
-                    type="button"
-                    data-star="1"
-                    aria-label="1 star"
-                    class="star-pick-btn is-selected"
-                  >
-                    <span class="material-symbols-outlined" aria-hidden="true">star</span>
-                  </button>
-                  <button
-                    type="button"
-                    data-star="2"
-                    aria-label="2 stars"
-                    class="star-pick-btn is-selected"
-                  >
-                    <span class="material-symbols-outlined" aria-hidden="true">star</span>
-                  </button>
-                  <button
-                    type="button"
-                    data-star="3"
-                    aria-label="3 stars"
-                    class="star-pick-btn is-selected"
-                  >
-                    <span class="material-symbols-outlined" aria-hidden="true">star</span>
-                  </button>
-                  <button
-                    type="button"
-                    data-star="4"
-                    aria-label="4 stars"
-                    class="star-pick-btn is-selected"
-                  >
-                    <span class="material-symbols-outlined" aria-hidden="true">star</span>
-                  </button>
-                  <button
-                    type="button"
-                    data-star="5"
-                    aria-label="5 stars"
-                    class="star-pick-btn is-selected"
-                  >
-                    <span class="material-symbols-outlined" aria-hidden="true">star</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div class="form-field">
-              <label for="review-quote" class="label-sm">Your Review</label>
-              <textarea
-                id="review-quote"
-                required
-                maxlength="320"
-                placeholder="Share what changed for you after switching to FAZA Player..."
-                class="form-textarea"
-              ></textarea>
-            </div>
-
-            <div class="review-form-actions">
-              <span
-                id="review-form-feedback"
-                class="form-feedback"
-                role="status"
-                aria-live="polite"
-              ></span>
-              <button type="submit" class="btn-primary btn-primary-sm">
-                <span>Post Review</span>
-              </button>
-            </div>
-          </form>
-
-          <!-- Testimonials Grid & Empty States -->
+          <!-- Synchronized Google Reviews Grid & Empty States -->
           <div id="testimonials-grid" class="testimonials-grid"></div>
+
+          <!-- Discreet Business Profile Owner Sync Controls -->
+          <div id="gbp-owner-controls" class="owner-controls-bar">
+            <div class="owner-controls-group">
+              <span class="material-symbols-outlined icon-md" style="color: var(--primary)" aria-hidden="true">
+                verified_user
+              </span>
+              <div class="stack-xs">
+                <span id="gbp-owner-status-text" class="body-sm">
+                  Business Profile connection status
+                </span>
+                <span id="gbp-owner-resource-row" class="body-sm" style="color: var(--ink-subtle)" hidden>
+                  <span id="gbp-owner-resource-text"></span>
+                </span>
+              </div>
+            </div>
+            <div class="owner-controls-group">
+              <select
+                id="gbp-location-select"
+                aria-label="Select Google Business Profile location"
+                class="form-select-compact"
+                hidden
+              ></select>
+              <button id="gbp-copy-location-btn" type="button" class="sync-btn" hidden>
+                <span class="material-symbols-outlined icon-sm" aria-hidden="true">content_copy</span>
+                <span id="gbp-copy-location-label">Copy Location ID</span>
+              </button>
+              <button id="gbp-verify-btn" type="button" class="sync-btn" hidden>
+                <span class="material-symbols-outlined icon-sm" aria-hidden="true">fact_check</span>
+                <span>Verify Connection</span>
+              </button>
+              <button id="gbp-connect-btn" type="button" class="sync-btn">
+                <span class="material-symbols-outlined icon-sm" aria-hidden="true">account_circle</span>
+                <span>Connect Google Business Profile</span>
+              </button>
+              <button id="gbp-disconnect-btn" type="button" class="sync-btn" hidden>
+                <span class="material-symbols-outlined icon-sm" aria-hidden="true">link_off</span>
+                <span>Disconnect</span>
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -3052,79 +3115,74 @@
           });
         });
 
-        // 7. Customer Testimonials, Search, & Empty-State Screens
-        var REVIEWS_STORAGE_KEY = 'faza-player-custom-reviews';
-        var TOPIC_LABELS = {
-          playback: '4K Playback',
-          themes: 'Themes & UI',
-          audio: 'Audio & Tools',
+        // 7. Genuine Google Reviews Integration & Automatic Synchronization
+        var GOOGLE_REVIEW_LINK = 'https://g.page/r/CdNHcBhWIl0kEBI/review';
+        var CLIENT_POLL_INTERVAL_MS = 60 * 1000;
+
+        var testimonialsGrid = document.getElementById('testimonials-grid');
+        var summaryStarsEl = document.getElementById('reviews-summary-stars');
+        var summaryTextEl = document.getElementById('reviews-summary-text');
+        var filterButtons = document.querySelectorAll('[data-review-filter]');
+        var searchInput = document.getElementById('review-search-input');
+        var syncBtn = document.getElementById('sync-reviews-btn');
+        var syncMetaEl = document.getElementById('reviews-sync-meta');
+        var syncBannerEl = document.getElementById('reviews-sync-banner');
+        var syncBannerTextEl = document.getElementById('reviews-sync-banner-text');
+        var reconnectInlineBtn = document.getElementById('reviews-reconnect-inline-btn');
+        var writeGoogleBtn = document.getElementById('write-google-review-btn');
+        var readAllGoogleBtn = document.getElementById('read-all-google-btn');
+
+        var ownerStatusTextEl = document.getElementById('gbp-owner-status-text');
+        var ownerResourceRowEl = document.getElementById('gbp-owner-resource-row');
+        var ownerResourceTextEl = document.getElementById('gbp-owner-resource-text');
+        var ownerLocationSelectEl = document.getElementById('gbp-location-select');
+        var copyLocationBtn = document.getElementById('gbp-copy-location-btn');
+        var copyLocationLabel = document.getElementById('gbp-copy-location-label');
+        var verifyGbpBtn = document.getElementById('gbp-verify-btn');
+        var connectGbpBtn = document.getElementById('gbp-connect-btn');
+        var disconnectGbpBtn = document.getElementById('gbp-disconnect-btn');
+
+        var activeFilter = 'all';
+        var searchQuery = '';
+        var isLoadingReviews = true;
+        var isSyncingNow = false;
+        var oauthPopupRef = null;
+        var oauthPollTimer = null;
+
+        var reviewsPayload = {
+          configured: false,
+          connected: false,
+          businessTitle: 'GOOIN INDIA PVT. LTD. · FAZA Player',
+          averageRating: null,
+          totalReviewCount: 0,
+          reviews: [],
+          lastSyncedAt: null,
+          syncStatus: 'disconnected',
+          syncError: null,
+          writeReviewUrl: GOOGLE_REVIEW_LINK,
+          readAllReviewsUrl: GOOGLE_REVIEW_LINK,
         };
-        var BASE_REVIEWS = [
-          {
-            author: 'Anirban Chatterjee',
-            context: 'Filmmaker · Pixel 8 Pro',
-            category: 'playback',
-            rating: 5,
-            quote:
-              'My previous player dropped frames on 4K 60fps HEVC dailies. Switching to FAZA Player with hardware acceleration gave me instant scrubbing and zero stutter across two-hour timeline exports.',
-          },
-          {
-            author: 'Ritika Deshmukh',
-            context: 'UI Designer · OnePlus 12',
-            category: 'themes',
-            rating: 5,
-            quote:
-              'Most Android players feel cluttered with pop-ups and dated menus. FAZA Player feels clean from the first launch—custom themes match my phone and gesture brightness works effortlessly.',
-          },
-          {
-            author: 'Sandeep Kulkarni',
-            context: 'Engineering Student · Redmi Note 13',
-            category: 'audio',
-            rating: 5,
-            quote:
-              'Having local folders, dual-audio lecture tracks, and online music streaming in one lightweight app replaced two separate players on my phone and noticeably saved battery on commutes.',
-          },
-          {
-            author: 'Farhan Siddiqui',
-            context: 'Documentary Editor · Galaxy Tab S9',
-            category: 'playback',
-            rating: 5,
-            quote:
-              'Subtitle timing used to drift on large MKV reference cuts. FAZA Player locks audio and subtitles in sync right away, and frame-accurate swipe seeking saves time during client reviews.',
-          },
-          {
-            author: 'Meenakshi Iyer',
-            context: 'Podcast Producer · Nothing Phone (2)',
-            category: 'audio',
-            rating: 5,
-            quote:
-              'I organize both raw episode recordings and saved music playlists by folder. Background playback stays rock solid and the built-in utilities save me extra trips to file managers.',
-          },
-          {
-            author: 'Subhajit Mondal',
-            context: 'Android Enthusiast · Poco F6',
-            category: 'themes',
-            rating: 4,
-            quote:
-              'Replaced a heavy ad-supported player I had used for years. Folder scanning is near-instant and dark mode looks crisp at night without blinding overlays.',
-          },
-        ];
 
-        function loadCustomReviews() {
+        var authStatusPayload = {
+          configured: false,
+          connected: false,
+          isOwner: false,
+          businessTitle: null,
+          selectedLocationName: null,
+          locations: [],
+        };
+
+        function sanitizeSafeHttpUrl(raw) {
+          if (typeof raw !== 'string' || !raw.trim()) return null;
           try {
-            var raw = window.localStorage.getItem(REVIEWS_STORAGE_KEY);
-            if (!raw) return [];
-            var parsed = JSON.parse(raw);
-            return Array.isArray(parsed) ? parsed : [];
+            var parsed = new URL(raw.trim());
+            if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+              return parsed.toString();
+            }
+            return null;
           } catch (e) {
-            return [];
+            return null;
           }
-        }
-
-        function saveCustomReviews(list) {
-          try {
-            window.localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(list));
-          } catch (e) {}
         }
 
         function getInitials(name) {
@@ -3132,50 +3190,249 @@
             .trim()
             .split(/\s+/)
             .filter(Boolean);
-          if (parts.length === 0) return 'FP';
+          if (parts.length === 0) return 'G';
           if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
           return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
         }
 
-        var testimonialsGrid = document.getElementById('testimonials-grid');
-        var summaryTextEl = document.getElementById('reviews-summary-text');
-        var filterButtons = document.querySelectorAll('[data-review-filter]');
-        var searchInput = document.getElementById('review-search-input');
-        var activeFilter = 'all';
-        var searchQuery = '';
-        var customReviews = loadCustomReviews();
-
-        function getAllReviews() {
-          return customReviews
-            .map(function (r) {
-              return Object.assign({}, r, { isCustom: true });
-            })
-            .concat(BASE_REVIEWS);
+        function formatReviewDate(isoString) {
+          if (!isoString) return 'Google Review';
+          var d = new Date(isoString);
+          if (Number.isNaN(d.getTime())) return 'Google Review';
+          try {
+            return new Intl.DateTimeFormat(undefined, {
+              year: 'numeric',
+              month: 'short',
+              day: 'numeric',
+            }).format(d);
+          } catch (e) {
+            return d.toISOString().slice(0, 10);
+          }
         }
 
-        function renderSummary(allReviews) {
-          if (!summaryTextEl) return;
-          var total = allReviews.length;
-          var sum = allReviews.reduce(function (acc, item) {
-            return acc + Number(item.rating || 5);
-          }, 0);
-          var avg = total > 0 ? (sum / total).toFixed(1) : '5.0';
+        function formatSyncTime(isoString) {
+          if (!isoString) return '';
+          var d = new Date(isoString);
+          if (Number.isNaN(d.getTime())) return '';
+          var diffSec = Math.max(0, Math.floor((Date.now() - d.getTime()) / 1000));
+          if (diffSec < 60) return 'Synced just now';
+          var diffMin = Math.floor(diffSec / 60);
+          if (diffMin < 60) return 'Synced ' + diffMin + 'm ago';
+          var diffHr = Math.floor(diffMin / 60);
+          if (diffHr < 24) return 'Synced ' + diffHr + 'h ago';
+          return 'Synced ' + formatReviewDate(isoString);
+        }
 
-          summaryTextEl.textContent = '';
-          var scoreSpan = document.createElement('span');
-          scoreSpan.className = 'rating-summary-score';
-          scoreSpan.textContent = avg + ' / 5.0';
+        function createGoogleBadgeSvg(small) {
+          var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute('aria-hidden', 'true');
+          svg.setAttribute(
+            'class',
+            small ? 'google-g-icon google-g-icon-sm' : 'google-g-icon'
+          );
 
-          var sep = document.createElement('span');
-          sep.setAttribute('aria-hidden', 'true');
-          sep.textContent = '·';
+          var paths = [
+            {
+              fill: '#4285F4',
+              d: 'M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z',
+            },
+            {
+              fill: '#34A853',
+              d: 'M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z',
+            },
+            {
+              fill: '#FBBC05',
+              d: 'M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z',
+            },
+            {
+              fill: '#EA4335',
+              d: 'M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z',
+            },
+          ];
 
-          var countSpan = document.createElement('span');
-          countSpan.textContent = total + ' community reviews';
+          paths.forEach(function (p) {
+            var pathEl = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            pathEl.setAttribute('fill', p.fill);
+            pathEl.setAttribute('d', p.d);
+            svg.appendChild(pathEl);
+          });
 
-          summaryTextEl.appendChild(scoreSpan);
-          summaryTextEl.appendChild(sep);
-          summaryTextEl.appendChild(countSpan);
+          return svg;
+        }
+
+        function renderStarIcons(container, rating) {
+          if (!container) return;
+          container.textContent = '';
+          var numeric = typeof rating === 'number' ? rating : 0;
+          var rounded = Math.round(numeric);
+          for (var s = 1; s <= 5; s++) {
+            var starIcon = document.createElement('span');
+            if (s <= rounded) {
+              starIcon.className = 'material-symbols-outlined icon-filled';
+            } else {
+              starIcon.className = 'material-symbols-outlined star-empty';
+            }
+            starIcon.setAttribute('aria-hidden', 'true');
+            starIcon.textContent = 'star';
+            container.appendChild(starIcon);
+          }
+        }
+
+        function renderSummary() {
+          var writeUrl = sanitizeSafeHttpUrl(reviewsPayload.writeReviewUrl) || GOOGLE_REVIEW_LINK;
+          var readAllUrl =
+            sanitizeSafeHttpUrl(reviewsPayload.readAllReviewsUrl) || GOOGLE_REVIEW_LINK;
+          if (writeGoogleBtn) writeGoogleBtn.setAttribute('href', writeUrl);
+          if (readAllGoogleBtn) readAllGoogleBtn.setAttribute('href', readAllUrl);
+
+          if (summaryStarsEl) {
+            renderStarIcons(summaryStarsEl, reviewsPayload.averageRating || 0);
+          }
+
+          if (summaryTextEl) {
+            summaryTextEl.textContent = '';
+            if (isLoadingReviews) {
+              var loadingSpan = document.createElement('span');
+              loadingSpan.textContent = 'Loading Google reviews...';
+              summaryTextEl.appendChild(loadingSpan);
+            } else if (!reviewsPayload.connected) {
+              var disconnectedSpan = document.createElement('span');
+              disconnectedSpan.textContent = 'Awaiting Google Business Profile sync';
+              summaryTextEl.appendChild(disconnectedSpan);
+            } else if (
+              reviewsPayload.totalReviewCount > 0 &&
+              typeof reviewsPayload.averageRating === 'number'
+            ) {
+              var scoreSpan = document.createElement('span');
+              scoreSpan.className = 'rating-summary-score';
+              scoreSpan.textContent = reviewsPayload.averageRating.toFixed(1) + ' / 5.0';
+
+              var sep = document.createElement('span');
+              sep.setAttribute('aria-hidden', 'true');
+              sep.textContent = '·';
+
+              var countSpan = document.createElement('span');
+              countSpan.textContent =
+                reviewsPayload.totalReviewCount +
+                (reviewsPayload.totalReviewCount === 1
+                  ? ' Google review'
+                  : ' Google reviews');
+
+              summaryTextEl.appendChild(scoreSpan);
+              summaryTextEl.appendChild(sep);
+              summaryTextEl.appendChild(countSpan);
+            } else {
+              var emptySpan = document.createElement('span');
+              emptySpan.textContent = '0 Google reviews yet';
+              summaryTextEl.appendChild(emptySpan);
+            }
+          }
+
+          if (syncMetaEl) {
+            if (isSyncingNow) {
+              syncMetaEl.textContent = 'Synchronizing with Google...';
+            } else if (reviewsPayload.connected && reviewsPayload.lastSyncedAt) {
+              syncMetaEl.textContent =
+                formatSyncTime(reviewsPayload.lastSyncedAt) + ' · Auto-syncs every 5 min';
+            } else if (reviewsPayload.connected) {
+              syncMetaEl.textContent = 'Connected · Ready to sync';
+            } else {
+              syncMetaEl.textContent = 'Not connected';
+            }
+          }
+
+          if (syncBtn) {
+            syncBtn.disabled = isSyncingNow || !reviewsPayload.connected;
+          }
+
+          if (syncBannerEl && syncBannerTextEl) {
+            if (reviewsPayload.syncError) {
+              syncBannerEl.removeAttribute('hidden');
+              syncBannerTextEl.textContent = reviewsPayload.syncError;
+              if (reconnectInlineBtn) {
+                if (/reconnect|expired|revoked/i.test(reviewsPayload.syncError)) {
+                  reconnectInlineBtn.removeAttribute('hidden');
+                } else {
+                  reconnectInlineBtn.setAttribute('hidden', '');
+                }
+              }
+            } else {
+              syncBannerEl.setAttribute('hidden', '');
+            }
+          }
+        }
+
+        function renderOwnerControls() {
+          if (!ownerStatusTextEl || !connectGbpBtn || !disconnectGbpBtn || !ownerLocationSelectEl) {
+            return;
+          }
+
+          var connected = Boolean(authStatusPayload.connected || reviewsPayload.connected);
+          var isOwner = Boolean(authStatusPayload.isOwner);
+          var configured = Boolean(authStatusPayload.configured || reviewsPayload.configured);
+
+          if (connected) {
+            ownerStatusTextEl.textContent =
+              'Synced with Google Business Profile: ' +
+              (authStatusPayload.businessTitle || reviewsPayload.businessTitle);
+            connectGbpBtn.querySelector('span:last-child').textContent = isOwner
+              ? 'Switch Google Account'
+              : 'Owner Sign-In';
+          } else if (configured) {
+            ownerStatusTextEl.textContent =
+              'Owner action: Connect Google Business Profile to sync live Google reviews automatically.';
+            connectGbpBtn.querySelector('span:last-child').textContent =
+              'Connect Google Business Profile';
+          } else {
+            ownerStatusTextEl.textContent =
+              'Configure GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in Secrets to enable Google Business Profile sync.';
+            connectGbpBtn.querySelector('span:last-child').textContent =
+              'Connect Google Business Profile';
+          }
+
+          if (isOwner && connected) {
+            disconnectGbpBtn.removeAttribute('hidden');
+            if (verifyGbpBtn) verifyGbpBtn.removeAttribute('hidden');
+          } else {
+            disconnectGbpBtn.setAttribute('hidden', '');
+            if (verifyGbpBtn) verifyGbpBtn.setAttribute('hidden', '');
+          }
+
+          if (
+            isOwner &&
+            ownerResourceRowEl &&
+            ownerResourceTextEl &&
+            authStatusPayload.selectedLocationName
+          ) {
+            ownerResourceTextEl.textContent =
+              'GOOGLE_GBP_LOCATION_NAME: ' + authStatusPayload.selectedLocationName;
+            ownerResourceRowEl.removeAttribute('hidden');
+            if (copyLocationBtn) copyLocationBtn.removeAttribute('hidden');
+          } else if (ownerResourceRowEl) {
+            ownerResourceRowEl.setAttribute('hidden', '');
+            if (copyLocationBtn) copyLocationBtn.setAttribute('hidden', '');
+          }
+
+          if (
+            isOwner &&
+            Array.isArray(authStatusPayload.locations) &&
+            authStatusPayload.locations.length > 1
+          ) {
+            ownerLocationSelectEl.textContent = '';
+            authStatusPayload.locations.forEach(function (loc) {
+              var opt = document.createElement('option');
+              opt.value = loc.name;
+              opt.textContent = loc.storeCode ? loc.title + ' (' + loc.storeCode + ')' : loc.title;
+              if (loc.name === authStatusPayload.selectedLocationName) {
+                opt.selected = true;
+              }
+              ownerLocationSelectEl.appendChild(opt);
+            });
+            ownerLocationSelectEl.removeAttribute('hidden');
+          } else {
+            ownerLocationSelectEl.setAttribute('hidden', '');
+          }
         }
 
         function createEmptyState(options) {
@@ -3205,67 +3462,132 @@
           copy.appendChild(title);
           copy.appendChild(desc);
 
-          var cta = document.createElement('button');
-          cta.type = 'button';
-          cta.className = 'btn-secondary';
-          cta.style.padding = '10px 22px';
-          cta.textContent = options.ctaLabel;
-          cta.addEventListener('click', options.onAction);
+          var actions = document.createElement('div');
+          actions.className = 'empty-state-actions';
+
+          if (options.primaryLink) {
+            var linkBtn = document.createElement('a');
+            linkBtn.href = options.primaryLink.href;
+            linkBtn.target = '_blank';
+            linkBtn.rel = 'noopener noreferrer';
+            linkBtn.className = 'btn-primary btn-primary-sm';
+            linkBtn.textContent = options.primaryLink.label;
+            actions.appendChild(linkBtn);
+          }
+
+          if (options.secondaryButton) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'btn-secondary btn-compact';
+            btn.textContent = options.secondaryButton.label;
+            btn.addEventListener('click', options.secondaryButton.onClick);
+            actions.appendChild(btn);
+          }
 
           card.appendChild(ill);
           card.appendChild(copy);
-          card.appendChild(cta);
+          if (actions.childNodes.length > 0) {
+            card.appendChild(actions);
+          }
           return card;
         }
 
-        function renderTestimonials() {
+        function renderReviewsGrid() {
           if (!testimonialsGrid) return;
-          var allReviews = getAllReviews();
-          renderSummary(allReviews);
+          renderSummary();
+          renderOwnerControls();
+
+          testimonialsGrid.textContent = '';
+
+          if (isLoadingReviews) {
+            testimonialsGrid.appendChild(
+              createEmptyState({
+                icon: 'sync',
+                title: 'Loading Google Reviews',
+                description:
+                  'Checking the latest synchronized customer reviews from Google Business Profile.',
+              })
+            );
+            return;
+          }
+
+          var allReviews = Array.isArray(reviewsPayload.reviews) ? reviewsPayload.reviews : [];
+
+          if (!reviewsPayload.connected && allReviews.length === 0) {
+            testimonialsGrid.appendChild(
+              createEmptyState({
+                icon: 'reviews',
+                title: 'Google Business Profile Sync Not Connected Yet',
+                description:
+                  'Connect the official Google Business Profile below to automatically display live customer reviews here. Customers can leave a review on Google right away using the button below.',
+                primaryLink: {
+                  href: GOOGLE_REVIEW_LINK,
+                  label: 'Write a Review on Google',
+                },
+                secondaryButton: {
+                  label: 'Connect Google Business Profile',
+                  onClick: startGoogleConnectFlow,
+                },
+              })
+            );
+            return;
+          }
+
+          if (allReviews.length === 0) {
+            testimonialsGrid.appendChild(
+              createEmptyState({
+                icon: 'rate_review',
+                title: 'No Google Reviews Published Yet',
+                description:
+                  'Your Google Business Profile is connected. Once customers submit reviews on Google, they will appear here automatically after sync.',
+                primaryLink: {
+                  href: GOOGLE_REVIEW_LINK,
+                  label: 'Be the First to Review on Google',
+                },
+                secondaryButton: {
+                  label: 'Sync Now',
+                  onClick: function () {
+                    triggerManualSync();
+                  },
+                },
+              })
+            );
+            return;
+          }
 
           var q = searchQuery.trim().toLowerCase();
           var filtered = allReviews.filter(function (r) {
+            var stars = Number(r.starRating || 0);
             var matchesFilter =
               activeFilter === 'all'
                 ? true
-                : activeFilter === 'mine'
-                ? Boolean(r.isCustom)
-                : r.category === activeFilter;
+                : activeFilter === '5'
+                ? stars === 5
+                : activeFilter === '4'
+                ? stars === 4
+                : stars <= 3;
 
             if (!matchesFilter) return false;
             if (!q) return true;
             return (
-              String(r.author || '').toLowerCase().indexOf(q) !== -1 ||
-              String(r.context || '').toLowerCase().indexOf(q) !== -1 ||
-              String(r.quote || '').toLowerCase().indexOf(q) !== -1
+              String(r.reviewerName || '').toLowerCase().indexOf(q) !== -1 ||
+              String(r.comment || '').toLowerCase().indexOf(q) !== -1 ||
+              String((r.reviewReply && r.reviewReply.comment) || '')
+                .toLowerCase()
+                .indexOf(q) !== -1
             );
           });
 
-          testimonialsGrid.textContent = '';
-
           if (filtered.length === 0) {
-            if (activeFilter === 'mine' && !q) {
-              testimonialsGrid.appendChild(
-                createEmptyState({
-                  icon: 'rate_review',
-                  title: 'You have not shared a review yet',
-                  description:
-                    'Your feedback helps other Android users discover FAZA Player. Share how it performs on your device.',
-                  ctaLabel: 'Write Your First Review',
-                  onAction: function () {
-                    setReviewFormOpen(true);
-                  },
-                })
-              );
-            } else {
-              testimonialsGrid.appendChild(
-                createEmptyState({
-                  icon: 'search_off',
-                  title: 'No matching reviews found',
-                  description:
-                    'Try clearing your search term or switching back to all community reviews.',
-                  ctaLabel: 'Reset Filters',
-                  onAction: function () {
+            testimonialsGrid.appendChild(
+              createEmptyState({
+                icon: 'search_off',
+                title: 'No matching Google reviews found',
+                description:
+                  'Try clearing your search term or switching back to all ratings.',
+                secondaryButton: {
+                  label: 'Reset Filters',
+                  onClick: function () {
                     activeFilter = 'all';
                     searchQuery = '';
                     if (searchInput) searchInput.value = '';
@@ -3274,11 +3596,11 @@
                       btn.classList.toggle('is-active', isAll);
                       btn.setAttribute('aria-selected', String(isAll));
                     });
-                    renderTestimonials();
+                    renderReviewsGrid();
                   },
-                })
-              );
-            }
+                },
+              })
+            );
             return;
           }
 
@@ -3294,63 +3616,201 @@
 
             var stars = document.createElement('div');
             stars.className = 'star-row';
-            stars.setAttribute('aria-label', item.rating + ' out of 5 stars');
-            for (var s = 1; s <= 5; s++) {
-              var starIcon = document.createElement('span');
-              starIcon.className =
-                'material-symbols-outlined' + (s <= item.rating ? ' icon-filled' : '');
-              starIcon.setAttribute('aria-hidden', 'true');
-              starIcon.textContent = 'star';
-              stars.appendChild(starIcon);
-            }
+            stars.setAttribute('aria-label', item.starRating + ' out of 5 stars');
+            renderStarIcons(stars, item.starRating);
 
-            var topic = document.createElement('span');
-            topic.className = 'testimonial-meta tabular-nums';
-            topic.textContent =
-              (TOPIC_LABELS[item.category] || 'FAZA Player') +
-              ' · ' +
-              Number(item.rating).toFixed(1);
+            var dateEl = document.createElement('span');
+            dateEl.className = 'testimonial-meta tabular-nums';
+            dateEl.textContent = formatReviewDate(item.updateTime || item.createTime);
 
             top.appendChild(stars);
-            top.appendChild(topic);
+            top.appendChild(dateEl);
 
             var quote = document.createElement('p');
-            quote.className = 'testimonial-quote';
-            quote.textContent = '“' + item.quote + '”';
+            if (item.comment && String(item.comment).trim()) {
+              quote.className = 'testimonial-quote';
+              quote.textContent = item.comment;
+            } else {
+              quote.className = 'testimonial-quote testimonial-quote-muted';
+              quote.textContent = 'Rated ' + item.starRating + ' stars on Google.';
+            }
 
             bodyWrap.appendChild(top);
             bodyWrap.appendChild(quote);
 
+            if (item.reviewReply && item.reviewReply.comment) {
+              var replyBox = document.createElement('div');
+              replyBox.className = 'owner-reply-box';
+
+              var replyLabel = document.createElement('span');
+              replyLabel.className = 'owner-reply-label';
+              replyLabel.textContent = 'Response from GOOIN INDIA PVT. LTD.';
+
+              var replyText = document.createElement('p');
+              replyText.className = 'owner-reply-text';
+              replyText.textContent = item.reviewReply.comment;
+
+              replyBox.appendChild(replyLabel);
+              replyBox.appendChild(replyText);
+              bodyWrap.appendChild(replyBox);
+            }
+
             var footer = document.createElement('footer');
             footer.className = 'testimonial-footer';
 
+            var authorWrap = document.createElement('div');
+            authorWrap.className = 'author-wrap';
+
             var avatar = document.createElement('div');
             avatar.className = 'author-avatar';
-            avatar.setAttribute('aria-hidden', 'true');
-            avatar.textContent = getInitials(item.author);
+            var safePhotoUrl = sanitizeSafeHttpUrl(item.reviewerPhotoUrl);
+            if (safePhotoUrl) {
+              var img = document.createElement('img');
+              img.src = safePhotoUrl;
+              img.alt = item.reviewerName || 'Google Reviewer';
+              img.loading = 'lazy';
+              img.referrerPolicy = 'no-referrer';
+              img.className = 'author-avatar-img';
+              img.addEventListener('error', function () {
+                avatar.textContent = getInitials(item.reviewerName);
+              });
+              avatar.appendChild(img);
+            } else {
+              avatar.setAttribute('aria-hidden', 'true');
+              avatar.textContent = getInitials(item.reviewerName);
+            }
 
             var info = document.createElement('div');
             info.className = 'author-info';
 
             var nameEl = document.createElement('span');
             nameEl.className = 'author-name';
-            nameEl.textContent = item.author;
+            nameEl.textContent = item.reviewerName || 'Google User';
 
             var metaEl = document.createElement('span');
             metaEl.className = 'author-context';
-            metaEl.textContent = item.context;
+            metaEl.textContent = item.starRating + '.0 rating · Verified Google Review';
 
             info.appendChild(nameEl);
             info.appendChild(metaEl);
 
-            footer.appendChild(avatar);
-            footer.appendChild(info);
+            authorWrap.appendChild(avatar);
+            authorWrap.appendChild(info);
+
+            var googleSource = document.createElement('span');
+            googleSource.className = 'google-source-chip';
+            googleSource.appendChild(createGoogleBadgeSvg(true));
+            var sourceLabel = document.createElement('span');
+            sourceLabel.textContent = 'Google';
+            googleSource.appendChild(sourceLabel);
+
+            footer.appendChild(authorWrap);
+            footer.appendChild(googleSource);
 
             card.appendChild(bodyWrap);
             card.appendChild(footer);
             testimonialsGrid.appendChild(card);
           });
         }
+
+        async function fetchReviewsAndStatus() {
+          try {
+            var responses = await Promise.all([
+              fetch('/api/reviews', { credentials: 'include', cache: 'no-store' }),
+              fetch('/api/auth/status', { credentials: 'include', cache: 'no-store' }),
+            ]);
+            if (responses[0].ok) {
+              reviewsPayload = await responses[0].json();
+            } else {
+              reviewsPayload.syncError = 'Unable to load Google reviews from the server.';
+            }
+            if (responses[1].ok) {
+              authStatusPayload = await responses[1].json();
+            }
+          } catch (e) {
+            reviewsPayload.syncError =
+              'Live Google review synchronization requires the backend server to be running.';
+          } finally {
+            isLoadingReviews = false;
+            renderReviewsGrid();
+          }
+        }
+
+        async function triggerManualSync() {
+          if (isSyncingNow) return;
+          isSyncingNow = true;
+          renderSummary();
+          try {
+            var resp = await fetch('/api/reviews/sync', {
+              method: 'POST',
+              credentials: 'include',
+            });
+            if (resp.ok) {
+              reviewsPayload = await resp.json();
+            }
+          } catch (e) {
+            reviewsPayload.syncError = 'Failed to synchronize Google reviews right now.';
+          } finally {
+            isSyncingNow = false;
+            renderReviewsGrid();
+          }
+        }
+
+        function stopOAuthPolling() {
+          if (oauthPollTimer !== null) {
+            window.clearInterval(oauthPollTimer);
+            oauthPollTimer = null;
+          }
+        }
+
+        async function startGoogleConnectFlow() {
+          try {
+            var resp = await fetch('/api/auth/google/url', { credentials: 'include' });
+            var data = await resp.json();
+            if (!resp.ok || !data.url) {
+              reviewsPayload.syncError =
+                data.error ||
+                'Unable to start Google OAuth. Ensure GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET are configured.';
+              renderSummary();
+              return;
+            }
+
+            var popup = window.open(data.url, 'google_gbp_oauth', 'width=600,height=720');
+            if (!popup) {
+              reviewsPayload.syncError =
+                'Please allow popups for this site to connect your Google Business Profile.';
+              renderSummary();
+              return;
+            }
+
+            oauthPopupRef = popup;
+            stopOAuthPolling();
+            oauthPollTimer = window.setInterval(function () {
+              if (!popup.closed) return;
+              stopOAuthPolling();
+              oauthPopupRef = null;
+              fetchReviewsAndStatus();
+            }, 500);
+          } catch (e) {
+            reviewsPayload.syncError = 'Failed to start Google Business Profile authentication.';
+            renderSummary();
+          }
+        }
+
+        window.addEventListener('message', function (event) {
+          if (event.origin !== window.location.origin) return;
+          if (!oauthPopupRef || event.source !== oauthPopupRef) return;
+          if (event.data && event.data.type === 'OAUTH_AUTH_SUCCESS') {
+            stopOAuthPolling();
+            oauthPopupRef = null;
+            fetchReviewsAndStatus();
+          } else if (event.data && event.data.type === 'OAUTH_AUTH_ERROR') {
+            stopOAuthPolling();
+            oauthPopupRef = null;
+            reviewsPayload.syncError = event.data.error || 'Google authentication failed.';
+            renderSummary();
+          }
+        });
 
         filterButtons.forEach(function (btn) {
           btn.addEventListener('click', function () {
@@ -3360,113 +3820,124 @@
               other.classList.toggle('is-active', selected);
               other.setAttribute('aria-selected', String(selected));
             });
-            renderTestimonials();
+            renderReviewsGrid();
           });
         });
 
         if (searchInput) {
           searchInput.addEventListener('input', function () {
             searchQuery = searchInput.value || '';
-            renderTestimonials();
+            renderReviewsGrid();
           });
         }
 
-        var toggleFormBtn = document.getElementById('toggle-review-form-btn');
-        var closeFormBtn = document.getElementById('close-review-form-btn');
-        var reviewForm = document.getElementById('review-form-panel');
-        var authorInput = document.getElementById('review-author');
-        var contextInput = document.getElementById('review-context');
-        var categorySelect = document.getElementById('review-category');
-        var quoteInput = document.getElementById('review-quote');
-        var formFeedback = document.getElementById('review-form-feedback');
-        var starPickerBtns = document.querySelectorAll('#star-picker .star-pick-btn');
-        var selectedRating = 5;
+        if (syncBtn) {
+          syncBtn.addEventListener('click', triggerManualSync);
+        }
 
-        function updateStarPicker(rating) {
-          selectedRating = rating;
-          starPickerBtns.forEach(function (btn) {
-            var val = Number(btn.getAttribute('data-star'));
-            btn.classList.toggle('is-selected', val <= rating);
+        if (connectGbpBtn) {
+          connectGbpBtn.addEventListener('click', startGoogleConnectFlow);
+        }
+
+        if (reconnectInlineBtn) {
+          reconnectInlineBtn.addEventListener('click', startGoogleConnectFlow);
+        }
+
+        if (copyLocationBtn && copyLocationLabel) {
+          copyLocationBtn.addEventListener('click', function () {
+            var val = authStatusPayload.selectedLocationName;
+            if (!val || !navigator.clipboard || !navigator.clipboard.writeText) return;
+            navigator.clipboard
+              .writeText(val)
+              .then(function () {
+                copyLocationLabel.textContent = 'Copied Location ID';
+                window.setTimeout(function () {
+                  copyLocationLabel.textContent = 'Copy Location ID';
+                }, 2000);
+              })
+              .catch(function () {});
           });
         }
 
-        starPickerBtns.forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            var val = Number(btn.getAttribute('data-star')) || 5;
-            updateStarPicker(val);
-          });
-        });
-
-        function setReviewFormOpen(open) {
-          if (!reviewForm || !toggleFormBtn) return;
-          if (open) {
-            reviewForm.removeAttribute('hidden');
-            toggleFormBtn.setAttribute('aria-expanded', 'true');
-            if (authorInput) authorInput.focus();
-          } else {
-            reviewForm.setAttribute('hidden', '');
-            toggleFormBtn.setAttribute('aria-expanded', 'false');
-          }
-        }
-
-        if (toggleFormBtn && reviewForm) {
-          toggleFormBtn.addEventListener('click', function () {
-            setReviewFormOpen(reviewForm.hasAttribute('hidden'));
-          });
-        }
-
-        if (closeFormBtn) {
-          closeFormBtn.addEventListener('click', function () {
-            setReviewFormOpen(false);
-          });
-        }
-
-        if (reviewForm) {
-          reviewForm.addEventListener('submit', function (event) {
-            event.preventDefault();
-            var author = authorInput ? authorInput.value.trim() : '';
-            var context = contextInput ? contextInput.value.trim() : '';
-            var category = categorySelect ? categorySelect.value : 'playback';
-            var quote = quoteInput ? quoteInput.value.trim() : '';
-
-            if (author.length < 2 || context.length < 2 || quote.length < 12) {
-              if (formFeedback) {
-                formFeedback.textContent =
-                  'Please enter your name, device/role, and a brief review (at least 12 characters).';
-              }
-              return;
-            }
-
-            var newReview = {
-              author: author,
-              context: context,
-              category: category,
-              rating: selectedRating,
-              quote: quote,
-            };
-
-            customReviews.unshift(newReview);
-            saveCustomReviews(customReviews);
-
-            if (activeFilter !== 'all' && activeFilter !== 'mine' && activeFilter !== category) {
-              activeFilter = 'all';
-              filterButtons.forEach(function (btn) {
-                var isAll = btn.getAttribute('data-review-filter') === 'all';
-                btn.classList.toggle('is-active', isAll);
-                btn.setAttribute('aria-selected', String(isAll));
+        if (verifyGbpBtn) {
+          verifyGbpBtn.addEventListener('click', async function () {
+            if (isSyncingNow) return;
+            isSyncingNow = true;
+            renderSummary();
+            try {
+              var resp = await fetch('/api/reviews/verify', {
+                method: 'POST',
+                credentials: 'include',
               });
-            }
-
-            renderTestimonials();
-            reviewForm.reset();
-            updateStarPicker(5);
-            if (formFeedback) {
-              formFeedback.textContent = 'Thank you — your review is now live above.';
+              var result = await resp.json();
+              if (resp.ok && result.ok) {
+                await fetchReviewsAndStatus();
+                if (ownerStatusTextEl) {
+                  ownerStatusTextEl.textContent =
+                    'Verified live connection (' +
+                    (result.totalReviewCount || 0) +
+                    ' Google reviews retrieved).';
+                }
+              } else {
+                reviewsPayload.syncError =
+                  result.syncError || result.error || 'Connection verification failed.';
+                renderSummary();
+              }
+            } catch (e) {
+              reviewsPayload.syncError = 'Unable to verify Google Business Profile connection.';
+              renderSummary();
+            } finally {
+              isSyncingNow = false;
+              renderSummary();
             }
           });
         }
 
-        renderTestimonials();
+        if (disconnectGbpBtn) {
+          disconnectGbpBtn.addEventListener('click', async function () {
+            try {
+              var resp = await fetch('/api/auth/logout', {
+                method: 'POST',
+                credentials: 'include',
+              });
+              if (resp.ok) {
+                await fetchReviewsAndStatus();
+              }
+            } catch (e) {}
+          });
+        }
+
+        if (ownerLocationSelectEl) {
+          ownerLocationSelectEl.addEventListener('change', async function () {
+            var locationName = ownerLocationSelectEl.value;
+            if (!locationName) return;
+            isSyncingNow = true;
+            renderSummary();
+            try {
+              var resp = await fetch('/api/reviews/select-location', {
+                method: 'POST',
+                credentials: 'include',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ locationName: locationName }),
+              });
+              if (resp.ok) {
+                await fetchReviewsAndStatus();
+              }
+            } catch (e) {
+            } finally {
+              isSyncingNow = false;
+              renderSummary();
+            }
+          });
+        }
+
+        window.setInterval(function () {
+          if (document.visibilityState === 'visible') {
+            fetchReviewsAndStatus();
+          }
+        }, CLIENT_POLL_INTERVAL_MS);
+
+        fetchReviewsAndStatus();
       })();
     </script>
   </body>
