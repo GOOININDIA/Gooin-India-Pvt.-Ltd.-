@@ -427,6 +427,74 @@
       main {
         flex: 1;
         min-width: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .screen-view {
+        flex: 1;
+        width: 100%;
+      }
+
+      @keyframes screenEnter {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .screen-view.is-screen-entering {
+        animation: screenEnter 260ms var(--ease-out) forwards;
+      }
+
+      .subscreen-back-bar {
+        width: 100%;
+        padding-top: clamp(1rem, 0.85rem + 0.65vw, 1.5rem);
+        padding-bottom: 0;
+      }
+
+      .subscreen-back-row {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+      }
+
+      .back-home-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45em;
+        max-width: 100%;
+        padding: clamp(0.45rem, 0.4rem + 0.18vw, 0.55rem)
+          clamp(0.875rem, 0.75rem + 0.4vw, 1.125rem);
+        border-radius: 9999px;
+        background-color: var(--surface-card);
+        border: 1px solid var(--border-strong);
+        color: var(--ink);
+        font-family: var(--font-display);
+        font-size: var(--text-btn-sm);
+        line-height: 1.35;
+        font-weight: 600;
+        text-align: center;
+        white-space: normal;
+        box-shadow: var(--shadow-card);
+        transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out),
+          color 180ms var(--ease-out), transform 180ms var(--ease-out);
+      }
+
+      .back-home-btn:hover {
+        background-color: var(--primary-soft);
+        border-color: var(--border-hover);
+        color: var(--on-primary-soft);
+        transform: translateX(-2px);
+      }
+
+      .screen-view.section-band .section-pad {
+        padding-top: clamp(1.375rem, 1.05rem + 1.4vw, 2.25rem);
       }
 
       .section-border {
@@ -1047,11 +1115,19 @@
 
       /* Download Channels */
       .download-block {
-        padding-top: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
-        border-top: 1px solid var(--divider);
         display: flex;
         flex-direction: column;
         gap: clamp(1.125rem, 0.9rem + 0.8vw, 1.5rem);
+      }
+
+      .product-cta-bar {
+        padding-top: clamp(1.5rem, 1.2rem + 0.9vw, 2rem);
+        border-top: 1px solid var(--divider);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
       }
 
       .download-grid {
@@ -1285,296 +1361,6 @@
         color: var(--ink-muted);
       }
 
-      /* Google Reviews & Synchronization */
-      .testimonials-top {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        gap: 20px;
-      }
-
-      .google-rating-panel {
-        display: inline-flex;
-        flex-wrap: wrap;
-        align-items: center;
-        max-width: 100%;
-        gap: 10px 14px;
-        padding: clamp(0.625rem, 0.55rem + 0.3vw, 0.75rem)
-          clamp(0.875rem, 0.75rem + 0.5vw, 1.125rem);
-        border-radius: 20px;
-        background-color: var(--surface-card);
-        border: 1px solid var(--border-subtle);
-        box-shadow: var(--shadow-card);
-      }
-
-      .google-brand-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font-family: var(--font-display);
-        font-size: var(--text-body-sm);
-        font-weight: 700;
-        color: var(--ink);
-      }
-
-      .google-g-icon {
-        width: 18px;
-        height: 18px;
-        flex-shrink: 0;
-        display: inline-block;
-      }
-
-      .google-g-icon-sm {
-        width: 15px;
-        height: 15px;
-      }
-
-      .testimonials-summary {
-        display: inline-flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 10px;
-      }
-
-      .star-row {
-        display: inline-flex;
-        align-items: center;
-        gap: 2px;
-        color: #f4b400;
-      }
-
-      .star-row .material-symbols-outlined {
-        font-size: clamp(1.05rem, 0.98rem + 0.25vw, 1.2rem);
-      }
-
-      .star-row .star-empty {
-        color: var(--ink-subtle);
-        opacity: 0.45;
-      }
-
-      .rating-summary-text {
-        display: inline-flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 6px 8px;
-        font-size: var(--text-body-md);
-        line-height: 1.4;
-        color: var(--ink-muted);
-      }
-
-      .rating-summary-score {
-        color: var(--ink);
-        font-weight: 700;
-      }
-
-      .google-cta-row {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 14px;
-        padding: clamp(1rem, 0.85rem + 0.5vw, 1.125rem) var(--pad-card);
-        border-radius: 24px;
-        background-color: var(--surface-card);
-        border: 1px solid var(--border-subtle);
-        box-shadow: var(--shadow-card);
-      }
-
-      .google-cta-copy {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-        min-width: 0;
-        flex: 1 1 240px;
-      }
-
-      .google-cta-actions {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 10px;
-        max-width: 100%;
-      }
-
-      .btn-compact {
-        padding: clamp(0.5625rem, 0.5rem + 0.25vw, 0.625rem)
-          clamp(1rem, 0.85rem + 0.6vw, 1.25rem);
-        font-size: var(--text-btn-sm);
-      }
-
-      .testimonials-toolbar {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 14px;
-      }
-
-      .toolbar-left {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 12px;
-        min-width: 0;
-        flex: 1 1 280px;
-      }
-
-      .toolbar-right {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 10px;
-      }
-
-      .filter-bar {
-        display: inline-flex;
-        flex-wrap: wrap;
-        align-items: center;
-        max-width: 100%;
-        gap: 4px;
-        padding: 4px;
-        border-radius: 16px;
-        background-color: var(--surface-well);
-        border: 1px solid var(--border-subtle);
-      }
-
-      .filter-btn {
-        max-width: 100%;
-        min-width: 0;
-        padding: clamp(0.4rem, 0.36rem + 0.16vw, 0.5rem)
-          clamp(0.625rem, 0.5rem + 0.45vw, 0.875rem);
-        border-radius: 12px;
-        font-size: var(--text-body-sm);
-        line-height: 1.35;
-        font-weight: 600;
-        color: var(--ink-muted);
-        white-space: nowrap;
-        flex-shrink: 0;
-        cursor: pointer;
-        transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out),
-          box-shadow 180ms var(--ease-out);
-      }
-
-      .filter-btn:hover {
-        color: var(--ink);
-      }
-
-      .filter-btn.is-active {
-        background-color: var(--surface-card);
-        color: var(--primary);
-        box-shadow: 0 1px 3px rgba(27, 23, 32, 0.08);
-      }
-
-      .search-box {
-        position: relative;
-        display: inline-flex;
-        align-items: center;
-        width: 100%;
-        max-width: 100%;
-      }
-
-      .search-box .material-symbols-outlined {
-        position: absolute;
-        left: 12px;
-        color: var(--ink-subtle);
-        pointer-events: none;
-      }
-
-      .search-input {
-        width: 100%;
-        padding: 9px 14px 9px 38px;
-        border-radius: 9999px;
-        background-color: var(--surface-card);
-        border: 1px solid var(--border-subtle);
-        color: var(--ink);
-        font-family: var(--font-body);
-        font-size: var(--text-body-md);
-        line-height: 1.4;
-        transition: border-color 180ms var(--ease-out);
-      }
-
-      .search-input::placeholder {
-        color: var(--ink-subtle);
-      }
-
-      .search-input:focus {
-        outline: none;
-        border-color: var(--primary);
-      }
-
-      .sync-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        max-width: 100%;
-        padding: clamp(0.475rem, 0.43rem + 0.18vw, 0.5625rem)
-          clamp(0.875rem, 0.75rem + 0.4vw, 1rem);
-        border-radius: 9999px;
-        background-color: var(--surface-card);
-        border: 1px solid var(--border-strong);
-        color: var(--ink);
-        font-family: var(--font-display);
-        font-size: var(--text-btn-sm);
-        line-height: 1.35;
-        font-weight: 600;
-        white-space: normal;
-        text-align: center;
-        cursor: pointer;
-        transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
-      }
-
-      .sync-btn:hover:not(:disabled) {
-        background-color: var(--primary-soft);
-        border-color: var(--border-hover);
-      }
-
-      .sync-btn:disabled {
-        opacity: 0.65;
-        cursor: default;
-      }
-
-      .sync-meta-line {
-        font-size: var(--text-body-sm);
-        line-height: 1.4;
-        color: var(--ink-subtle);
-      }
-
-      .sync-btn.is-syncing .material-symbols-outlined {
-        animation: syncIconSpin 900ms linear infinite;
-      }
-
-      @keyframes syncIconSpin {
-        from {
-          transform: rotate(0deg);
-        }
-        to {
-          transform: rotate(360deg);
-        }
-      }
-
-      @keyframes reviewCardEnter {
-        from {
-          opacity: 0;
-          transform: translateY(14px) scale(0.985);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0) scale(1);
-        }
-      }
-
-      @keyframes reviewCardSyncedGlow {
-        0% {
-          border-color: var(--primary);
-          box-shadow: 0 0 0 3px var(--primary-soft), var(--shadow-card);
-        }
-        100% {
-          border-color: var(--border-subtle);
-          box-shadow: var(--shadow-card);
-        }
-      }
-
       @keyframes emptyStateEnter {
         from {
           opacity: 0;
@@ -1584,230 +1370,6 @@
           opacity: 1;
           transform: translateY(0);
         }
-      }
-
-      .testimonials-grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 16px;
-        align-items: stretch;
-      }
-
-      .testimonial-card {
-        height: 100%;
-        min-width: 0;
-        padding: var(--pad-card);
-        border-radius: 24px;
-        background-color: var(--surface-card);
-        border: 1px solid var(--border-subtle);
-        box-shadow: var(--shadow-card);
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        gap: clamp(1rem, 0.85rem + 0.5vw, 1.25rem);
-        transition: transform 200ms var(--ease-out), border-color 200ms var(--ease-out),
-          box-shadow 200ms var(--ease-out);
-      }
-
-      .testimonial-card.is-entering {
-        opacity: 0;
-        animation: reviewCardEnter 460ms var(--ease-out) var(--review-enter-delay, 0ms) forwards;
-      }
-
-      .testimonial-card.is-entering.is-newly-synced {
-        animation:
-          reviewCardEnter 520ms var(--ease-out) var(--review-enter-delay, 0ms) forwards,
-          reviewCardSyncedGlow 1600ms var(--ease-out) var(--review-enter-delay, 0ms);
-      }
-
-      .testimonial-card:hover {
-        transform: translateY(-2px);
-        border-color: var(--border-hover);
-      }
-
-      .testimonial-top {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 6px 12px;
-      }
-
-      .testimonial-meta {
-        font-size: var(--text-label-sm);
-        line-height: 1.35;
-        font-weight: 600;
-        color: var(--ink-subtle);
-        white-space: nowrap;
-      }
-
-      .testimonial-quote {
-        font-size: var(--text-body-md);
-        line-height: 1.65;
-        color: var(--ink);
-        text-wrap: pretty;
-      }
-
-      .testimonial-quote-muted {
-        color: var(--ink-subtle);
-        font-style: italic;
-      }
-
-      .owner-reply-box {
-        padding: 12px 14px;
-        border-radius: 16px;
-        background-color: var(--surface-well);
-        border: 1px solid var(--border-subtle);
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-      }
-
-      .owner-reply-label {
-        font-family: var(--font-display);
-        font-size: var(--text-label-sm);
-        font-weight: 700;
-        color: var(--primary);
-      }
-
-      .owner-reply-text {
-        font-size: var(--text-body-sm);
-        line-height: 1.55;
-        color: var(--ink-muted);
-      }
-
-      .testimonial-footer {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px 12px;
-        padding-top: 16px;
-        border-top: 1px solid var(--divider);
-      }
-
-      .author-wrap {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        min-width: 0;
-        flex: 1 1 140px;
-      }
-
-      .author-avatar {
-        width: 40px;
-        height: 40px;
-        border-radius: 9999px;
-        background-color: var(--primary-soft);
-        color: var(--primary);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-family: var(--font-display);
-        font-size: var(--text-body-md);
-        font-weight: 700;
-        flex-shrink: 0;
-        overflow: hidden;
-      }
-
-      .author-avatar-img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-      }
-
-      .author-info {
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
-        min-width: 0;
-      }
-
-      .author-name {
-        font-family: var(--font-display);
-        font-size: var(--text-body-md);
-        line-height: 1.35;
-        font-weight: 600;
-        color: var(--ink);
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-
-      .author-context {
-        font-size: var(--text-body-sm);
-        line-height: 1.38;
-        color: var(--ink-muted);
-      }
-
-      .google-source-chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        font-size: var(--text-label-sm);
-        font-weight: 600;
-        color: var(--ink-muted);
-        white-space: nowrap;
-        flex-shrink: 0;
-      }
-
-      /* Empty State */
-      .empty-state-card {
-        grid-column: 1 / -1;
-        min-width: 0;
-        padding: clamp(2rem, 1.5rem + 2vw, 3rem) var(--pad-card);
-        border-radius: 28px;
-        background-color: var(--surface-card);
-        border: 1px dashed var(--border-strong);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        gap: 16px;
-        animation: emptyStateEnter 380ms var(--ease-out) forwards;
-      }
-
-      .empty-state-illustration {
-        width: clamp(3.75rem, 3.25rem + 1.5vw, 4.5rem);
-        height: clamp(3.75rem, 3.25rem + 1.5vw, 4.5rem);
-        border-radius: 24px;
-        background-color: var(--primary-soft);
-        color: var(--primary);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .empty-state-copy {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        max-width: 52ch;
-      }
-
-      .empty-state-actions {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        max-width: 100%;
-      }
-
-      .sync-banner {
-        padding: 14px 18px;
-        border-radius: 18px;
-        background-color: var(--surface-well);
-        border: 1px solid var(--border-strong);
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        font-size: var(--text-body-sm);
-        line-height: 1.45;
-        color: var(--ink-muted);
       }
 
       /* About & Expressive Grouped Location Card */
@@ -2016,7 +1578,7 @@
 
       .footer-inner {
         padding-top: clamp(2.5rem, 2rem + 1.8vw, 3.5rem);
-        padding-bottom: clamp(2.25rem, 1.85rem + 1.5vw, 3rem);
+        padding-bottom: clamp(5.5rem, 5rem + 2vw, 6.75rem);
       }
 
       .footer-grid {
@@ -2163,6 +1725,226 @@
         text-align: center;
       }
 
+      /* Floating Rounded Bottom Tab Bar */
+      @keyframes dockFloatIn {
+        from {
+          opacity: 0;
+          transform: translate(-50%, 18px) scale(0.96);
+        }
+        to {
+          opacity: 1;
+          transform: translate(-50%, 0) scale(1);
+        }
+      }
+
+      @keyframes tabIconPop {
+        0% {
+          transform: scale(0.86);
+        }
+        55% {
+          transform: scale(1.18);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      .bottom-tab-dock {
+        position: fixed;
+        left: 50%;
+        bottom: max(12px, env(safe-area-inset-bottom, 12px));
+        transform: translateX(-50%);
+        z-index: 60;
+        width: max-content;
+        max-width: calc(100vw - 16px);
+        padding: 5px;
+        border-radius: 9999px;
+        background-color: var(--surface-drawer);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid var(--border-strong);
+        box-shadow: 0 12px 32px -8px rgba(27, 23, 32, 0.24),
+          0 2px 8px rgba(108, 31, 140, 0.14);
+        animation: dockFloatIn 420ms var(--ease-out) forwards;
+      }
+
+      .bottom-tab-track {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 2px;
+      }
+
+      .bottom-tab-pill {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        border-radius: 9999px;
+        background-color: var(--primary);
+        box-shadow: var(--shadow-cta);
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0;
+        transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+          width 360ms cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 200ms var(--ease-out);
+      }
+
+      .bottom-tab-pill.is-visible {
+        opacity: 1;
+      }
+
+      .bottom-tab-item {
+        position: relative;
+        z-index: 1;
+        flex: 1 1 0;
+        min-width: 0;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        padding: 6px clamp(0.45rem, 0.25rem + 0.9vw, 0.75rem);
+        border-radius: 9999px;
+        color: var(--ink-muted);
+        font-family: var(--font-display);
+        text-align: center;
+        cursor: pointer;
+        user-select: none;
+        transition: color 220ms var(--ease-out), transform 160ms var(--ease-out);
+      }
+
+      .bottom-tab-item:hover {
+        color: var(--ink);
+      }
+
+      .bottom-tab-item:active {
+        transform: scale(0.94);
+      }
+
+      .bottom-tab-item.is-active {
+        color: var(--on-primary);
+      }
+
+      .bottom-tab-item.is-active .bottom-tab-icon {
+        animation: tabIconPop 340ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .bottom-tab-icon {
+        font-size: clamp(1.125rem, 1.05rem + 0.2vw, 1.25rem);
+        transition: transform 200ms var(--ease-out);
+      }
+
+      .bottom-tab-label {
+        font-size: clamp(0.6rem, 0.54rem + 0.22vw, 0.72rem);
+        line-height: 1.15;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+      }
+
+      /* Review & Feedback Screen */
+      .review-form {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .review-field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .review-input,
+      .review-textarea {
+        width: 100%;
+        padding: 11px 14px;
+        border-radius: 16px;
+        background-color: var(--surface-well);
+        border: 1px solid var(--border-subtle);
+        color: var(--ink);
+        font-family: var(--font-body);
+        font-size: var(--text-body-md);
+        line-height: 1.5;
+        transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+      }
+
+      .review-textarea {
+        min-height: 112px;
+        resize: vertical;
+      }
+
+      .review-input:focus,
+      .review-textarea:focus {
+        outline: none;
+        border-color: var(--primary);
+        background-color: var(--surface-card);
+      }
+
+      .star-picker {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .star-pick-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 9999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--surface-well);
+        border: 1px solid var(--border-subtle);
+        color: var(--ink-subtle);
+        cursor: pointer;
+        transition: transform 160ms var(--ease-out), color 160ms var(--ease-out),
+          background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+      }
+
+      .star-pick-btn:hover {
+        transform: scale(1.08);
+        border-color: var(--border-hover);
+      }
+
+      .star-pick-btn.is-selected {
+        background-color: var(--primary-soft);
+        border-color: var(--border-strong);
+        color: #f4b400;
+      }
+
+      .review-form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .review-status-msg {
+        font-size: var(--text-body-sm);
+        color: var(--primary);
+        font-weight: 600;
+      }
+
+      .user-reviews-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .user-review-stars {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        color: #f4b400;
+      }
+
       /* Subtle Scroll-Reveal Animation */
       .reveal-item {
         opacity: 1;
@@ -2206,11 +1988,6 @@
         .hero-actions .btn-secondary {
           width: 100%;
         }
-
-        .google-cta-actions,
-        .google-cta-actions a {
-          width: 100%;
-        }
       }
 
       @media (max-width: 419px) {
@@ -2236,22 +2013,6 @@
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
-        .testimonials-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .toolbar-left {
-          width: auto;
-        }
-
-        .search-box {
-          width: auto;
-        }
-
-        .search-input {
-          width: clamp(12.5rem, 11rem + 3vw, 15.5rem);
-        }
-
         .social-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
@@ -2268,6 +2029,25 @@
 
         .lightbox-backdrop {
           padding: 32px;
+        }
+
+        .bottom-tab-dock {
+          padding: 6px;
+        }
+
+        .bottom-tab-track {
+          gap: 4px;
+        }
+
+        .bottom-tab-item {
+          flex: 0 0 auto;
+          flex-direction: row;
+          gap: 7px;
+          padding: 9px clamp(0.75rem, 0.5rem + 0.65vw, 1.125rem);
+        }
+
+        .bottom-tab-label {
+          font-size: var(--text-nav);
         }
       }
 
@@ -2309,15 +2089,6 @@
           gap: clamp(2.25rem, 1.5rem + 2vw, 3rem);
         }
 
-        .testimonials-top {
-          flex-direction: row;
-          align-items: flex-end;
-        }
-
-        .testimonials-grid {
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-
         .previews-grid {
           grid-template-columns: repeat(4, minmax(0, 1fr));
         }
@@ -2355,7 +2126,7 @@
         <nav aria-label="Primary Navigation" class="desktop-nav">
           <a href="#home" data-nav-id="home" class="nav-link is-active">Home</a>
           <a href="#product" data-nav-id="product" class="nav-link">Our Product</a>
-          <a href="#reviews" data-nav-id="reviews" class="nav-link">Reviews</a>
+          <a href="#review" data-nav-id="review" class="nav-link">Review</a>
           <a href="#about" data-nav-id="about" class="nav-link">About Us</a>
           <a href="#contact" data-nav-id="contact" class="nav-link">Contact</a>
         </nav>
@@ -2398,7 +2169,7 @@
         <div class="mobile-nav-list">
           <a href="#home" data-nav-id="home" class="mobile-nav-link is-active">Home</a>
           <a href="#product" data-nav-id="product" class="mobile-nav-link">Our Product</a>
-          <a href="#reviews" data-nav-id="reviews" class="mobile-nav-link">Reviews</a>
+          <a href="#review" data-nav-id="review" class="mobile-nav-link">Review</a>
           <a href="#about" data-nav-id="about" class="mobile-nav-link">About Us</a>
           <a href="#contact" data-nav-id="contact" class="mobile-nav-link">Contact</a>
           <a href="#download" class="btn-primary mobile-nav-cta">
@@ -2409,8 +2180,8 @@
     </header>
 
     <main>
-      <!-- 1. Hero Section -->
-      <section id="home" class="hero-section section-border">
+      <!-- 1. Home Screen -->
+      <section id="home" data-screen="home" class="screen-view hero-section">
         <div class="hero-arc-shape" aria-hidden="true"></div>
         <div class="container-narrow hero-inner">
           <div class="hero-meta-line">
@@ -2464,8 +2235,18 @@
         </div>
       </section>
 
-      <!-- 2. Official Product — FAZA Player -->
-      <section id="product" class="section-band section-border">
+      <!-- Back to Home Bar (shown on non-home screens) -->
+      <div id="subscreen-back-bar" class="subscreen-back-bar section-band" hidden>
+        <div class="container subscreen-back-row">
+          <a href="#home" class="back-home-btn">
+            <span class="material-symbols-outlined icon-sm" aria-hidden="true">arrow_back</span>
+            <span>Back to Home</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 2. Our Product Screen — FAZA Player -->
+      <section id="product" data-screen="product" class="screen-view section-band" hidden>
         <div class="container section-pad stack-xl">
           <div class="split-12 reveal-item">
             <div class="stack-md">
@@ -2625,12 +2406,30 @@
             </div>
           </div>
 
-          <!-- Download FAZA Player -->
-          <div id="download" class="download-block reveal-item">
+          <div class="product-cta-bar reveal-item">
             <div class="stack-xs">
-              <span class="section-kicker">Get Started</span>
-              <h3 class="headline-sub">Download FAZA Player</h3>
+              <h3 class="title-lg">Ready to install FAZA Player on Android?</h3>
               <p class="body-md">
+                View the latest GitHub release APK, release notes, and installation FAQ.
+              </p>
+            </div>
+            <a href="#download" class="btn-primary">
+              <span class="material-symbols-outlined icon-md" aria-hidden="true">download</span>
+              <span>Go to Download</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Download & FAQ Screen -->
+      <section id="download" data-screen="download" class="screen-view section-band" hidden>
+        <div class="container section-pad stack-xl">
+          <!-- Download FAZA Player -->
+          <div class="download-block reveal-item">
+            <div class="stack-sm">
+              <span class="section-kicker">Get Started</span>
+              <h2 class="display-section">Download FAZA Player</h2>
+              <p class="body-lg">
                 Download the latest official Android release of FAZA Player directly from GitHub.
               </p>
             </div>
@@ -2838,167 +2637,137 @@
         </div>
       </section>
 
-      <!-- 3. Official Google Reviews — Synchronized from Google Business Profile -->
-      <section id="reviews" class="section-border">
+      <!-- 4. Review Screen -->
+      <section id="review" data-screen="review" class="screen-view section-band" hidden>
         <div class="container section-pad stack-xl">
-          <div class="testimonials-top reveal-item">
-            <div class="stack-sm">
-              <span class="section-kicker">Verified Google Reviews</span>
-              <h2 class="display-section">Customer Reviews on Google</h2>
-              <p class="body-lg">
-                Authentic feedback published by customers on Google and automatically synchronized
-                with our official Google Business Profile.
-              </p>
-            </div>
+          <div class="stack-sm reveal-item">
+            <span class="section-kicker">Community Feedback</span>
+            <h2 class="display-section">Review FAZA Player</h2>
+            <p class="body-lg">
+              Share your experience, feature suggestions, or playback feedback directly with the
+              GOOIN INDIA team.
+            </p>
+          </div>
 
-            <div class="google-rating-panel" aria-label="Google Business Profile rating summary">
-              <div class="google-brand-badge">
-                <svg class="google-g-icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    fill="#4285F4"
-                    d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"
-                  ></path>
-                  <path
-                    fill="#34A853"
-                    d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"
-                  ></path>
-                  <path
-                    fill="#FBBC05"
-                    d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"
-                  ></path>
-                  <path
-                    fill="#EA4335"
-                    d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"
-                  ></path>
-                </svg>
-                <span>Google Reviews</span>
+          <div class="split-12 reveal-item">
+            <div class="card">
+              <div class="stack-xs">
+                <h3 class="title-lg">Write Your Feedback</h3>
+                <p class="body-sm">Select a star rating and share your thoughts on FAZA Player.</p>
               </div>
 
-              <div class="testimonials-summary">
-                <div id="reviews-summary-stars" class="star-row" aria-hidden="true">
-                  <span class="material-symbols-outlined star-empty">star</span>
-                  <span class="material-symbols-outlined star-empty">star</span>
-                  <span class="material-symbols-outlined star-empty">star</span>
-                  <span class="material-symbols-outlined star-empty">star</span>
-                  <span class="material-symbols-outlined star-empty">star</span>
+              <form id="user-review-form" class="review-form" novalidate>
+                <div class="review-field">
+                  <span class="label-md">Your Rating</span>
+                  <div id="review-star-picker" class="star-picker" role="group" aria-label="Star rating">
+                    <button type="button" class="star-pick-btn is-selected" data-star-value="1" aria-label="1 star" aria-pressed="true">
+                      <span class="material-symbols-outlined icon-md icon-filled" aria-hidden="true">star</span>
+                    </button>
+                    <button type="button" class="star-pick-btn is-selected" data-star-value="2" aria-label="2 stars" aria-pressed="true">
+                      <span class="material-symbols-outlined icon-md icon-filled" aria-hidden="true">star</span>
+                    </button>
+                    <button type="button" class="star-pick-btn is-selected" data-star-value="3" aria-label="3 stars" aria-pressed="true">
+                      <span class="material-symbols-outlined icon-md icon-filled" aria-hidden="true">star</span>
+                    </button>
+                    <button type="button" class="star-pick-btn is-selected" data-star-value="4" aria-label="4 stars" aria-pressed="true">
+                      <span class="material-symbols-outlined icon-md icon-filled" aria-hidden="true">star</span>
+                    </button>
+                    <button type="button" class="star-pick-btn is-selected" data-star-value="5" aria-label="5 stars" aria-pressed="true">
+                      <span class="material-symbols-outlined icon-md icon-filled" aria-hidden="true">star</span>
+                    </button>
+                  </div>
                 </div>
-                <span id="reviews-summary-text" class="rating-summary-text tabular-nums">
-                  <span>Loading Google reviews...</span>
-                </span>
+
+                <div class="review-field">
+                  <label for="review-author-input" class="label-md">Your Name</label>
+                  <input
+                    id="review-author-input"
+                    type="text"
+                    maxlength="60"
+                    placeholder="Enter your name"
+                    class="review-input"
+                  />
+                </div>
+
+                <div class="review-field">
+                  <label for="review-comment-input" class="label-md">Your Review</label>
+                  <textarea
+                    id="review-comment-input"
+                    maxlength="500"
+                    placeholder="What do you like or want improved in FAZA Player?"
+                    class="review-textarea"
+                  ></textarea>
+                </div>
+
+                <div class="review-form-actions">
+                  <button type="submit" class="btn-primary btn-primary-sm">
+                    <span class="material-symbols-outlined icon-sm" aria-hidden="true">send</span>
+                    <span>Save Feedback</span>
+                  </button>
+                  <a
+                    id="review-email-btn"
+                    href="mailto:heyrajbir.me@gmail.com?subject=FAZA%20Player%20Review"
+                    class="btn-secondary btn-primary-sm"
+                  >
+                    <span class="material-symbols-outlined icon-sm" aria-hidden="true">mail</span>
+                    <span>Send via Email</span>
+                  </a>
+                </div>
+
+                <p id="review-form-status" class="review-status-msg" role="status" hidden></p>
+              </form>
+            </div>
+
+            <div class="stack-md">
+              <div id="user-reviews-list" class="user-reviews-list"></div>
+
+              <div class="grid-2">
+                <a
+                  href="https://telegram.me/faza_player"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-card"
+                >
+                  <header class="social-head">
+                    <div class="card-row-head">
+                      <span class="icon-badge" aria-hidden="true">
+                        <span class="material-symbols-outlined icon-lg">forum</span>
+                      </span>
+                      <h3 class="title-md">Community Discussion</h3>
+                    </div>
+                    <span class="material-symbols-outlined icon-md social-arrow" aria-hidden="true">
+                      arrow_outward
+                    </span>
+                  </header>
+                  <p class="body-md">
+                    Share playback tips and discuss FAZA Player directly with users on Telegram.
+                  </p>
+                </a>
+
+                <a href="#download" class="social-card">
+                  <header class="social-head">
+                    <div class="card-row-head">
+                      <span class="icon-badge" aria-hidden="true">
+                        <span class="material-symbols-outlined icon-lg">download</span>
+                      </span>
+                      <h3 class="title-md">Latest APK Release</h3>
+                    </div>
+                    <span class="material-symbols-outlined icon-md social-arrow" aria-hidden="true">
+                      arrow_forward
+                    </span>
+                  </header>
+                  <p class="body-md">
+                    Download the newest build and inspect release notes on our Download screen.
+                  </p>
+                </a>
               </div>
             </div>
           </div>
-
-          <!-- Direct Google Review Submission & Read-All Banner -->
-          <div class="google-cta-row reveal-item">
-            <div class="google-cta-copy">
-              <h3 class="title-md">Share your experience directly on Google</h3>
-              <p class="body-sm">
-                Reviews are submitted and verified on Google, then automatically appear here after
-                synchronization.
-              </p>
-            </div>
-            <div class="google-cta-actions">
-              <a
-                id="read-all-google-btn"
-                href="https://g.page/r/CdNHcBhWIl0kEBI/review"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-secondary btn-compact"
-              >
-                <span class="material-symbols-outlined icon-md" aria-hidden="true">open_in_new</span>
-                <span>Read All Google Reviews</span>
-              </a>
-              <a
-                id="write-google-review-btn"
-                href="https://g.page/r/CdNHcBhWIl0kEBI/review"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-primary btn-primary-sm"
-              >
-                <span class="material-symbols-outlined icon-md" aria-hidden="true">rate_review</span>
-                <span>Write a Review on Google</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Filter, Search & Sync Controls -->
-          <div id="reviews-toolbar" class="testimonials-toolbar reveal-item">
-            <div class="toolbar-left">
-              <div class="filter-bar" role="tablist" aria-label="Filter Google reviews by rating">
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected="true"
-                  data-review-filter="all"
-                  class="filter-btn is-active"
-                >
-                  All Reviews
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  data-review-filter="5"
-                  class="filter-btn"
-                >
-                  5 Stars
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  data-review-filter="4"
-                  class="filter-btn"
-                >
-                  4 Stars
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  data-review-filter="3_or_less"
-                  class="filter-btn"
-                >
-                  3 Stars &amp; Below
-                </button>
-              </div>
-
-              <div class="search-box">
-                <span class="material-symbols-outlined icon-md" aria-hidden="true">search</span>
-                <input
-                  id="review-search-input"
-                  type="search"
-                  aria-label="Search Google reviews"
-                  placeholder="Search Google reviews..."
-                  class="search-input"
-                />
-              </div>
-            </div>
-
-            <div class="toolbar-right">
-              <span id="reviews-sync-meta" class="sync-meta-line tabular-nums">
-                Auto-sync enabled
-              </span>
-              <button id="sync-reviews-btn" type="button" class="sync-btn">
-                <span class="material-symbols-outlined icon-sm" aria-hidden="true">sync</span>
-                <span>Refresh Reviews</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Sync Notice Banner (shown only when live sync reports a rate-limit or warning) -->
-          <div id="reviews-sync-banner" class="sync-banner" role="status" hidden>
-            <span id="reviews-sync-banner-text"></span>
-          </div>
-
-          <!-- Synchronized Google Reviews Grid & Empty States -->
-          <div id="testimonials-grid" class="testimonials-grid"></div>
         </div>
       </section>
 
-      <!-- 4. About Our Company -->
-      <section id="about" class="section-band section-border">
+      <!-- 5. About Our Company Screen -->
+      <section id="about" data-screen="about" class="screen-view section-band" hidden>
         <div class="container section-pad split-12 reveal-item">
           <div class="stack-md">
             <span class="section-kicker">About Our Company</span>
@@ -3091,8 +2860,8 @@
         </div>
       </section>
 
-      <!-- 5. Connect With Us -->
-      <section id="contact" class="section-border">
+      <!-- 5. Connect With Us Screen -->
+      <section id="contact" data-screen="contact" class="screen-view section-band" hidden>
         <div class="container section-pad stack-xl">
           <div class="stack-sm reveal-item">
             <span class="section-kicker">Community &amp; Support</span>
@@ -3261,7 +3030,7 @@
             <ul class="stack-xs">
               <li><a href="#home" class="body-md footer-link">Home</a></li>
               <li><a href="#product" class="body-md footer-link">Our Product</a></li>
-              <li><a href="#reviews" class="body-md footer-link">Reviews</a></li>
+              <li><a href="#review" class="body-md footer-link">Review</a></li>
               <li><a href="#download" class="body-md footer-link">Download</a></li>
               <li><a href="#about" class="body-md footer-link">About Us</a></li>
               <li><a href="#contact" class="body-md footer-link">Contact</a></li>
@@ -3334,6 +3103,37 @@
         </div>
       </div>
     </footer>
+
+    <!-- Floating Rounded Bottom Tab Navigation -->
+    <nav
+      id="floating-bottom-tabs"
+      aria-label="Bottom Navigation"
+      class="bottom-tab-dock"
+    >
+      <div class="bottom-tab-track">
+        <span id="bottom-tab-pill" class="bottom-tab-pill" aria-hidden="true"></span>
+        <a href="#home" data-nav-id="home" data-bottom-tab="home" class="bottom-tab-item is-active">
+          <span class="material-symbols-outlined bottom-tab-icon" aria-hidden="true">home</span>
+          <span class="bottom-tab-label">Home</span>
+        </a>
+        <a href="#product" data-nav-id="product" data-bottom-tab="product" class="bottom-tab-item">
+          <span class="material-symbols-outlined bottom-tab-icon" aria-hidden="true">play_circle</span>
+          <span class="bottom-tab-label">Our Product</span>
+        </a>
+        <a href="#review" data-nav-id="review" data-bottom-tab="review" class="bottom-tab-item">
+          <span class="material-symbols-outlined bottom-tab-icon" aria-hidden="true">rate_review</span>
+          <span class="bottom-tab-label">Review</span>
+        </a>
+        <a href="#about" data-nav-id="about" data-bottom-tab="about" class="bottom-tab-item">
+          <span class="material-symbols-outlined bottom-tab-icon" aria-hidden="true">info</span>
+          <span class="bottom-tab-label">About Us</span>
+        </a>
+        <a href="#contact" data-nav-id="contact" data-bottom-tab="contact" class="bottom-tab-item">
+          <span class="material-symbols-outlined bottom-tab-icon" aria-hidden="true">mail</span>
+          <span class="bottom-tab-label">Contact</span>
+        </a>
+      </div>
+    </nav>
 
     <!-- Preview Lightbox Modal -->
     <div
@@ -3478,11 +3278,43 @@
           });
         }
 
-        // 3. Scroll-Reveal & Active Section Scroll-Spy
-        var sectionIds = ['home', 'product', 'reviews', 'about', 'contact'];
+        // 3. Multi-Screen Option Routing, Floating Bottom Tab Animation & View Transitions
+        var BASE_TITLE = 'GOOIN INDIA PVT. LTD. — Official Home of FAZA Player';
+        var SCREEN_TITLES = {
+          home: BASE_TITLE,
+          product: 'Our Product — FAZA Player | GOOIN INDIA PVT. LTD.',
+          review: 'Review FAZA Player — Feedback | GOOIN INDIA PVT. LTD.',
+          download: 'Download FAZA Player — APK & FAQ | GOOIN INDIA PVT. LTD.',
+          about: 'About Us — GOOIN INDIA PVT. LTD.',
+          contact: 'Contact Us — GOOIN INDIA PVT. LTD.',
+        };
+        var VALID_SCREENS = ['home', 'product', 'review', 'download', 'about', 'contact'];
+        var screenEls = Array.prototype.slice.call(document.querySelectorAll('[data-screen]'));
+        var subscreenBackBar = document.getElementById('subscreen-back-bar');
         var navLinks = document.querySelectorAll('[data-nav-id]');
+        var bottomTabPill = document.getElementById('bottom-tab-pill');
+        var bottomTabLinks = document.querySelectorAll('[data-bottom-tab]');
+        var currentActiveScreen = 'home';
+
+        function positionBottomTabPill(activeId) {
+          if (!bottomTabPill) return;
+          var targetTab = null;
+          bottomTabLinks.forEach(function (tab) {
+            if (tab.getAttribute('data-bottom-tab') === activeId) {
+              targetTab = tab;
+            }
+          });
+          if (!targetTab) {
+            bottomTabPill.classList.remove('is-visible');
+            return;
+          }
+          bottomTabPill.style.width = targetTab.offsetWidth + 'px';
+          bottomTabPill.style.transform = 'translateX(' + targetTab.offsetLeft + 'px)';
+          bottomTabPill.classList.add('is-visible');
+        }
 
         function setActiveNav(activeId) {
+          currentActiveScreen = activeId;
           navLinks.forEach(function (link) {
             var isMatch = link.getAttribute('data-nav-id') === activeId;
             link.classList.toggle('is-active', isMatch);
@@ -3492,52 +3324,110 @@
               link.removeAttribute('aria-current');
             }
           });
+          window.requestAnimationFrame(function () {
+            positionBottomTabPill(activeId);
+          });
         }
 
-        if ('IntersectionObserver' in window) {
-          var sections = sectionIds
-            .map(function (id) {
-              return document.getElementById(id);
-            })
-            .filter(Boolean);
+        function resolveTargetFromHash(rawHash) {
+          var clean = String(rawHash || '')
+            .replace(/^#/, '')
+            .trim()
+            .toLowerCase();
+          if (clean === 'faq') {
+            return { screen: 'download', subTargetId: 'faq' };
+          }
+          if (clean === 'reviews') {
+            return { screen: 'review', subTargetId: null };
+          }
+          if (VALID_SCREENS.indexOf(clean) !== -1) {
+            return { screen: clean, subTargetId: null };
+          }
+          return { screen: 'home', subTargetId: null };
+        }
 
-          var navObserver = new IntersectionObserver(
-            function (entries) {
-              var visible = entries
-                .filter(function (entry) {
-                  return entry.isIntersecting;
-                })
-                .sort(function (a, b) {
-                  return b.intersectionRatio - a.intersectionRatio;
-                });
-              if (visible.length > 0) {
-                setActiveNav(visible[0].target.id);
-              }
-            },
-            { rootMargin: '-20% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] }
-          );
+        function activateScreen(rawHash, options) {
+          var resolved = resolveTargetFromHash(rawHash);
+          var targetScreen = resolved.screen;
+          var skipScroll = Boolean(options && options.skipScroll);
 
-          sections.forEach(function (section) {
-            navObserver.observe(section);
-          });
-
-          document.documentElement.classList.add('js-reveal');
-          var revealItems = document.querySelectorAll('.reveal-item');
-          var revealObserver = new IntersectionObserver(
-            function (entries) {
-              entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                  entry.target.classList.add('is-visible');
-                  revealObserver.unobserve(entry.target);
-                }
+          screenEls.forEach(function (sec) {
+            var isTarget = sec.getAttribute('data-screen') === targetScreen;
+            if (isTarget) {
+              sec.removeAttribute('hidden');
+              sec.classList.remove('is-screen-entering');
+              void sec.offsetWidth;
+              sec.classList.add('is-screen-entering');
+              sec.querySelectorAll('.reveal-item').forEach(function (el) {
+                el.classList.add('is-visible');
               });
-            },
-            { threshold: 0.08 }
-          );
-          revealItems.forEach(function (el) {
-            revealObserver.observe(el);
+            } else {
+              sec.setAttribute('hidden', '');
+              sec.classList.remove('is-screen-entering');
+            }
+          });
+
+          if (subscreenBackBar) {
+            if (targetScreen === 'home') {
+              subscreenBackBar.setAttribute('hidden', '');
+            } else {
+              subscreenBackBar.removeAttribute('hidden');
+            }
+          }
+
+          setActiveNav(targetScreen);
+          document.title = SCREEN_TITLES[targetScreen] || BASE_TITLE;
+          closeMobileMenu();
+
+          if (!skipScroll) {
+            if (resolved.subTargetId) {
+              var subEl = document.getElementById(resolved.subTargetId);
+              if (subEl) {
+                subEl.scrollIntoView({ behavior: 'auto', block: 'start' });
+                return;
+              }
+            }
+            window.scrollTo({ top: 0, behavior: 'auto' });
+          }
+        }
+
+        document.addEventListener('click', function (event) {
+          var anchor = event.target && event.target.closest ? event.target.closest('a[href^="#"]') : null;
+          if (!anchor) return;
+          var href = anchor.getAttribute('href');
+          if (!href || href === '#') return;
+          var resolved = resolveTargetFromHash(href);
+          if (VALID_SCREENS.indexOf(resolved.screen) === -1) return;
+
+          event.preventDefault();
+          var targetHash = resolved.subTargetId ? '#' + resolved.subTargetId : '#' + resolved.screen;
+          if (window.location.hash !== targetHash) {
+            try {
+              window.history.pushState(null, '', targetHash);
+            } catch (e) {
+              window.location.hash = targetHash;
+            }
+          }
+          activateScreen(targetHash);
+        });
+
+        window.addEventListener('hashchange', function () {
+          activateScreen(window.location.hash);
+        });
+
+        window.addEventListener('resize', function () {
+          positionBottomTabPill(currentActiveScreen);
+        });
+
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(function () {
+            positionBottomTabPill(currentActiveScreen);
           });
         }
+
+        activateScreen(window.location.hash || '#home', {
+          skipScroll: !window.location.hash || window.location.hash === '#home',
+        });
 
         // 4. Copy Email Helper
         var copyBtn = document.getElementById('copy-email-btn');
@@ -3659,47 +3549,7 @@
           });
         });
 
-        // 7. Genuine Google Reviews Integration & Automatic Synchronization
-        var GOOGLE_REVIEW_LINK = 'https://g.page/r/CdNHcBhWIl0kEBI/review';
-        var CLIENT_POLL_INTERVAL_MS = 60 * 1000;
-
-        var testimonialsGrid = document.getElementById('testimonials-grid');
-        var reviewsToolbarEl = document.getElementById('reviews-toolbar');
-        var summaryStarsEl = document.getElementById('reviews-summary-stars');
-        var summaryTextEl = document.getElementById('reviews-summary-text');
-        var filterButtons = document.querySelectorAll('[data-review-filter]');
-        var searchInput = document.getElementById('review-search-input');
-        var syncBtn = document.getElementById('sync-reviews-btn');
-        var syncMetaEl = document.getElementById('reviews-sync-meta');
-        var syncBannerEl = document.getElementById('reviews-sync-banner');
-        var syncBannerTextEl = document.getElementById('reviews-sync-banner-text');
-        var writeGoogleBtn = document.getElementById('write-google-review-btn');
-        var readAllGoogleBtn = document.getElementById('read-all-google-btn');
-
-        var activeFilter = 'all';
-        var searchQuery = '';
-        var isLoadingReviews = true;
-        var isSyncingNow = false;
-        var knownReviewSignatures = {};
-        var hasBaselineReviewsLoaded = false;
-        var lastGridRenderKey = '';
-
-        var reviewsPayload = {
-          configured: false,
-          placesFallbackConfigured: false,
-          connected: false,
-          reviewSource: 'none',
-          businessTitle: 'GOOIN INDIA PVT. LTD. · FAZA Player',
-          averageRating: null,
-          totalReviewCount: 0,
-          reviews: [],
-          lastSyncedAt: null,
-          syncStatus: 'disconnected',
-          syncError: null,
-          writeReviewUrl: GOOGLE_REVIEW_LINK,
-          readAllReviewsUrl: GOOGLE_REVIEW_LINK,
-        };
-
+        // 7. Live GitHub Release APK Version & Changelog
         function sanitizeSafeHttpUrl(raw) {
           if (typeof raw !== 'string' || !raw.trim()) return null;
           try {
@@ -3713,20 +3563,10 @@
           }
         }
 
-        function getInitials(name) {
-          var parts = String(name || '')
-            .trim()
-            .split(/\s+/)
-            .filter(Boolean);
-          if (parts.length === 0) return 'G';
-          if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-          return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-        }
-
-        function formatReviewDate(isoString) {
-          if (!isoString) return 'Google Review';
+        function formatReleaseDate(isoString) {
+          if (!isoString) return '';
           var d = new Date(isoString);
-          if (Number.isNaN(d.getTime())) return 'Google Review';
+          if (Number.isNaN(d.getTime())) return '';
           try {
             return new Intl.DateTimeFormat(undefined, {
               year: 'numeric',
@@ -3737,584 +3577,6 @@
             return d.toISOString().slice(0, 10);
           }
         }
-
-        function formatSyncTime(isoString) {
-          if (!isoString) return '';
-          var d = new Date(isoString);
-          if (Number.isNaN(d.getTime())) return '';
-          var diffSec = Math.max(0, Math.floor((Date.now() - d.getTime()) / 1000));
-          if (diffSec < 60) return 'Synced just now';
-          var diffMin = Math.floor(diffSec / 60);
-          if (diffMin < 60) return 'Synced ' + diffMin + 'm ago';
-          var diffHr = Math.floor(diffMin / 60);
-          if (diffHr < 24) return 'Synced ' + diffHr + 'h ago';
-          return 'Synced ' + formatReviewDate(isoString);
-        }
-
-        function createGoogleBadgeSvg(small) {
-          var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-          svg.setAttribute('viewBox', '0 0 24 24');
-          svg.setAttribute('aria-hidden', 'true');
-          svg.setAttribute(
-            'class',
-            small ? 'google-g-icon google-g-icon-sm' : 'google-g-icon'
-          );
-
-          var paths = [
-            {
-              fill: '#4285F4',
-              d: 'M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z',
-            },
-            {
-              fill: '#34A853',
-              d: 'M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z',
-            },
-            {
-              fill: '#FBBC05',
-              d: 'M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z',
-            },
-            {
-              fill: '#EA4335',
-              d: 'M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z',
-            },
-          ];
-
-          paths.forEach(function (p) {
-            var pathEl = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-            pathEl.setAttribute('fill', p.fill);
-            pathEl.setAttribute('d', p.d);
-            svg.appendChild(pathEl);
-          });
-
-          return svg;
-        }
-
-        function renderStarIcons(container, rating) {
-          if (!container) return;
-          container.textContent = '';
-          var numeric = typeof rating === 'number' ? rating : 0;
-          var rounded = Math.round(numeric);
-          for (var s = 1; s <= 5; s++) {
-            var starIcon = document.createElement('span');
-            if (s <= rounded) {
-              starIcon.className = 'material-symbols-outlined icon-filled';
-            } else {
-              starIcon.className = 'material-symbols-outlined star-empty';
-            }
-            starIcon.setAttribute('aria-hidden', 'true');
-            starIcon.textContent = 'star';
-            container.appendChild(starIcon);
-          }
-        }
-
-        function renderSummary() {
-          var writeUrl = sanitizeSafeHttpUrl(reviewsPayload.writeReviewUrl) || GOOGLE_REVIEW_LINK;
-          var readAllUrl =
-            sanitizeSafeHttpUrl(reviewsPayload.readAllReviewsUrl) || GOOGLE_REVIEW_LINK;
-          if (writeGoogleBtn) writeGoogleBtn.setAttribute('href', writeUrl);
-          if (readAllGoogleBtn) readAllGoogleBtn.setAttribute('href', readAllUrl);
-
-          var allReviews = Array.isArray(reviewsPayload.reviews) ? reviewsPayload.reviews : [];
-
-          if (summaryStarsEl) {
-            renderStarIcons(summaryStarsEl, reviewsPayload.averageRating || 0);
-          }
-
-          if (summaryTextEl) {
-            summaryTextEl.textContent = '';
-            if (isLoadingReviews) {
-              var loadingSpan = document.createElement('span');
-              loadingSpan.textContent = 'Loading Google reviews...';
-              summaryTextEl.appendChild(loadingSpan);
-            } else if (!reviewsPayload.connected) {
-              var disconnectedSpan = document.createElement('span');
-              disconnectedSpan.textContent = 'Submit & read reviews on Google';
-              summaryTextEl.appendChild(disconnectedSpan);
-            } else if (
-              reviewsPayload.totalReviewCount > 0 &&
-              typeof reviewsPayload.averageRating === 'number'
-            ) {
-              var scoreSpan = document.createElement('span');
-              scoreSpan.className = 'rating-summary-score';
-              scoreSpan.textContent = reviewsPayload.averageRating.toFixed(1) + ' / 5.0';
-
-              var sep = document.createElement('span');
-              sep.setAttribute('aria-hidden', 'true');
-              sep.textContent = '·';
-
-              var countSpan = document.createElement('span');
-              countSpan.textContent =
-                reviewsPayload.totalReviewCount +
-                (reviewsPayload.totalReviewCount === 1
-                  ? ' Google review'
-                  : ' Google reviews');
-
-              summaryTextEl.appendChild(scoreSpan);
-              summaryTextEl.appendChild(sep);
-              summaryTextEl.appendChild(countSpan);
-            } else {
-              var emptySpan = document.createElement('span');
-              emptySpan.textContent = '0 Google reviews yet';
-              summaryTextEl.appendChild(emptySpan);
-            }
-          }
-
-          if (reviewsToolbarEl) {
-            reviewsToolbarEl.hidden = !reviewsPayload.connected && allReviews.length === 0;
-          }
-
-          if (syncMetaEl) {
-            if (isSyncingNow) {
-              syncMetaEl.textContent = 'Synchronizing with Google...';
-            } else if (reviewsPayload.connected && reviewsPayload.lastSyncedAt) {
-              var sourceTag =
-                reviewsPayload.reviewSource === 'places'
-                  ? 'Synced via Google Places'
-                  : 'Auto-syncs every 5 min';
-              syncMetaEl.textContent =
-                formatSyncTime(reviewsPayload.lastSyncedAt) + ' · ' + sourceTag;
-            } else if (reviewsPayload.connected) {
-              syncMetaEl.textContent = 'Connected · Ready to sync';
-            } else {
-              syncMetaEl.textContent = 'Verified via Google';
-            }
-          }
-
-          if (syncBtn) {
-            syncBtn.disabled = isSyncingNow || !reviewsPayload.connected;
-            syncBtn.classList.toggle('is-syncing', isSyncingNow);
-          }
-
-          if (syncBannerEl && syncBannerTextEl) {
-            if (reviewsPayload.syncError && reviewsPayload.connected) {
-              syncBannerEl.removeAttribute('hidden');
-              syncBannerTextEl.textContent = reviewsPayload.syncError;
-            } else {
-              syncBannerEl.setAttribute('hidden', '');
-            }
-          }
-        }
-
-        function createEmptyState(options) {
-          var card = document.createElement('div');
-          card.className = 'empty-state-card';
-
-          var ill = document.createElement('div');
-          ill.className = 'empty-state-illustration';
-          ill.setAttribute('aria-hidden', 'true');
-
-          var icon = document.createElement('span');
-          icon.className = 'material-symbols-outlined icon-xl';
-          icon.textContent = options.icon;
-          ill.appendChild(icon);
-
-          var copy = document.createElement('div');
-          copy.className = 'empty-state-copy';
-
-          var title = document.createElement('h3');
-          title.className = 'title-lg';
-          title.textContent = options.title;
-
-          var desc = document.createElement('p');
-          desc.className = 'body-md';
-          desc.textContent = options.description;
-
-          copy.appendChild(title);
-          copy.appendChild(desc);
-
-          var actions = document.createElement('div');
-          actions.className = 'empty-state-actions';
-
-          if (options.primaryLink) {
-            var linkBtn = document.createElement('a');
-            linkBtn.href = options.primaryLink.href;
-            linkBtn.target = '_blank';
-            linkBtn.rel = 'noopener noreferrer';
-            linkBtn.className = 'btn-primary btn-primary-sm';
-            linkBtn.textContent = options.primaryLink.label;
-            actions.appendChild(linkBtn);
-          }
-
-          if (options.secondaryLink) {
-            var secLinkBtn = document.createElement('a');
-            secLinkBtn.href = options.secondaryLink.href;
-            secLinkBtn.target = '_blank';
-            secLinkBtn.rel = 'noopener noreferrer';
-            secLinkBtn.className = 'btn-secondary btn-compact';
-            secLinkBtn.textContent = options.secondaryLink.label;
-            actions.appendChild(secLinkBtn);
-          }
-
-          if (options.secondaryButton) {
-            var btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'btn-secondary btn-compact';
-            btn.textContent = options.secondaryButton.label;
-            btn.addEventListener('click', options.secondaryButton.onClick);
-            actions.appendChild(btn);
-          }
-
-          card.appendChild(ill);
-          card.appendChild(copy);
-          if (actions.childNodes.length > 0) {
-            card.appendChild(actions);
-          }
-          return card;
-        }
-
-        function getReviewSignature(item) {
-          return (
-            String(item.starRating || 0) +
-            '|' +
-            String(item.updateTime || item.createTime || '') +
-            '|' +
-            String(item.comment || '') +
-            '|' +
-            String((item.reviewReply && item.reviewReply.comment) || '')
-          );
-        }
-
-        function computeGridRenderKey(allReviews) {
-          if (isLoadingReviews) return 'loading';
-          if (!reviewsPayload.connected && allReviews.length === 0) return 'disconnected';
-          if (allReviews.length === 0) return 'empty';
-          var idsKey = allReviews
-            .map(function (r) {
-              return String(r.reviewId || '') + ':' + getReviewSignature(r);
-            })
-            .join(';;');
-          return activeFilter + '||' + searchQuery.trim().toLowerCase() + '||' + idsKey;
-        }
-
-        function renderReviewsGrid(options) {
-          if (!testimonialsGrid) return;
-          var forceAnimate = Boolean(options && options.forceAnimate);
-          var newlySyncedIds = (options && options.newlySyncedIds) || {};
-          renderSummary();
-
-          var allReviews = Array.isArray(reviewsPayload.reviews) ? reviewsPayload.reviews : [];
-          var nextRenderKey = computeGridRenderKey(allReviews);
-          if (!forceAnimate && nextRenderKey === lastGridRenderKey) {
-            return;
-          }
-          lastGridRenderKey = nextRenderKey;
-
-          testimonialsGrid.textContent = '';
-
-          if (isLoadingReviews) {
-            testimonialsGrid.appendChild(
-              createEmptyState({
-                icon: 'sync',
-                title: 'Loading Google Reviews',
-                description:
-                  'Checking the latest synchronized customer reviews from Google.',
-              })
-            );
-            return;
-          }
-
-          if (!reviewsPayload.connected && allReviews.length === 0) {
-            testimonialsGrid.appendChild(
-              createEmptyState({
-                icon: 'reviews',
-                title: 'Verified Customer Reviews on Google',
-                description:
-                  'Read genuine feedback from FAZA Player users directly on our official Google profile, or share your own experience on Google.',
-                primaryLink: {
-                  href: GOOGLE_REVIEW_LINK,
-                  label: 'Write a Review on Google',
-                },
-                secondaryLink: {
-                  href: GOOGLE_REVIEW_LINK,
-                  label: 'Read All Google Reviews',
-                },
-              })
-            );
-            return;
-          }
-
-          if (allReviews.length === 0) {
-            testimonialsGrid.appendChild(
-              createEmptyState({
-                icon: 'rate_review',
-                title: 'No Google Reviews Published Yet',
-                description:
-                  'Once customers submit reviews on Google, they will appear here automatically after synchronization.',
-                primaryLink: {
-                  href: GOOGLE_REVIEW_LINK,
-                  label: 'Be the First to Review on Google',
-                },
-                secondaryButton: {
-                  label: 'Sync Now',
-                  onClick: function () {
-                    triggerManualSync();
-                  },
-                },
-              })
-            );
-            return;
-          }
-
-          var q = searchQuery.trim().toLowerCase();
-          var filtered = allReviews.filter(function (r) {
-            var stars = Number(r.starRating || 0);
-            var matchesFilter =
-              activeFilter === 'all'
-                ? true
-                : activeFilter === '5'
-                ? stars === 5
-                : activeFilter === '4'
-                ? stars === 4
-                : stars <= 3;
-
-            if (!matchesFilter) return false;
-            if (!q) return true;
-            return (
-              String(r.reviewerName || '').toLowerCase().indexOf(q) !== -1 ||
-              String(r.comment || '').toLowerCase().indexOf(q) !== -1 ||
-              String((r.reviewReply && r.reviewReply.comment) || '')
-                .toLowerCase()
-                .indexOf(q) !== -1
-            );
-          });
-
-          if (filtered.length === 0) {
-            testimonialsGrid.appendChild(
-              createEmptyState({
-                icon: 'search_off',
-                title: 'No matching Google reviews found',
-                description:
-                  'Try clearing your search term or switching back to all ratings.',
-                secondaryButton: {
-                  label: 'Reset Filters',
-                  onClick: function () {
-                    activeFilter = 'all';
-                    searchQuery = '';
-                    if (searchInput) searchInput.value = '';
-                    filterButtons.forEach(function (btn) {
-                      var isAll = btn.getAttribute('data-review-filter') === 'all';
-                      btn.classList.toggle('is-active', isAll);
-                      btn.setAttribute('aria-selected', String(isAll));
-                    });
-                    renderReviewsGrid({ forceAnimate: true });
-                  },
-                },
-              })
-            );
-            return;
-          }
-
-          filtered.forEach(function (item, idx) {
-            var reviewKey = String(item.reviewId || idx);
-            var card = document.createElement('article');
-            card.className = 'testimonial-card is-entering';
-            if (newlySyncedIds[reviewKey]) {
-              card.classList.add('is-newly-synced');
-            }
-            var delayMs = Math.min(idx * 55, 440);
-            card.style.setProperty('--review-enter-delay', delayMs + 'ms');
-
-            var bodyWrap = document.createElement('div');
-            bodyWrap.className = 'stack-md';
-
-            var top = document.createElement('div');
-            top.className = 'testimonial-top';
-
-            var stars = document.createElement('div');
-            stars.className = 'star-row';
-            stars.setAttribute('aria-label', item.starRating + ' out of 5 stars');
-            renderStarIcons(stars, item.starRating);
-
-            var dateEl = document.createElement('span');
-            dateEl.className = 'testimonial-meta tabular-nums';
-            dateEl.textContent = formatReviewDate(item.updateTime || item.createTime);
-
-            top.appendChild(stars);
-            top.appendChild(dateEl);
-
-            var quote = document.createElement('p');
-            if (item.comment && String(item.comment).trim()) {
-              quote.className = 'testimonial-quote';
-              quote.textContent = item.comment;
-            } else {
-              quote.className = 'testimonial-quote testimonial-quote-muted';
-              quote.textContent = 'Rated ' + item.starRating + ' stars on Google.';
-            }
-
-            bodyWrap.appendChild(top);
-            bodyWrap.appendChild(quote);
-
-            if (item.reviewReply && item.reviewReply.comment) {
-              var replyBox = document.createElement('div');
-              replyBox.className = 'owner-reply-box';
-
-              var replyLabel = document.createElement('span');
-              replyLabel.className = 'owner-reply-label';
-              replyLabel.textContent = 'Response from GOOIN INDIA PVT. LTD.';
-
-              var replyText = document.createElement('p');
-              replyText.className = 'owner-reply-text';
-              replyText.textContent = item.reviewReply.comment;
-
-              replyBox.appendChild(replyLabel);
-              replyBox.appendChild(replyText);
-              bodyWrap.appendChild(replyBox);
-            }
-
-            var footer = document.createElement('footer');
-            footer.className = 'testimonial-footer';
-
-            var authorWrap = document.createElement('div');
-            authorWrap.className = 'author-wrap';
-
-            var avatar = document.createElement('div');
-            avatar.className = 'author-avatar';
-            var safePhotoUrl = sanitizeSafeHttpUrl(item.reviewerPhotoUrl);
-            if (safePhotoUrl) {
-              var img = document.createElement('img');
-              img.src = safePhotoUrl;
-              img.alt = item.reviewerName || 'Google Reviewer';
-              img.loading = 'lazy';
-              img.referrerPolicy = 'no-referrer';
-              img.className = 'author-avatar-img';
-              img.addEventListener('error', function () {
-                avatar.textContent = getInitials(item.reviewerName);
-              });
-              avatar.appendChild(img);
-            } else {
-              avatar.setAttribute('aria-hidden', 'true');
-              avatar.textContent = getInitials(item.reviewerName);
-            }
-
-            var info = document.createElement('div');
-            info.className = 'author-info';
-
-            var nameEl = document.createElement('span');
-            nameEl.className = 'author-name';
-            nameEl.textContent = item.reviewerName || 'Google User';
-
-            var metaEl = document.createElement('span');
-            metaEl.className = 'author-context';
-            metaEl.textContent = item.starRating + '.0 rating · Verified Google Review';
-
-            info.appendChild(nameEl);
-            info.appendChild(metaEl);
-
-            authorWrap.appendChild(avatar);
-            authorWrap.appendChild(info);
-
-            var googleSource = document.createElement('span');
-            googleSource.className = 'google-source-chip';
-            googleSource.appendChild(createGoogleBadgeSvg(true));
-            var sourceLabel = document.createElement('span');
-            sourceLabel.textContent = 'Google';
-            googleSource.appendChild(sourceLabel);
-
-            footer.appendChild(authorWrap);
-            footer.appendChild(googleSource);
-
-            card.appendChild(bodyWrap);
-            card.appendChild(footer);
-            testimonialsGrid.appendChild(card);
-          });
-        }
-
-        function detectNewlySyncedReviews(nextReviews) {
-          var newlySyncedIds = {};
-          var nextMap = {};
-          var list = Array.isArray(nextReviews) ? nextReviews : [];
-
-          list.forEach(function (item, idx) {
-            var key = String(item.reviewId || idx);
-            var sig = getReviewSignature(item);
-            nextMap[key] = sig;
-            if (hasBaselineReviewsLoaded && knownReviewSignatures[key] !== sig) {
-              newlySyncedIds[key] = true;
-            }
-          });
-
-          knownReviewSignatures = nextMap;
-          if (list.length > 0 || reviewsPayload.connected) {
-            hasBaselineReviewsLoaded = true;
-          }
-          return newlySyncedIds;
-        }
-
-        async function fetchReviews(forceAnimate) {
-          var newlySyncedIds = {};
-          try {
-            var resp = await fetch('/api/reviews', { credentials: 'include', cache: 'no-store' });
-            if (resp.ok) {
-              reviewsPayload = await resp.json();
-              newlySyncedIds = detectNewlySyncedReviews(reviewsPayload.reviews);
-            }
-          } catch (e) {
-            reviewsPayload.syncError = null;
-          } finally {
-            isLoadingReviews = false;
-            renderReviewsGrid({
-              forceAnimate: Boolean(forceAnimate),
-              newlySyncedIds: newlySyncedIds,
-            });
-          }
-        }
-
-        async function triggerManualSync() {
-          if (isSyncingNow) return;
-          isSyncingNow = true;
-          var newlySyncedIds = {};
-          renderSummary();
-          try {
-            var resp = await fetch('/api/reviews/sync', {
-              method: 'POST',
-              credentials: 'include',
-            });
-            if (resp.ok) {
-              reviewsPayload = await resp.json();
-              newlySyncedIds = detectNewlySyncedReviews(reviewsPayload.reviews);
-            }
-          } catch (e) {
-          } finally {
-            isSyncingNow = false;
-            renderReviewsGrid({
-              forceAnimate: true,
-              newlySyncedIds: newlySyncedIds,
-            });
-          }
-        }
-
-        filterButtons.forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            activeFilter = btn.getAttribute('data-review-filter') || 'all';
-            filterButtons.forEach(function (other) {
-              var selected = other === btn;
-              other.classList.toggle('is-active', selected);
-              other.setAttribute('aria-selected', String(selected));
-            });
-            renderReviewsGrid();
-          });
-        });
-
-        if (searchInput) {
-          searchInput.addEventListener('input', function () {
-            searchQuery = searchInput.value || '';
-            renderReviewsGrid();
-          });
-        }
-
-        if (syncBtn) {
-          syncBtn.addEventListener('click', triggerManualSync);
-        }
-
-        window.setInterval(function () {
-          if (document.visibilityState === 'visible') {
-            fetchReviews();
-          }
-        }, CLIENT_POLL_INTERVAL_MS);
-
-        fetchReviews();
-
-        // 8. Live GitHub Release APK Version & Changelog
         var GITHUB_RELEASES_API =
           'https://api.github.com/repos/GOOININDIA/FAZA-Player/releases?per_page=5';
         var githubBadgeEl = document.getElementById('github-release-badge');
@@ -4396,7 +3658,7 @@
           }
 
           if (githubDescEl) {
-            var dateStr = release.publishedAt ? formatReviewDate(release.publishedAt) : '';
+            var dateStr = release.publishedAt ? formatReleaseDate(release.publishedAt) : '';
             githubDescEl.textContent = dateStr
               ? 'Official Android APK (' +
                 release.tagName +
@@ -4425,7 +3687,7 @@
           }
           if (changelogMetaEl) {
             var metaParts = [];
-            if (release.publishedAt) metaParts.push('Released ' + formatReviewDate(release.publishedAt));
+            if (release.publishedAt) metaParts.push('Released ' + formatReleaseDate(release.publishedAt));
             if (sizeLabel) metaParts.push('APK ' + sizeLabel);
             if (release.prerelease) metaParts.push('Beta build');
             changelogMetaEl.textContent = metaParts.join(' · ');
@@ -4501,7 +3763,7 @@
 
         loadLatestGithubRelease();
 
-        // 9. Accessible FAQ Accordion
+        // 8. Accessible FAQ Accordion
         document.querySelectorAll('[data-faq-trigger]').forEach(function (trigger) {
           trigger.addEventListener('click', function () {
             var panelId = trigger.getAttribute('aria-controls');
@@ -4517,6 +3779,193 @@
             }
           });
         });
+
+        // 9. Review & Feedback Screen Interactions
+        var REVIEW_STORAGE_KEY = 'faza-user-reviews-v1';
+        var reviewForm = document.getElementById('user-review-form');
+        var reviewAuthorInput = document.getElementById('review-author-input');
+        var reviewCommentInput = document.getElementById('review-comment-input');
+        var reviewStatusEl = document.getElementById('review-form-status');
+        var reviewEmailBtn = document.getElementById('review-email-btn');
+        var userReviewsListEl = document.getElementById('user-reviews-list');
+        var starPickButtons = document.querySelectorAll('[data-star-value]');
+        var selectedReviewStars = 5;
+
+        function updateReviewEmailHref() {
+          if (!reviewEmailBtn) return;
+          var author = reviewAuthorInput ? reviewAuthorInput.value.trim() : '';
+          var comment = reviewCommentInput ? reviewCommentInput.value.trim() : '';
+          var subject = encodeURIComponent(
+            'FAZA Player Feedback (' + selectedReviewStars + '/5 Stars)'
+          );
+          var bodyLines = [
+            'Rating: ' + selectedReviewStars + ' / 5 Stars',
+            author ? 'Name: ' + author : null,
+            comment ? 'Feedback:\n' + comment : null,
+          ].filter(Boolean);
+          var body = encodeURIComponent(bodyLines.join('\n\n'));
+          reviewEmailBtn.setAttribute(
+            'href',
+            'mailto:' + CONTACT_EMAIL + '?subject=' + subject + '&body=' + body
+          );
+        }
+
+        function setSelectedStars(rating) {
+          selectedReviewStars = Math.max(1, Math.min(5, rating));
+          starPickButtons.forEach(function (btn) {
+            var val = Number(btn.getAttribute('data-star-value'));
+            var active = val <= selectedReviewStars;
+            btn.classList.toggle('is-selected', active);
+            btn.setAttribute('aria-pressed', String(active));
+          });
+          updateReviewEmailHref();
+        }
+
+        function loadSavedFeedback() {
+          try {
+            var raw = window.localStorage.getItem(REVIEW_STORAGE_KEY);
+            if (!raw) return [];
+            var parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed : [];
+          } catch (e) {
+            return [];
+          }
+        }
+
+        function renderSavedFeedback() {
+          if (!userReviewsListEl) return;
+          userReviewsListEl.textContent = '';
+          var items = loadSavedFeedback();
+
+          if (items.length === 0) {
+            var emptyCard = document.createElement('div');
+            emptyCard.className = 'card';
+
+            var head = document.createElement('div');
+            head.className = 'card-row-head';
+
+            var badge = document.createElement('span');
+            badge.className = 'icon-badge';
+            badge.setAttribute('aria-hidden', 'true');
+            var icon = document.createElement('span');
+            icon.className = 'material-symbols-outlined icon-lg';
+            icon.textContent = 'rate_review';
+            badge.appendChild(icon);
+
+            var title = document.createElement('h3');
+            title.className = 'title-lg';
+            title.textContent = 'Your Submitted Feedback';
+
+            head.appendChild(badge);
+            head.appendChild(title);
+
+            var msg = document.createElement('p');
+            msg.className = 'body-md';
+            msg.textContent =
+              'No feedback saved on this device yet. Use the form on the left to record a review or email it directly to our team.';
+
+            emptyCard.appendChild(head);
+            emptyCard.appendChild(msg);
+            userReviewsListEl.appendChild(emptyCard);
+            return;
+          }
+
+          items.forEach(function (entry) {
+            var card = document.createElement('article');
+            card.className = 'card';
+
+            var top = document.createElement('div');
+            top.className = 'location-header';
+
+            var starsWrap = document.createElement('div');
+            starsWrap.className = 'user-review-stars';
+            starsWrap.setAttribute('aria-label', entry.stars + ' out of 5 stars');
+            for (var s = 1; s <= 5; s++) {
+              var star = document.createElement('span');
+              star.className =
+                s <= entry.stars
+                  ? 'material-symbols-outlined icon-sm icon-filled'
+                  : 'material-symbols-outlined icon-sm';
+              star.setAttribute('aria-hidden', 'true');
+              star.textContent = 'star';
+              starsWrap.appendChild(star);
+            }
+
+            var dateEl = document.createElement('span');
+            dateEl.className = 'body-sm tabular-nums';
+            dateEl.textContent = entry.date || '';
+
+            top.appendChild(starsWrap);
+            top.appendChild(dateEl);
+
+            var commentEl = document.createElement('p');
+            commentEl.className = 'body-md';
+            commentEl.textContent = entry.comment;
+
+            var authorEl = document.createElement('span');
+            authorEl.className = 'label-sm email-kicker';
+            authorEl.textContent = entry.author || 'FAZA Player User';
+
+            card.appendChild(top);
+            card.appendChild(commentEl);
+            card.appendChild(authorEl);
+            userReviewsListEl.appendChild(card);
+          });
+        }
+
+        starPickButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var val = Number(btn.getAttribute('data-star-value'));
+            if (!Number.isNaN(val)) {
+              setSelectedStars(val);
+            }
+          });
+        });
+
+        if (reviewAuthorInput) {
+          reviewAuthorInput.addEventListener('input', updateReviewEmailHref);
+        }
+        if (reviewCommentInput) {
+          reviewCommentInput.addEventListener('input', updateReviewEmailHref);
+        }
+
+        if (reviewForm) {
+          reviewForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+            var comment = reviewCommentInput ? reviewCommentInput.value.trim() : '';
+            var author = reviewAuthorInput ? reviewAuthorInput.value.trim() : '';
+            if (!comment) {
+              if (reviewStatusEl) {
+                reviewStatusEl.textContent = 'Please write a short review before saving.';
+                reviewStatusEl.removeAttribute('hidden');
+              }
+              return;
+            }
+            var existing = loadSavedFeedback();
+            existing.unshift({
+              stars: selectedReviewStars,
+              author: author || 'FAZA Player User',
+              comment: comment,
+              date: formatReleaseDate(new Date().toISOString()) || 'Today',
+            });
+            try {
+              window.localStorage.setItem(
+                REVIEW_STORAGE_KEY,
+                JSON.stringify(existing.slice(0, 10))
+              );
+            } catch (e) {}
+            if (reviewCommentInput) reviewCommentInput.value = '';
+            if (reviewStatusEl) {
+              reviewStatusEl.textContent = 'Thank you! Your feedback has been saved.';
+              reviewStatusEl.removeAttribute('hidden');
+            }
+            updateReviewEmailHref();
+            renderSavedFeedback();
+          });
+        }
+
+        setSelectedStars(5);
+        renderSavedFeedback();
       })();
     </script>
   </body>
