@@ -2091,6 +2091,10 @@
       }
 
       @media (min-width: 768px) {
+        .previews-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
         .download-grid {
           grid-template-columns: 1fr;
         }
@@ -2124,7 +2128,7 @@
         }
 
         .previews-grid {
-          grid-template-columns: repeat(4, minmax(0, 1fr));
+          grid-template-columns: repeat(5, minmax(0, 1fr));
         }
 
         .social-grid {
@@ -2326,7 +2330,7 @@
             </div>
           </div>
 
-          <!-- All 4 FAZA Player App Previews -->
+          <!-- All 5 FAZA Player App Previews -->
           <div class="stack-md reveal-item">
             <div class="previews-header">
               <div class="stack-xs">
@@ -2342,17 +2346,17 @@
                   type="button"
                   class="preview-trigger"
                   data-preview-index="0"
-                  aria-label="Inspect Video Folders and Playback preview"
+                  aria-label="Inspect Media, Docs and Smart Tools preview"
                 >
                   <img
                     src="./01_preview.jpg"
-                    alt="FAZA Player Preview — Organize and Play Every Video"
+                    alt="FAZA Player Preview — One App for Media, Docs and Smart Tools"
                     loading="lazy"
                     class="preview-img"
                   />
                 </button>
                 <figcaption class="label-sm preview-caption">
-                  Video Folders &amp; Playback
+                  Media, Docs &amp; Smart Tools
                 </figcaption>
               </figure>
 
@@ -2361,17 +2365,17 @@
                   type="button"
                   class="preview-trigger"
                   data-preview-index="1"
-                  aria-label="Inspect Custom Themes and HW Settings preview"
+                  aria-label="Inspect HW Engine and Material You preview"
                 >
                   <img
                     src="./02_preview.jpg"
-                    alt="FAZA Player Preview — Custom Themes and HW Playback"
+                    alt="FAZA Player Preview — MediaCodec HW Engine and Material You Themes"
                     loading="lazy"
                     class="preview-img"
                   />
                 </button>
                 <figcaption class="label-sm preview-caption">
-                  Custom Themes &amp; HW Settings
+                  HW Engine &amp; Material You
                 </figcaption>
               </figure>
 
@@ -2380,17 +2384,17 @@
                   type="button"
                   class="preview-trigger"
                   data-preview-index="2"
-                  aria-label="Inspect Smart Tools and Utilities preview"
+                  aria-label="Inspect AES-256 Private Vault preview"
                 >
                   <img
                     src="./03_preview.jpg"
-                    alt="FAZA Player Preview — Smart Utilities Built Right In"
+                    alt="FAZA Player Preview — AES-256 Encrypted Private Vault"
                     loading="lazy"
                     class="preview-img"
                   />
                 </button>
                 <figcaption class="label-sm preview-caption">
-                  Smart Tools &amp; Utilities
+                  AES-256 Private Vault
                 </figcaption>
               </figure>
 
@@ -2399,16 +2403,37 @@
                   type="button"
                   class="preview-trigger"
                   data-preview-index="3"
-                  aria-label="Inspect Online and Local Music preview"
+                  aria-label="Inspect EMI and GST Calculators preview"
                 >
                   <img
                     src="./04_preview.jpg"
-                    alt="FAZA Player Preview — Stream Online or Play Local Music"
+                    alt="FAZA Player Preview — Instant EMI and GST Calculators"
                     loading="lazy"
                     class="preview-img"
                   />
                 </button>
-                <figcaption class="label-sm preview-caption">Online &amp; Local Music</figcaption>
+                <figcaption class="label-sm preview-caption">
+                  EMI &amp; GST Calculators
+                </figcaption>
+              </figure>
+
+              <figure class="preview-card">
+                <button
+                  type="button"
+                  class="preview-trigger"
+                  data-preview-index="4"
+                  aria-label="Inspect On-Device Stats and Profile preview"
+                >
+                  <img
+                    src="./05_preview.jpg"
+                    alt="FAZA Player Preview — On-Device Stats and Zero Accounts"
+                    loading="lazy"
+                    class="preview-img"
+                  />
+                </button>
+                <figcaption class="label-sm preview-caption">
+                  On-Device Stats &amp; Profile
+                </figcaption>
               </figure>
             </div>
           </div>
@@ -3220,7 +3245,7 @@
         <div class="lightbox-header">
           <div class="stack-xs">
             <span id="lightbox-title" class="title-md">Preview</span>
-            <span id="lightbox-counter" class="body-sm tabular-nums">Preview 1 of 4</span>
+            <span id="lightbox-counter" class="body-sm tabular-nums">Preview 1 of 5</span>
           </div>
           <button
             id="lightbox-close"
@@ -3256,23 +3281,28 @@
         var PREVIEWS = [
           {
             src: './01_preview.jpg',
-            alt: 'FAZA Player Preview — Organize and Play Every Video',
-            caption: 'Video Folders & Playback',
+            alt: 'FAZA Player Preview — One App for Media, Docs and Smart Tools',
+            caption: 'Media, Docs & Smart Tools',
           },
           {
             src: './02_preview.jpg',
-            alt: 'FAZA Player Preview — Custom Themes and HW Playback',
-            caption: 'Custom Themes & HW Settings',
+            alt: 'FAZA Player Preview — MediaCodec HW Engine and Material You Themes',
+            caption: 'HW Engine & Material You',
           },
           {
             src: './03_preview.jpg',
-            alt: 'FAZA Player Preview — Smart Utilities Built Right In',
-            caption: 'Smart Tools & Utilities',
+            alt: 'FAZA Player Preview — AES-256 Encrypted Private Vault',
+            caption: 'AES-256 Private Vault',
           },
           {
             src: './04_preview.jpg',
-            alt: 'FAZA Player Preview — Stream Online or Play Local Music',
-            caption: 'Online & Local Music',
+            alt: 'FAZA Player Preview — Instant EMI and GST Calculators',
+            caption: 'EMI & GST Calculators',
+          },
+          {
+            src: './05_preview.jpg',
+            alt: 'FAZA Player Preview — On-Device Stats and Zero Accounts',
+            caption: 'On-Device Stats & Profile',
           },
         ];
 
